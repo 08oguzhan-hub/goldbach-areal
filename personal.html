@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="icons/icon-personal.svg">
+<link rel="manifest" href="manifest-personal.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-personal.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Personal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Goldbach Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/backoffice.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="icons/icon.svg" alt="">
+  <h1>Goldbach <span>Personal</span></h1>
+  <span class="conn" id="conn"><i></i><span>–</span></span>
+  <button class="btn sm gold inst" id="instBtn" hidden>⤓ App installieren</button>
+  <select id="shop" aria-label="Geschäft"></select>
+</div></header>
+
+<main>
+  <section class="view" id="v-orders">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 id="oTitle">Bestellungen</h2><button class="btn sm" id="soundBtn">🔔 Ton an</button></div>
+    <div class="card warn" id="noKey" hidden><b style="color:var(--gold)">Dieses Gerät ist noch nicht eingerichtet.</b> <span class="muted">Ohne Schlüssel kann nicht geprüft werden, ob eine Bestellung wirklich vom Tisch kommt. Reiter „Einrichten“ öffnen.</span></div>
+    <div class="fil" id="fil"><button data-f="offen" aria-pressed="true">Offen</button><button data-f="fertig" aria-pressed="false">Erledigt</button><button data-f="alle" aria-pressed="false">Alle (12 Std.)</button></div>
+    <div class="olist" id="olist"></div>
+  </section>
+
+  <section class="view" id="v-setup" hidden>
+    <h2>Gerät einrichten</h2>
+    <div class="card">
+      <h3 id="setupShop">Schlüssel</h3>
+      <p class="muted">Am einfachsten: In der <b>Admin-Seite</b> unter „Zugang“ auf „Personal-Gerät einrichten“ tippen und den angezeigten QR-Code mit diesem Gerät scannen. Oder den Schlüssel hier einfügen.</p>
+      <p>Status: <b id="keyState"></b></p>
+      <label for="keyIn">Schlüssel</label>
+      <input type="text" id="keyIn" autocomplete="off" spellcheck="false" placeholder="vom Admin kopieren">
+      <div class="row" style="margin-top:10px"><button class="btn gold" id="keySave">Speichern</button></div>
+      <p class="msg" id="keyMsg"></p>
+    </div>
+    <div class="card">
+      <h3>Ton & Benachrichtigungen</h3>
+      <p class="muted">Neue Bestellungen kommen mit Ton und, wenn erlaubt, als Benachrichtigung. Die Seite muss dafür geöffnet bleiben (Tablet am besten am Ladekabel lassen).</p>
+      <div class="row"><button class="btn" id="testSound">🔔 Ton testen</button><button class="btn" id="permBtn">Benachrichtigungen erlauben</button></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-v="v-orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg><span class="badge" id="badge"></span>Bestellungen</button>
+  <button data-v="v-setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einrichten</button>
+</nav>
+
+<script src="lib/backoffice.js"></script>
+<script>GB.install(document.getElementById('instBtn'), 'Goldbach Personal');</script>
+<script>
+{
+  const { $, esc, eur, store, read, S, brand, ntfy, chan, loadData, secret, setSecret, sign, fillShops, tabs } = GB;
+
+  // Einrichtungs-Link vom Admin: personal.html#einrichten=<marke>:<schlüssel>
+  const h = location.hash.match(/^#einrichten=([a-z0-9-]{2,40}):([A-Za-z0-9]{8,128})$/);
+  if (h) { setSecret(h[1], h[2]); S.shop = h[1]; store('shop', h[1]); history.replaceState(null, '', location.pathname); }
+
+  let orders = new Map(), es = null, filter = 'offen', sound = read('sound', true), firstLoad = true;
+  function setConn(state) { const c = $('conn'); c.className = 'conn ' + state; c.querySelector('span').textContent = state === 'on' ? 'Live verbunden' : state === 'off' ? 'Keine Verbindung' : 'Verbinde …'; }
+  function beep(force) {
+    if (!sound && !force) return;
+    try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .22].forEach((d, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = i ? 1046 : 784; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.4, a.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + d + .2); o.start(a.currentTime + d); o.stop(a.currentTime + d + .22); }); } catch (e) {}
+    try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([200, 100, 200]); } catch (e) {}
+  }
+  function connect() {
+    es?.close(); orders = new Map(); firstLoad = true; renderOrders();
+    const m = brand(S.shop);
+    $('oTitle').textContent = 'Bestellungen · ' + (m?.name || '');
+    $('noKey').hidden = !!secret(S.shop);
+    renderSetup();
+    if (!m) return;
+    setConn('wait');
+    es = new EventSource(`${ntfy()}/${chan(m.id)}/sse?since=12h`);
+    es.onopen = () => { setConn('on'); setTimeout(() => { firstLoad = false; }, 1500); };
+    es.onerror = () => setConn('off');
+    es.onmessage = ev => { try { const msg = JSON.parse(ev.data); handle(JSON.parse(msg.message || '{}')); } catch (e) {} };
+  }
+  async function handle(j) {
+    if (j.typ === 'status' && orders.has(j.id)) {
+      const o = orders.get(j.id), rank = { gesendet: 0, angenommen: 1, fertig: 2, abgelehnt: 2 };
+      if (rank[j.status] >= rank[o.status]) { o.status = j.status; renderOrders(); }
+      return;
+    }
+    if (j.typ !== 'bestellung' || j.marke !== S.shop || orders.has(j.id) || !Array.isArray(j.pos)) return;
+    const exp = await sign(S.shop, j.tisch);
+    const o = { ...j, status: 'gesendet', check: exp == null ? 'u' : exp === j.k ? 'y' : 'n', isNew: !firstLoad };
+    orders.set(j.id, o);
+    renderOrders();
+    if (!firstLoad && o.check !== 'n') {
+      beep();
+      if (document.hidden && 'Notification' in window && Notification.permission === 'granted') try { new Notification(`Neue Bestellung · Tisch ${o.tisch}`, { body: o.pos.map(p => `${p.n}× ${p.name}`).join(', '), icon: 'icons/icon-192.png' }); } catch (e) {}
+    }
+  }
+  async function setStatus(id, status) {
+    const o = orders.get(id); if (!o) return;
+    const prev = o.status; o.status = status; o.isNew = false; renderOrders();
+    try {
+      const body = JSON.stringify({ typ: 'status', id, status, ts: Date.now() });
+      const r1 = await fetch(`${ntfy()}/${o.antwort}`, { method: 'POST', body });
+      await fetch(`${ntfy()}/${chan(S.shop)}`, { method: 'POST', body, headers: { Priority: 'min' } });
+      if (!r1.ok) throw new Error();
+    } catch (e) { o.status = prev; renderOrders(); alert('Status konnte nicht gesendet werden. Bitte Internetverbindung prüfen.'); }
+  }
+  function renderOrders() {
+    const all = [...orders.values()].sort((a, b) => b.ts - a.ts);
+    const open = all.filter(o => o.status === 'gesendet' || o.status === 'angenommen');
+    const n = all.filter(o => o.status === 'gesendet' && o.check !== 'n').length;
+    $('badge').textContent = n || '';
+    document.title = (n ? `(${n}) ` : '') + 'Goldbach Personal';
+    const list = filter === 'offen' ? open.sort((a, b) => a.ts - b.ts) : filter === 'fertig' ? all.filter(o => o.status === 'fertig' || o.status === 'abgelehnt') : all;
+    $('olist').innerHTML = list.length ? list.map(o => {
+      const tm = new Date(o.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      const chk = { y: '<span class="chk y">✓ QR geprüft</span>', n: '<span class="chk n">⚠ Ungültiger QR-Code</span>', u: '<span class="chk u">QR nicht geprüft (Gerät nicht eingerichtet)</span>' }[o.check];
+      const act = o.status === 'gesendet' ? `<button class="btn blue" data-st="angenommen" data-id="${esc(o.id)}" style="flex:1">Annehmen</button><button class="btn bad" data-st="abgelehnt" data-id="${esc(o.id)}">Ablehnen</button>`
+        : o.status === 'angenommen' ? `<button class="btn ok" data-st="fertig" data-id="${esc(o.id)}" style="flex:1">Fertig / serviert</button>`
+        : `<span class="muted">${o.status === 'fertig' ? '✓ Erledigt' : '✕ Abgelehnt'}</span>`;
+      return `<article class="o ${o.status}${o.isNew && o.status === 'gesendet' ? ' new' : ''}"><div class="h"><span class="tb">Tisch ${esc(o.tisch)}</span><span class="muted">${tm} Uhr</span></div>${chk}<ul>${o.pos.map(p => `<li><b>${+p.n}×</b><span>${esc(p.name)}</span><span>${eur(p.preis * p.n)}</span></li>`).join('')}</ul>${o.notiz ? `<div class="nt">📝 ${esc(o.notiz)}</div>` : ''}<div class="sum">Summe ${eur(o.summe)}</div><div class="row">${act}</div></article>`;
+    }).join('') : `<div class="empty" style="grid-column:1/-1">${filter === 'offen' ? 'Keine offenen Bestellungen. Neue erscheinen hier automatisch mit Ton.' : 'Noch nichts.'}</div>`;
+  }
+  function renderSetup() {
+    const m = brand(S.shop); if (!m) return;
+    $('setupShop').textContent = `Schlüssel für ${m.name}`;
+    $('keyState').textContent = secret(S.shop) ? '✓ eingerichtet' : 'noch nicht eingerichtet';
+    $('keyState').style.color = secret(S.shop) ? 'var(--ok)' : 'var(--bad)';
+    $('keyIn').value = secret(S.shop);
+  }
+
+  $('fil').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $('fil').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderOrders(); });
+  $('olist').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) setStatus(b.dataset.id, b.dataset.st); });
+  const updSound = () => { $('soundBtn').textContent = sound ? '🔔 Ton an' : '🔕 Ton aus'; };
+  $('soundBtn').addEventListener('click', () => { sound = !sound; store('sound', sound); updSound(); if (sound) beep(); });
+  $('testSound').addEventListener('click', () => beep(true));
+  $('permBtn').addEventListener('click', async () => { if (!('Notification' in window)) return alert('Dieser Browser unterstützt keine Benachrichtigungen.'); await Notification.requestPermission(); $('permBtn').textContent = Notification.permission === 'granted' ? '✓ Erlaubt' : 'Nicht erlaubt'; });
+  $('keySave').addEventListener('click', () => {
+    const v = $('keyIn').value.trim(), msg = $('keyMsg');
+    if (!/^[A-Za-z0-9]{8,128}$/.test(v)) { msg.className = 'msg bad'; msg.textContent = 'Ungültiger Schlüssel.'; return; }
+    setSecret(S.shop, v); msg.className = 'msg ok'; msg.textContent = '✓ Gespeichert.'; connect();
+  });
+
+  (async () => {
+    try { await loadData(); } catch (e) { document.querySelector('main').innerHTML = '<div class="empty">Daten konnten nicht geladen werden. Internetverbindung prüfen.</div>'; return; }
+    fillShops(m => m.bestellen, connect);
+    updSound(); connect();
+    tabs(v => { if (v === 'v-setup') renderSetup(); }, 'pview');
+    if ('Notification' in window && Notification.permission === 'granted') $('permBtn').textContent = '✓ Erlaubt';
+  })();
+}
+</script>
+</body>
+</html>

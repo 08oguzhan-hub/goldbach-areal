@@ -96,97 +96,1476 @@
       ],
       "karte": [
         {
-          "kat": "Vorspeisen",
+          "kat": "Suppen",
+          "bild": "img/koz-cafe/linsen.jpg",
           "items": [
             {
-              "id": "ks1",
-              "name": "Hummus mit Fladenbrot",
-              "preis": 6.5,
+              "id": "ks-001",
+              "name": "Linsensuppe",
+              "preis": 6.0,
+              "text": "Mercimek Çorbası",
+              "allergene": [
+                "a",
+                "g",
+                "i"
+              ],
+              "bild": "img/koz-cafe/linsen.jpg"
+            },
+            {
+              "id": "ks-002",
+              "name": "Rote Linsensuppe",
+              "preis": 6.0,
+              "text": "Ezo Gelin Çorbası",
+              "allergene": [
+                "a",
+                "g",
+                "i"
+              ],
+              "bild": "img/koz-cafe/ezogelin.jpg"
+            },
+            {
+              "id": "ks-003",
+              "name": "Fleischsuppe",
+              "preis": 8.0,
+              "text": "Paça Çorbası",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/paca.jpg"
+            },
+            {
+              "id": "ks-004",
+              "name": "Kuttelsuppe",
+              "preis": 8.0,
+              "text": "İşkembe Çorbası",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/iskembe.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Meze – kalte & warme Vorspeisen",
+          "bild": "img/koz-cafe/meze.jpg",
+          "items": [
+            {
+              "id": "ks-005",
+              "name": "Scharfe Gemüsesalsa",
+              "preis": 4.9,
+              "text": "Antep Ezme · Paprika, Zwiebel, Tomatenmark, Chili, Petersilie",
+              "bild": "img/koz-cafe/antep.jpg"
+            },
+            {
+              "id": "ks-006",
+              "name": "Selleriecreme",
+              "preis": 4.9,
+              "text": "Kereviz Salatası · Sellerie, Joghurt, Knoblauch",
+              "allergene": [
+                "c",
+                "g",
+                "i",
+                "j"
+              ],
+              "bild": "img/koz-cafe/kereviz.jpg"
+            },
+            {
+              "id": "ks-007",
+              "name": "Karottencreme",
+              "preis": 4.9,
+              "text": "Havuç Tarator · Karotten, Joghurt, Mayonnaise, Knoblauch",
+              "allergene": [
+                "c",
+                "g",
+                "j"
+              ],
+              "bild": "img/koz-cafe/havuc.jpg"
+            },
+            {
+              "id": "ks-008",
+              "name": "Russischer Salat",
+              "preis": 4.9,
+              "text": "Rus Salatası · Kartoffeln, Erbsen, Karotten, Mais, Gurken, Mayonnaise",
+              "allergene": [
+                "c",
+                "j"
+              ],
+              "bild": "img/koz-cafe/rus.jpg"
+            },
+            {
+              "id": "ks-009",
+              "name": "Geröstete Aubergine",
+              "preis": 4.9,
+              "text": "Közlenmiş Patlıcan · Aubergine, Paprika, Olivenöl",
+              "bild": "img/koz-cafe/kozpatlican.jpg"
+            },
+            {
+              "id": "ks-010",
+              "name": "Auberginencreme",
+              "preis": 4.9,
+              "text": "Patlıcan Ezme · gegrillte Aubergine, Joghurt, Knoblauch, Olivenöl",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/patezme.jpg"
+            },
+            {
+              "id": "ks-011",
+              "name": "Hummus",
+              "preis": 4.9,
+              "text": "Humus · Kichererbsen, Sesampaste, Olivenöl",
+              "allergene": [
+                "k"
+              ],
               "bild": "img/koz-cafe/humus.jpg"
             },
             {
-              "id": "ks2",
-              "name": "Gegrillter Halloumi",
-              "text": "mit Granatapfel",
+              "id": "ks-012",
+              "name": "Hummus mit Pastırma",
+              "preis": 6.9,
+              "text": "Pastırmalı Humus · mit luftgetrocknetem Rindfleisch",
+              "allergene": [
+                "k"
+              ],
+              "zusatz": [
+                "2"
+              ],
+              "bild": "img/koz-cafe/pastirmahumus.jpg"
+            },
+            {
+              "id": "ks-013",
+              "name": "Tsatsiki",
+              "preis": 4.9,
+              "text": "Cacık · Joghurt, Gurken, Minze",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/cacik.jpg"
+            },
+            {
+              "id": "ks-014",
+              "name": "Joghurtcreme",
+              "preis": 4.9,
+              "text": "Haydari · Joghurt, Dill, Knoblauch, Kräuter",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/haydari.jpg"
+            },
+            {
+              "id": "ks-015",
+              "name": "Scharfe Joghurtcreme",
+              "preis": 4.9,
+              "text": "Acılı Atom · Joghurt, Chili, Kräuter, Olivenöl",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/atom.jpg"
+            },
+            {
+              "id": "ks-016",
+              "name": "Rote-Bete-Creme",
+              "preis": 4.9,
+              "text": "Pembe Sultan · Joghurt, Rote Bete",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/pembe.jpg"
+            },
+            {
+              "id": "ks-017",
+              "name": "Gefüllte Bulgurbällchen (Stück)",
+              "preis": 3.0,
+              "text": "İçli Köfte",
+              "allergene": [
+                "a",
+                "h"
+              ],
+              "bild": "img/koz-cafe/icli.jpg"
+            },
+            {
+              "id": "ks-018",
+              "name": "Vegane Bulgur-Köfte",
               "preis": 8.9,
+              "text": "Çiğköfte · mit scharfen Gewürzen",
+              "allergene": [
+                "a"
+              ],
+              "bild": "img/koz-cafe/cigkofte.jpg"
+            },
+            {
+              "id": "ks-019",
+              "name": "Gemischte Vorspeisen",
+              "preis": 9.9,
+              "text": "Karışık Meze · Auswahl unserer kalten Vorspeisen",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h",
+                "i",
+                "j",
+                "k"
+              ],
+              "bild": "img/koz-cafe/meze.jpg"
+            },
+            {
+              "id": "ks-020",
+              "name": "Meze-Platte für 2",
+              "preis": 20.0,
+              "text": "Karışık Meze Seti · jede weitere Person 5,00 €",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h",
+                "i",
+                "j",
+                "k"
+              ],
+              "bild": "img/koz-cafe/meze2.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Starter",
+          "bild": "img/motiv/carpaccio.svg",
+          "items": [
+            {
+              "id": "ks-021",
+              "name": "Rinder-Carpaccio",
+              "preis": 14.9,
+              "text": "Dana Carpaccio · hauchdünnes Rinderfilet, Rucola, Parmesan, Zitronen-Olivenöl",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/carpaccio.svg"
+            },
+            {
+              "id": "ks-022",
+              "name": "Beef Tatar",
+              "preis": 16.9,
+              "text": "Dana Tartar · handgeschnittenes Rinderfilet, Eigelb, Kapern, Schalotten, Röstbrot",
+              "allergene": [
+                "a",
+                "c",
+                "j"
+              ],
+              "bild": "img/motiv/tatar.svg"
+            },
+            {
+              "id": "ks-023",
+              "name": "Gegrillte Sucuk",
+              "preis": 8.9,
+              "text": "Izgara Sucuk · würzige Rindswurst vom Grill mit Spitzpaprika und Fladenbrot",
+              "allergene": [
+                "a"
+              ],
+              "zusatz": [
+                "2",
+                "3"
+              ],
+              "bild": "img/motiv/sucukgrill.svg"
+            },
+            {
+              "id": "ks-024",
+              "name": "Burrata",
+              "preis": 12.9,
+              "text": "mit Ofentomaten, Basilikum und Olivenöl · vegetarisch",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/burrata.svg"
+            },
+            {
+              "id": "ks-025",
+              "name": "Gegrillter Halloumi",
+              "preis": 9.9,
+              "text": "Hellim Izgara · mit Granatapfel und Minze · vegetarisch",
+              "allergene": [
+                "g"
+              ],
               "bild": "img/motiv/halloumi.svg"
+            },
+            {
+              "id": "ks-026",
+              "name": "Champignons in Knoblauchbutter",
+              "preis": 7.9,
+              "text": "Tereyağlı Mantar · aus der Pfanne, mit Röstbrot · vegetarisch",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/motiv/champignons.svg"
             }
-          ],
-          "bild": "img/koz-cafe/humus.jpg"
+          ]
         },
         {
-          "kat": "Steaks",
+          "kat": "Salate",
+          "bild": "img/koz-cafe/kozozel.jpg",
           "items": [
             {
-              "id": "ks3",
-              "name": "Rumpsteak 250 g",
-              "text": "mit Beilage nach Wahl",
-              "preis": 26.9,
+              "id": "ks-027",
+              "name": "Chef-Salat",
+              "preis": 8.9,
+              "text": "Chef Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Petersilie",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/chef.jpg"
+            },
+            {
+              "id": "ks-028",
+              "name": "Köz Spezialsalat",
+              "preis": 8.9,
+              "text": "Köz Özel Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Oliven, Granatapfel, Walnuss",
+              "allergene": [
+                "g",
+                "h"
+              ],
+              "bild": "img/koz-cafe/kozozel.jpg"
+            },
+            {
+              "id": "ks-029",
+              "name": "Löffelsalat",
+              "preis": 8.9,
+              "text": "Kaşık Salatası · fein gehackte Tomaten, Gurken, Paprika, Käse",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/kasik.jpg"
+            },
+            {
+              "id": "ks-030",
+              "name": "Gavurdağ-Salat",
+              "preis": 8.9,
+              "text": "Gavurdağ Salatası · fein gehackte Tomaten, Gurken, Paprika, Käse, Walnuss, Granatapfel",
+              "allergene": [
+                "g",
+                "h"
+              ],
+              "bild": "img/koz-cafe/gavurdag.jpg"
+            },
+            {
+              "id": "ks-031",
+              "name": "Gemischter Salat",
+              "preis": 8.9,
+              "text": "Karışık Salata · Salat, Gurken, Tomaten, Paprika, Mais",
+              "bild": "img/koz-cafe/karisik.jpg"
+            },
+            {
+              "id": "ks-032",
+              "name": "Hirtensalat",
+              "preis": 8.9,
+              "text": "Çoban Salatası · Tomaten, Gurken, Käse, Petersilie",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/coban.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Pasta",
+          "bild": "img/motiv/tagliatelle-rind.svg",
+          "items": [
+            {
+              "id": "ks-033",
+              "name": "Tagliatelle mit Rinderfiletspitzen",
+              "preis": 21.9,
+              "text": "Bonfileli Tagliatelle · in Pfefferrahmsauce mit Champignons",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "i"
+              ],
+              "bild": "img/motiv/tagliatelle-rind.svg"
+            },
+            {
+              "id": "ks-034",
+              "name": "Tagliatelle mit Hähnchen",
+              "preis": 17.9,
+              "text": "Tavuklu Tagliatelle · in Parmesan-Sahnesauce mit Blattspinat",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/motiv/tagliatelle-huhn.svg"
+            },
+            {
+              "id": "ks-035",
+              "name": "Spaghetti Bolognese vom Rind",
+              "preis": 14.9,
+              "text": "Bolonez Soslu Spagetti · hausgemachtes Rinderragout, Parmesan",
+              "allergene": [
+                "a",
+                "g",
+                "i"
+              ],
+              "bild": "img/motiv/bolognese.svg"
+            },
+            {
+              "id": "ks-036",
+              "name": "Penne all’Arrabbiata",
+              "preis": 12.9,
+              "text": "Arabiata Penne · scharfe Tomatensauce, Knoblauch, Chili · vegan",
+              "allergene": [
+                "a"
+              ],
+              "bild": "img/motiv/penne.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Steaks vom Holzkohlegrill",
+          "bild": "img/motiv/tbone.svg",
+          "items": [
+            {
+              "id": "ks-037",
+              "name": "Hüftsteak 200 g",
+              "preis": 19.9,
+              "text": "Kalça · mager und aromatisch, aus der Hüfte",
+              "bild": "img/motiv/huefte.svg"
+            },
+            {
+              "id": "ks-038",
+              "name": "Hüftsteak 300 g",
+              "preis": 25.9,
+              "text": "Kalça · mager und aromatisch, aus der Hüfte",
+              "bild": "img/motiv/huefte.svg"
+            },
+            {
+              "id": "ks-039",
+              "name": "Rumpsteak 200 g",
+              "preis": 22.9,
+              "text": "Kontrfile · kräftig marmoriert, mit Fettrand gegrillt",
               "bild": "img/motiv/steak.svg"
             },
             {
-              "id": "ks4",
-              "name": "Rib-Eye 300 g",
-              "text": "30 Tage dry aged",
-              "preis": 34.9,
+              "id": "ks-040",
+              "name": "Rumpsteak 300 g",
+              "preis": 29.9,
+              "text": "Kontrfile · kräftig marmoriert, mit Fettrand gegrillt",
               "bild": "img/motiv/steak.svg"
             },
             {
-              "id": "ks5",
-              "name": "Rinderfilet 200 g",
-              "preis": 36.5,
+              "id": "ks-041",
+              "name": "Rumpsteak 400 g",
+              "preis": 36.9,
+              "text": "Kontrfile · kräftig marmoriert, mit Fettrand gegrillt",
               "bild": "img/motiv/steak.svg"
-            }
-          ],
-          "bild": "img/motiv/steak.svg"
-        },
-        {
-          "kat": "Burger",
-          "items": [
-            {
-              "id": "ks6",
-              "name": "Köz Burger",
-              "text": "Rind, Cheddar, Röstzwiebeln",
-              "preis": 15.9,
-              "bild": "img/motiv/burger.svg"
             },
             {
-              "id": "ks7",
-              "name": "Chicken Burger",
-              "preis": 13.9,
-              "bild": "img/motiv/burger.svg"
-            }
-          ],
-          "bild": "img/motiv/burger.svg"
-        },
-        {
-          "kat": "Getränke",
-          "items": [
-            {
-              "id": "ks8",
-              "name": "Ayran",
-              "preis": 3.2,
-              "bild": "img/motiv/ayran.svg"
+              "id": "ks-042",
+              "name": "Entrecôte 250 g",
+              "preis": 28.9,
+              "text": "Antrikot · saftig, aus der Hochrippe",
+              "bild": "img/motiv/entrecote.svg"
             },
             {
-              "id": "ks9",
-              "name": "Cola 0,33 l",
+              "id": "ks-043",
+              "name": "Entrecôte 350 g",
+              "preis": 36.9,
+              "text": "Antrikot · saftig, aus der Hochrippe",
+              "bild": "img/motiv/entrecote.svg"
+            },
+            {
+              "id": "ks-044",
+              "name": "Rinderfilet 180 g",
+              "preis": 32.9,
+              "text": "Bonfile · das zarteste Stück vom Rind",
+              "bild": "img/motiv/filet.svg"
+            },
+            {
+              "id": "ks-045",
+              "name": "Rinderfilet 250 g",
+              "preis": 42.9,
+              "text": "Bonfile · das zarteste Stück vom Rind",
+              "bild": "img/motiv/filet.svg"
+            },
+            {
+              "id": "ks-046",
+              "name": "T-Bone-Steak 500 g",
+              "preis": 39.9,
+              "text": "Filet und Roastbeef am Knochen",
+              "bild": "img/motiv/tbone.svg"
+            },
+            {
+              "id": "ks-047",
+              "name": "T-Bone-Steak 700 g",
+              "preis": 52.9,
+              "text": "Filet und Roastbeef am Knochen",
+              "bild": "img/motiv/tbone.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Beilagen",
+          "bild": "img/motiv/ofenkartoffel.svg",
+          "items": [
+            {
+              "id": "ks-048",
+              "name": "Pommes frites",
+              "preis": 3.9,
+              "bild": "img/motiv/pommes.svg"
+            },
+            {
+              "id": "ks-049",
+              "name": "Süßkartoffel-Pommes",
+              "preis": 4.9,
+              "allergene": [
+                "a"
+              ],
+              "bild": "img/motiv/suesskartoffel.svg"
+            },
+            {
+              "id": "ks-050",
+              "name": "Reis",
               "preis": 3.5,
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/reis.svg"
+            },
+            {
+              "id": "ks-051",
+              "name": "Bulgur-Pilav",
+              "preis": 3.9,
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/motiv/bulgur.svg"
+            },
+            {
+              "id": "ks-052",
+              "name": "Ofenkartoffel mit Sour Cream",
+              "preis": 4.9,
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/ofenkartoffel.svg"
+            },
+            {
+              "id": "ks-053",
+              "name": "Köz-Gemüse",
+              "preis": 5.5,
+              "text": "Paprika, Tomate, Zwiebel",
+              "bild": "img/motiv/koezgemuese.svg"
+            },
+            {
+              "id": "ks-054",
+              "name": "Beilagensalat",
+              "preis": 4.5,
+              "bild": "img/koz-cafe/karisik.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Saucen",
+          "bild": "img/motiv/pfeffersauce.svg",
+          "items": [
+            {
+              "id": "ks-055",
+              "name": "Pfeffersauce",
+              "preis": 2.9,
+              "allergene": [
+                "a",
+                "g",
+                "i"
+              ],
+              "bild": "img/motiv/pfeffersauce.svg"
+            },
+            {
+              "id": "ks-056",
+              "name": "Champignon-Rahmsauce",
+              "preis": 3.5,
+              "allergene": [
+                "a",
+                "g",
+                "i"
+              ],
+              "bild": "img/motiv/champignonsauce.svg"
+            },
+            {
+              "id": "ks-057",
+              "name": "Chimichurri",
+              "preis": 2.9,
+              "allergene": [
+                "l"
+              ],
+              "bild": "img/motiv/chimichurri.svg"
+            },
+            {
+              "id": "ks-058",
+              "name": "Kräuterbutter",
+              "preis": 2.5,
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/kraeuterbutter.svg"
+            },
+            {
+              "id": "ks-059",
+              "name": "BBQ-Sauce",
+              "preis": 2.5,
+              "allergene": [
+                "i",
+                "j",
+                "l"
+              ],
+              "bild": "img/motiv/bbq.svg"
+            },
+            {
+              "id": "ks-060",
+              "name": "Knoblauch-Joghurt",
+              "preis": 2.5,
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/knoblauchjoghurt.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Grillspezialitäten",
+          "bild": "img/koz-cafe/izgara.jpg",
+          "items": [
+            {
+              "id": "ks-061",
+              "name": "Adana Kebab",
+              "preis": 19.9,
+              "text": "Lammhackspieß, scharf · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/adana.jpg"
+            },
+            {
+              "id": "ks-062",
+              "name": "Urfa Kebab",
+              "preis": 19.9,
+              "text": "Lammhackspieß, mild · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/urfa.jpg"
+            },
+            {
+              "id": "ks-063",
+              "name": "Yoğurtlu Kebab",
+              "preis": 21.9,
+              "text": "Hackspieß mit Joghurt auf geröstetem Brot mit Tomatensoße",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/yogurtlu.jpg"
+            },
+            {
+              "id": "ks-064",
+              "name": "Beyti Kebab",
+              "preis": 21.9,
+              "text": "Hackspieß im Yufka eingerollt, mit Käse, Tomatensoße und Joghurt",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/beyti.jpg"
+            },
+            {
+              "id": "ks-065",
+              "name": "Patlıcan Kebab",
+              "preis": 21.9,
+              "text": "Auberginen-Hackspieß · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/patlicankebab.jpg"
+            },
+            {
+              "id": "ks-066",
+              "name": "Frenkli Kebab",
+              "preis": 19.9,
+              "text": "Tomaten-Hackspieß · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/frenkli.jpg"
+            },
+            {
+              "id": "ks-067",
+              "name": "Tavuk Şiş",
+              "preis": 19.9,
+              "text": "Hähnchenspieß · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/tavuksis.jpg"
+            },
+            {
+              "id": "ks-068",
+              "name": "Tavuk Kanat",
+              "preis": 19.9,
+              "text": "Hähnchenflügel · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/kanat.jpg"
+            },
+            {
+              "id": "ks-069",
+              "name": "Köfte",
+              "preis": 18.9,
+              "text": "Hackfleischfrikadellen · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/kofte.jpg"
+            },
+            {
+              "id": "ks-070",
+              "name": "Şaşlık Kebab",
+              "preis": 26.9,
+              "text": "Kalbsfilet am Spieß · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/saslik.jpg"
+            },
+            {
+              "id": "ks-071",
+              "name": "Dana Bonfile Şiş",
+              "preis": 24.9,
+              "text": "Gegrilltes Kalbsfilet · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/bonfile.jpg"
+            },
+            {
+              "id": "ks-072",
+              "name": "Kaburga",
+              "preis": 26.9,
+              "text": "Lammrippen · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/kaburga.jpg"
+            },
+            {
+              "id": "ks-073",
+              "name": "Beyti Köz Sarma",
+              "preis": 24.9,
+              "text": "Gegrilltes Lammfilet · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/sarma.jpg"
+            },
+            {
+              "id": "ks-074",
+              "name": "Kuzu Pirzola",
+              "preis": 29.9,
+              "text": "Lammkoteletts · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/pirzola.jpg"
+            },
+            {
+              "id": "ks-075",
+              "name": "Kuzu Şiş",
+              "preis": 24.9,
+              "text": "Lammspieß · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/kuzusis.jpg"
+            },
+            {
+              "id": "ks-076",
+              "name": "Karışık Izgara – Gemischte Grillplatte",
+              "preis": 28.9,
+              "text": "Adana, Lammspieß, Lammkotelett, 2 Hähnchenflügel · mit Reis und Beilage",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/izgara.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Pfannengerichte",
+          "bild": "img/koz-cafe/kavurma.jpg",
+          "items": [
+            {
+              "id": "ks-077",
+              "name": "Saç Kavurma",
+              "preis": 23.9,
+              "text": "Lammgeschnetzeltes mit Paprika und Zwiebeln",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/kavurma.jpg"
+            },
+            {
+              "id": "ks-078",
+              "name": "Et Sote",
+              "preis": 23.9,
+              "text": "Lammgeschnetzeltes mit Tomaten, Paprika und Zwiebeln",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/etsote.jpg"
+            },
+            {
+              "id": "ks-079",
+              "name": "Tavuk Sote",
+              "preis": 19.9,
+              "text": "Hähnchengeschnetzeltes mit Tomaten, Paprika und Zwiebeln",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/tavuksote.jpg"
+            },
+            {
+              "id": "ks-080",
+              "name": "Efendi Kebab",
+              "preis": 23.9,
+              "text": "Lamm in Sahnesoße mit Pilzen, Paprika und Reis",
+              "allergene": [
+                "a",
+                "g"
+              ],
+              "bild": "img/koz-cafe/efendi.jpg"
+            },
+            {
+              "id": "ks-081",
+              "name": "Sebzeli Fırın Güveç",
+              "preis": 14.9,
+              "text": "Gemüse-Güveç aus dem Steinofen, mit Auberginen, Kartoffeln, Paprika und Tomaten",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/sebzeli.jpg"
+            },
+            {
+              "id": "ks-082",
+              "name": "Etli Fırın Güveç",
+              "preis": 17.9,
+              "text": "Fleisch-Güveç aus dem Steinofen, mit Fleisch, Auberginen, Kartoffeln und Paprika",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/etli.jpg"
+            },
+            {
+              "id": "ks-083",
+              "name": "Ali Nazik",
+              "preis": 21.9,
+              "text": "Fleisch auf Auberginen-Joghurt mit Knoblauch",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/alinazik.jpg"
+            },
+            {
+              "id": "ks-084",
+              "name": "Mantı",
+              "preis": 14.9,
+              "text": "Türkische Teigtaschen, gefüllt mit Hackfleisch, mit Joghurt und Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/manti.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Pide & Lahmacun",
+          "bild": "img/koz-cafe/pkiyma.jpg",
+          "items": [
+            {
+              "id": "ks-085",
+              "name": "Pide mit Käse",
+              "preis": 9.0,
+              "text": "Peynirli Pide",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/pkase.jpg"
+            },
+            {
+              "id": "ks-086",
+              "name": "Vegetarische Pide",
+              "preis": 9.0,
+              "text": "Sebzeli Pide",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/pveg.jpg"
+            },
+            {
+              "id": "ks-087",
+              "name": "Pide mit Spinat",
+              "preis": 9.0,
+              "text": "Ispanaklı Pide",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/pspinat.jpg"
+            },
+            {
+              "id": "ks-088",
+              "name": "Pide mit Sucuk",
+              "preis": 12.9,
+              "text": "Sucuklu Pide",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                "2",
+                "3"
+              ],
+              "bild": "img/koz-cafe/psucuk.jpg"
+            },
+            {
+              "id": "ks-089",
+              "name": "Pide mit Kalbfleischstücken",
+              "preis": 12.9,
+              "text": "Kuşbaşılı Pide",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/pkusbasi.jpg"
+            },
+            {
+              "id": "ks-090",
+              "name": "Pide mit Hackfleisch",
+              "preis": 12.9,
+              "text": "Kıymalı Pide",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/pkiyma.jpg"
+            },
+            {
+              "id": "ks-091",
+              "name": "Lahmacun mit Salat",
+              "preis": 7.5,
+              "text": "Lahmacun",
+              "allergene": [
+                "a"
+              ],
+              "bild": "img/koz-cafe/lahmacun.jpg"
+            },
+            {
+              "id": "ks-092",
+              "name": "Lahmacun-Teller",
+              "preis": 13.9,
+              "text": "Lahmacun Tabağı",
+              "allergene": [
+                "a"
+              ],
+              "bild": "img/koz-cafe/lahmacunteller.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Desserts",
+          "bild": "img/koz-cafe/baklava.jpg",
+          "items": [
+            {
+              "id": "ks-093",
+              "name": "Milchreis",
+              "preis": 6.0,
+              "text": "Sütlaç",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/sutlac.jpg"
+            },
+            {
+              "id": "ks-094",
+              "name": "Katmer",
+              "preis": 8.0,
+              "allergene": [
+                "a",
+                "g",
+                "h"
+              ],
+              "bild": "img/koz-cafe/katmer.jpg"
+            },
+            {
+              "id": "ks-095",
+              "name": "Künefe",
+              "preis": 8.0,
+              "allergene": [
+                "a",
+                "g",
+                "h"
+              ],
+              "bild": "img/koz-cafe/kunefe.jpg"
+            },
+            {
+              "id": "ks-096",
+              "name": "Baklava",
+              "preis": 6.0,
+              "allergene": [
+                "a",
+                "g",
+                "h"
+              ],
+              "bild": "img/koz-cafe/baklava.jpg"
+            },
+            {
+              "id": "ks-097",
+              "name": "Kadayıf",
+              "preis": 7.0,
+              "allergene": [
+                "a",
+                "g",
+                "h"
+              ],
+              "bild": "img/koz-cafe/kadayif.jpg"
+            },
+            {
+              "id": "ks-098",
+              "name": "Kuchen",
+              "preis": 6.0,
+              "text": "verschiedene Sorten",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/kuchen.jpg"
+            },
+            {
+              "id": "ks-099",
+              "name": "Eis, Kugel",
+              "preis": 2.0,
+              "text": "Dondurma",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "bild": "img/koz-cafe/eis.jpg"
+            },
+            {
+              "id": "ks-100",
+              "name": "Maraş-Eis",
+              "preis": 3.0,
+              "text": "Maraş Dondurma",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/koz-cafe/eis.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Cocktails – alkoholfrei",
+          "bild": "img/motiv/kozember.svg",
+          "items": [
+            {
+              "id": "ks-101",
+              "name": "Köz Ember",
+              "preis": 8.9,
+              "text": "Signature 0,4 l · Blutorange, Ingwer, Limette, Ginger Beer, über Glut geräucherter Rosmarin",
+              "bild": "img/motiv/kozember.svg"
+            },
+            {
+              "id": "ks-102",
+              "name": "Nar Spritz",
+              "preis": 7.9,
+              "text": "Signature 0,4 l · Granatapfel, Limette, frische Minze, Tonic Water",
+              "zusatz": [
+                "12"
+              ],
+              "bild": "img/motiv/narspritz.svg"
+            },
+            {
+              "id": "ks-103",
+              "name": "Limonana",
+              "preis": 6.9,
+              "text": "Signature 0,4 l · türkische Minzlimonade: Zitrone, frische Minze, Rohrzucker, Soda",
+              "bild": "img/motiv/limonana.svg"
+            },
+            {
+              "id": "ks-104",
+              "name": "Virgin Mojito",
+              "preis": 7.5,
+              "text": "0,3 l · Limette, frische Minze, Rohrzucker, Soda",
+              "bild": "img/motiv/mojito.svg"
+            },
+            {
+              "id": "ks-105",
+              "name": "Virgin Colada",
+              "preis": 7.9,
+              "text": "0,3 l · Ananas, Kokos, Sahne",
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/colada.svg"
+            },
+            {
+              "id": "ks-106",
+              "name": "Ipanema",
+              "preis": 7.5,
+              "text": "0,3 l · Limette, Rohrzucker, Maracuja, Ginger Ale",
+              "bild": "img/motiv/ipanema.svg"
+            },
+            {
+              "id": "ks-107",
+              "name": "Virgin Sunrise",
+              "preis": 7.5,
+              "text": "0,3 l · Orange, Zitrone, Grenadine",
+              "zusatz": [
+                "1"
+              ],
+              "bild": "img/motiv/sunrise.svg"
+            },
+            {
+              "id": "ks-108",
+              "name": "Shirley Temple",
+              "preis": 6.9,
+              "text": "0,3 l · Ginger Ale, Grenadine, Limette",
+              "zusatz": [
+                "1"
+              ],
+              "bild": "img/motiv/shirley.svg"
+            },
+            {
+              "id": "ks-109",
+              "name": "Florida",
+              "preis": 7.5,
+              "text": "0,3 l · Orange, Grapefruit, Zitrone, Soda",
+              "bild": "img/motiv/florida.svg"
+            },
+            {
+              "id": "ks-110",
+              "name": "Virgin on the Beach",
+              "preis": 7.5,
+              "text": "0,3 l · Pfirsich, Cranberry, Orange",
+              "bild": "img/motiv/onthebeach.svg"
+            },
+            {
+              "id": "ks-111",
+              "name": "Strawberry Daiquiri",
+              "preis": 7.5,
+              "text": "0,3 l · Erdbeeren, Limette, Rohrzucker – ohne Rum",
+              "bild": "img/motiv/daiquiri.svg"
+            },
+            {
+              "id": "ks-112",
+              "name": "Virgin Mary",
+              "preis": 7.5,
+              "text": "0,3 l · Tomatensaft, Zitrone, Worcestershire-Sauce, Tabasco, Selleriesalz",
+              "allergene": [
+                "d",
+                "i",
+                "l"
+              ],
+              "bild": "img/motiv/virginmary.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Softdrinks",
+          "bild": "img/motiv/cola.svg",
+          "items": [
+            {
+              "id": "ks-113",
+              "name": "Coca-Cola 0,33 l",
+              "preis": 3.0,
+              "zusatz": [
+                "1",
+                "8",
+                "11"
+              ],
               "bild": "img/motiv/cola.svg"
             },
             {
-              "id": "ks10",
-              "name": "Mineralwasser 0,75 l",
-              "preis": 5.9,
-              "bild": "img/motiv/wasser.svg"
+              "id": "ks-114",
+              "name": "Coca-Cola Zero 0,33 l",
+              "preis": 3.0,
+              "zusatz": [
+                "1",
+                "8",
+                "9",
+                "10",
+                "11"
+              ],
+              "bild": "img/motiv/cola-zero.svg"
+            },
+            {
+              "id": "ks-115",
+              "name": "Coca-Cola Light 0,33 l",
+              "preis": 3.0,
+              "zusatz": [
+                "1",
+                "8",
+                "9",
+                "10",
+                "11"
+              ],
+              "bild": "img/motiv/cola-light.svg"
+            },
+            {
+              "id": "ks-116",
+              "name": "Mezzo Mix 0,33 l",
+              "preis": 3.0,
+              "zusatz": [
+                "1",
+                "11"
+              ],
+              "bild": "img/motiv/mezzo.svg"
+            },
+            {
+              "id": "ks-117",
+              "name": "Fanta 0,33 l",
+              "preis": 3.0,
+              "zusatz": [
+                "2",
+                "9"
+              ],
+              "bild": "img/motiv/fanta.svg"
+            },
+            {
+              "id": "ks-118",
+              "name": "Sprite 0,33 l",
+              "preis": 3.0,
+              "zusatz": [
+                "9"
+              ],
+              "bild": "img/motiv/sprite.svg"
+            },
+            {
+              "id": "ks-119",
+              "name": "Uludağ Gazoz 0,33 l",
+              "preis": 3.0,
+              "bild": "img/motiv/gazoz.svg"
+            },
+            {
+              "id": "ks-120",
+              "name": "Fuze Tea 0,33 l",
+              "preis": 3.0,
+              "zusatz": [
+                "9"
+              ],
+              "bild": "img/motiv/fuzetea.svg"
             }
-          ],
-          "bild": "img/motiv/cola.svg"
+          ]
+        },
+        {
+          "kat": "Wasser & Säfte",
+          "bild": "img/motiv/orangensaft.svg",
+          "items": [
+            {
+              "id": "ks-121",
+              "name": "Mineralwasser 0,25 l",
+              "preis": 3.0,
+              "bild": "img/motiv/wasser.svg"
+            },
+            {
+              "id": "ks-122",
+              "name": "Stilles Wasser 0,25 l",
+              "preis": 3.0,
+              "bild": "img/motiv/wasser-still.svg"
+            },
+            {
+              "id": "ks-123",
+              "name": "Ayran 0,25 l",
+              "preis": 3.0,
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/ayran.svg"
+            },
+            {
+              "id": "ks-124",
+              "name": "Apfelschorle 0,25 l",
+              "preis": 3.0,
+              "bild": "img/motiv/schorle.svg"
+            },
+            {
+              "id": "ks-125",
+              "name": "Orangensaft 0,25 l",
+              "preis": 3.0,
+              "bild": "img/motiv/orangensaft.svg"
+            },
+            {
+              "id": "ks-126",
+              "name": "Kirschsaft 0,25 l",
+              "preis": 3.0,
+              "bild": "img/motiv/kirschsaft.svg"
+            },
+            {
+              "id": "ks-127",
+              "name": "Apfelsaft 0,25 l",
+              "preis": 3.0,
+              "bild": "img/motiv/apfelsaft.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Heißgetränke",
+          "bild": "img/motiv/tee.svg",
+          "items": [
+            {
+              "id": "ks-128",
+              "name": "Türkischer Tee (Ceylon)",
+              "preis": 2.0,
+              "bild": "img/motiv/tee.svg"
+            },
+            {
+              "id": "ks-129",
+              "name": "Espresso",
+              "preis": 3.0,
+              "zusatz": [
+                "11"
+              ],
+              "bild": "img/motiv/espresso.svg"
+            },
+            {
+              "id": "ks-130",
+              "name": "Kaffee",
+              "preis": 3.0,
+              "zusatz": [
+                "11"
+              ],
+              "bild": "img/motiv/kaffee.svg"
+            },
+            {
+              "id": "ks-131",
+              "name": "Cappuccino",
+              "preis": 3.0,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                "11"
+              ],
+              "bild": "img/motiv/cappuccino.svg"
+            },
+            {
+              "id": "ks-132",
+              "name": "Latte Macchiato",
+              "preis": 3.0,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                "11"
+              ],
+              "bild": "img/motiv/latte.svg"
+            },
+            {
+              "id": "ks-133",
+              "name": "Heiße Schokolade",
+              "preis": 3.0,
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/motiv/schoko.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Frühstück",
+          "bild": "img/koz-cafe/serpme.jpg",
+          "items": [
+            {
+              "id": "ks-134",
+              "name": "Frühstück am Tisch",
+              "preis": 19.9,
+              "text": "Serpme Kahvaltı · pro Person · Mo–Fr 8–12 Uhr",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h",
+                "k"
+              ],
+              "bild": "img/koz-cafe/serpme.jpg"
+            },
+            {
+              "id": "ks-135",
+              "name": "Frühstücksbuffet",
+              "preis": 19.9,
+              "text": "Açık Büfe Kahvaltı · pro Person · Sa, So & Feiertage 8–13 Uhr",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h",
+                "k"
+              ],
+              "bild": "img/koz-cafe/buffet.jpg"
+            },
+            {
+              "id": "ks-136",
+              "name": "Frühstücksbuffet für Kinder",
+              "preis": 9.9,
+              "text": "Çocuk Açık Büfe · pro Kind, 5 bis 10 Jahre",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h",
+                "k"
+              ],
+              "bild": "img/koz-cafe/buffet.jpg"
+            }
+          ]
         }
       ],
       "logo": "logos/koz-steak.png",
       "logoBg": "#221f20",
-      "logoIcon": "logos/koz-steak-icon.png"
+      "logoIcon": "logos/koz-steak-icon.png",
+      "echt": true,
+      "allergenInfo": true,
+      "kartenHinweis": "– = keine kennzeichnungspflichtigen Allergene. Garstufen: rare, medium rare, medium, well done. Gewichte = Rohgewicht. Fragen zu Allergenen oder Zusatzstoffen? Unser Servicepersonal berät Sie gern; die schriftliche Dokumentation liegt auf Nachfrage bereit. Alle Preise in Euro inkl. MwSt. und Bedienung."
     },
     {
       "id": "koz-cafe",

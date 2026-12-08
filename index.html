@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#21151a">
+<meta name="theme-color" content="#f7f0e3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Goldbach">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@
    COLOUR Schwarz #070606, Gold #d6af5c / #f1d79a (Schriften, Linien), Rot #b3122b (Siegel, Knöpfe)
    TYPE   Cormorant Garamond (Titel, Namen) + Manrope (Text, Preise)
    LAYOUT schmale Kopfzeile, Bühne oben, eine Spalte bis 760px, Menü unten wie in einer App */
-:root{color-scheme:dark;--bg:#21151a;--s1:#2b1c21;--s2:#36242a;--ink:#f7eee0;--mute:#c2b3a3;--hair:#e0bb6a40;--hair2:#e0bb6a80;--gold:#e3bd68;--gold2:#f7e1a8;--gold3:#a8823a;--red:#b3122b;--red2:#e0324b;--ok:#5fc987;--bad:#ff5b6b;--brand:#b3122b;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#f7f0e3;--s1:#fffaf2;--s2:#fffdf9;--ink:#2b1b14;--mute:#7d6b5a;--hair:#b8862b30;--hair2:#b8862b6b;--gold:#b8862b;--gold2:#8a5f16;--gold3:#6b470f;--red:#a50f29;--red2:#c8102e;--ok:#1f8a4c;--bad:#c8102e;--brand:#a50f29;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:radial-gradient(70% 38% at 85% -8%,#6a0f20c0 0%,transparent 70%) no-repeat,radial-gradient(60% 30% at 0% 0%,#4a3410a0 0%,transparent 65%) no-repeat,var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);overflow-x:clip;min-height:100svh;-webkit-font-smoothing:antialiased}
@@ -213,6 +213,43 @@ label.lb{display:block;font:600 11.5px var(--sans);letter-spacing:.14em;text-tra
 .bz-l a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 10px;border-radius:999px;border:1px solid var(--hair2);background:#00000033;color:var(--gold2);font:600 13px var(--sans);text-decoration:none}
 .bz-l a.hot{border-color:var(--red2);background:#b3122b40;color:#fff}
 .bz-l a:active{background:var(--gold);color:#140f06}
+/* Helles Design: Creme-Hintergrund, dunkles Gold, Rot als Akzent */
+body{background:radial-gradient(70% 38% at 85% -8%,#c8102e14 0%,transparent 70%) no-repeat,radial-gradient(60% 30% at 0% 0%,#e9c77a40 0%,transparent 65%) no-repeat,var(--bg)}
+.top{background:#f7f0e3e6}
+.tabs{background:#fffaf2f0;box-shadow:0 -8px 24px -18px #6b470f55}
+.tabs button{color:#9a8a78}
+.btabs{background:#f7f0e3f2}
+.seg button[aria-pressed=true],.follow[aria-pressed=true],.tile .tag,.bz-h .tag{color:#fff;background:linear-gradient(180deg,#c99a3c,#a87a22)}
+.hero::before{background:radial-gradient(50% 50% at 50% 50%,#c8102e12,transparent 70%)}
+.hero h2{background:linear-gradient(180deg,#c99a3c 0%,#a87a22 45%,#6b470f 100%);-webkit-background-clip:text;background-clip:text}
+.bz{background:linear-gradient(180deg,#fffdf9,#fff7ea);border:1px solid var(--hair2);box-shadow:0 1px 0 #fff inset,0 14px 30px -22px #6b470f80}
+.bz::after{display:none}
+.bz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--red2),var(--red))}
+.bz-h .ic,.tile .ic{background:#c8102e0d;border-color:var(--gold);color:var(--red);box-shadow:0 0 0 4px #b8862b14}
+.bz-t small,.tile small{color:var(--gold)}
+.bz-l a{background:#fff;color:var(--gold2)}
+.bz-l a.hot{background:linear-gradient(180deg,var(--red2),var(--red));border-color:var(--red);color:#fff}
+.bz-l a:active{background:var(--gold);color:#fff}
+.tile{background:linear-gradient(180deg,#fffdf9,#fff7ea)}
+.tile::after{display:none}
+.bhead{background:radial-gradient(90% 120% at 100% 0%,#c8102e1f 0%,#f3e4c8 55%,#f7f0e3 100%)}
+.bhead .back,.follow{background:#ffffffb3;border-color:var(--hair2)}
+.bhead .ic{background:#fff;color:var(--red)}
+.bhead h2{background:linear-gradient(180deg,#b8862b,#8a5f16 55%,#6b470f);-webkit-background-clip:text;background-clip:text}
+.bhead p{color:var(--gold)}
+.note{background:#fffaf2;color:var(--ink)}
+.note.ok{background:#eaf6ee;border-color:#1f8a4c40}
+.tbl{background:linear-gradient(90deg,#eaf6ee,#f3faf5);border-color:#1f8a4c40}
+.demo{background:#fff7e6;border-color:#d4b06a;color:var(--gold2)}
+.cartbar{background:#2b1b14f2;color:#fff7e6}
+.toast{background:#2b1b14f5;color:#f7e1a8}
+textarea{background:#fff}
+textarea::placeholder,.foot{color:#a09080}
+.st{background:#eee;color:#555}.st.gesendet{background:#f6e7c6}.st.angenommen{background:#e3edfb;color:#2659a8}.st.fertig{background:#e2f3e8}.st.abgelehnt{background:#fbe3e6}
+.steps i{background:#2b1b1414}
+.tog{background:#e6dccb}.tog::after{background:#fff;box-shadow:0 1px 3px #0003}.tog:checked::after{background:#fff}
+.sheet{background:#2b1b1466}
+.qty button.minus{background:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>

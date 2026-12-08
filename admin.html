@@ -87,6 +87,22 @@
   /* ---------- Inhalte ---------- */
   const inp = (lbl, attr, val = '', type = 'text', ph = '') => `<div><label>${esc(lbl)}</label>${type === 'textarea' ? `<textarea ${attr} placeholder="${esc(ph)}">${esc(val)}</textarea>` : `<input type="${type}" ${attr} value="${esc(val)}" placeholder="${esc(ph)}"${type === 'number' ? ' step="0.01" min="0"' : ''}>`}</div>`;
   const fp = p => `data-p="${esc(p)}"`;
+
+  /* ---------- Öffnungszeiten ---------- */
+  const OZ = [['mo', 'Montag'], ['di', 'Dienstag'], ['mi', 'Mittwoch'], ['do', 'Donnerstag'], ['fr', 'Freitag'], ['sa', 'Samstag'], ['so', 'Sonntag'], ['feiertag', 'Feiertage']];
+  function hoursEditor(m) {
+    const o = m.oeffnung || {};
+    return `<h3 style="margin-top:18px">Öffnungszeiten</h3><p class="muted" style="margin:4px 0 0">Daraus zeigt die App automatisch „Geöffnet“ (grün) oder „Geschlossen“ (rot). Ende nach Mitternacht (z. B. 01:00) ist möglich. Feiertage = gesetzliche Feiertage in Baden-Württemberg.</p>
+      <table class="oz"><tbody>${OZ.map(([k, l]) => { const v = o[k], cl = k in o ? v === null : k === 'feiertag' ? false : !v; const same = k === 'feiertag' && !(k in o);
+        return `<tr><th>${l}</th><td><input type="time" data-oz="${k}.0" value="${v ? v[0] : ''}" ${cl || same ? 'disabled' : ''}></td><td>–</td><td><input type="time" data-oz="${k}.1" value="${v ? v[1] : ''}" ${cl || same ? 'disabled' : ''}></td><td><label class="ozc"><input type="checkbox" data-ozc="${k}" ${cl ? 'checked' : ''}> zu</label>${k === 'feiertag' ? `<label class="ozc"><input type="checkbox" data-ozs ${same ? 'checked' : ''}> wie normaler Tag</label>` : ''}</td></tr>`; }).join('')}</tbody></table>`;
+  }
+  const WDS = ['mo', 'di', 'mi', 'do', 'fr', 'sa', 'so'], WDK = { mo: 'Mo', di: 'Di', mi: 'Mi', do: 'Do', fr: 'Fr', sa: 'Sa', so: 'So' };
+  function hoursText(o) {
+    const f = v => v ? `${v[0]}–${v[1]}` : 'geschlossen', parts = []; let i = 0;
+    while (i < 7) { let j = i; while (j + 1 < 7 && f(o[WDS[j + 1]]) === f(o[WDS[i]])) j++; parts.push(`${WDK[WDS[i]]}${j > i ? '–' + WDK[WDS[j]] : ''} ${f(o[WDS[i]])}`); i = j + 1; }
+    if ('feiertag' in o) parts.push(`Feiertage ${f(o.feiertag)}`);
+    return parts.join(' · ');
+  }
   function renderEdit() {
     const D = S.D, m = brand(S.shop), mi = D.marken.indexOf(m);
     $('noTok').hidden = !!S.token;
@@ -110,7 +126,8 @@
         <div class="list" style="margin-top:12px">${news}</div></div>
       ${m.goldpreise ? '' : `<div class="card"><h3>${esc(m.kartenTitel || 'Speisekarte')} & Preise</h3><p class="muted" style="margin:4px 0 0">„Da“ abhaken = verfügbar und bestellbar. Ohne Haken steht der Eintrag in der App als „aus“.</p>${karte}
         <div class="row" style="margin-top:14px"><button class="btn" data-act="addKat">+ Kategorie</button></div></div>`}
-      <div class="card"><h3>Infos</h3><div class="grid2">${inp('Name', fp(`marken.${mi}.name`), m.name)}${inp('Art', fp(`marken.${mi}.art`), m.art)}${inp('Öffnungszeiten', fp(`marken.${mi}.zeiten`), m.zeiten || '')}${inp('Telefon', fp(`marken.${mi}.telefon`), m.telefon || '', 'tel')}${inp('Adresse', fp(`marken.${mi}.adresse`), m.adresse || '')}${inp('Symbol (Emoji)', fp(`marken.${mi}.emoji`), m.emoji || '')}</div>${inp('Beschreibung', fp(`marken.${mi}.info`), m.info || '', 'textarea')}
+      <div class="card"><h3>Infos</h3><div class="grid2">${inp('Name', fp(`marken.${mi}.name`), m.name)}${inp('Art', fp(`marken.${mi}.art`), m.art)}${inp('Telefon', fp(`marken.${mi}.telefon`), m.telefon || '', 'tel')}${inp('Adresse', fp(`marken.${mi}.adresse`), m.adresse || '')}${inp('Symbol (Emoji)', fp(`marken.${mi}.emoji`), m.emoji || '')}</div>${inp('Beschreibung', fp(`marken.${mi}.info`), m.info || '', 'textarea')}
+        ${hoursEditor(m)}
         ${m.goldpreise ? '' : `<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" data-act="toggleOrder" ${m.bestellen ? 'checked' : ''}> Tischbestellung per QR-Code anbieten</label>`}</div>`;
   }
   function markDirty() { dirty = true; $('savebar').hidden = false; $('saveMsg').textContent = ''; }
@@ -139,6 +156,13 @@
   $('editBody').addEventListener('change', e => {
     const m = brand(S.shop);
     if (e.target.dataset.aus) { const [ki, ii] = e.target.dataset.aus.split('.'); const it = m.karte[ki].items[ii]; if (e.target.checked) delete it.aus; else it.aus = true; markDirty(); }
+    if (e.target.dataset.oz || e.target.dataset.ozc || 'ozs' in e.target.dataset) {
+      const o = (m.oeffnung ||= {}), ds = e.target.dataset;
+      if (ds.oz) { const [k, i] = ds.oz.split('.'); const v = o[k] || ['', '']; v[+i] = e.target.value; o[k] = v; }
+      else if (ds.ozc) { const k = ds.ozc; o[k] = e.target.checked ? null : (o[k] || ['10:00', '20:00']); }
+      else { if (e.target.checked) delete o.feiertag; else o.feiertag = o.mo || ['10:00', '20:00']; }
+      m.zeiten = hoursText(o); markDirty(); renderEdit(); return;
+    }
     if (e.target.dataset.act === 'startKarte') { S.D.startKarte = e.target.value; markDirty(); }
         if (e.target.dataset.act === 'toggleOrder') { m.bestellen = e.target.checked; markDirty(); }
   });

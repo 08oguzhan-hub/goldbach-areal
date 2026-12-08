@@ -47,6 +47,40 @@
       "emoji": "🥩",
       "bestellen": true,
       "zeiten": "So–Do 08:00–01:00 · Fr–Sa 08:00–02:00 · Feiertage 08:00–01:00",
+      "oeffnung": {
+        "mo": [
+          "08:00",
+          "01:00"
+        ],
+        "di": [
+          "08:00",
+          "01:00"
+        ],
+        "mi": [
+          "08:00",
+          "01:00"
+        ],
+        "do": [
+          "08:00",
+          "01:00"
+        ],
+        "fr": [
+          "08:00",
+          "02:00"
+        ],
+        "sa": [
+          "08:00",
+          "02:00"
+        ],
+        "so": [
+          "08:00",
+          "01:00"
+        ],
+        "feiertag": [
+          "08:00",
+          "01:00"
+        ]
+      },
       "telefon": "",
       "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Steaks und Grillgerichte vom Holzkohlegrill.",
@@ -148,6 +182,40 @@
       "emoji": "☕",
       "bestellen": true,
       "zeiten": "So–Do 08:00–01:00 · Fr–Sa 08:00–02:00 · Feiertage 08:00–01:00",
+      "oeffnung": {
+        "mo": [
+          "08:00",
+          "01:00"
+        ],
+        "di": [
+          "08:00",
+          "01:00"
+        ],
+        "mi": [
+          "08:00",
+          "01:00"
+        ],
+        "do": [
+          "08:00",
+          "01:00"
+        ],
+        "fr": [
+          "08:00",
+          "02:00"
+        ],
+        "sa": [
+          "08:00",
+          "02:00"
+        ],
+        "so": [
+          "08:00",
+          "01:00"
+        ],
+        "feiertag": [
+          "08:00",
+          "01:00"
+        ]
+      },
       "telefon": "",
       "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
       "info": "Türkisches Frühstück, warme Küche und Kaffeespezialitäten.",
@@ -247,6 +315,36 @@
       "emoji": "🍨",
       "bestellen": true,
       "zeiten": "Mo–So 10:00–22:00",
+      "oeffnung": {
+        "mo": [
+          "10:00",
+          "22:00"
+        ],
+        "di": [
+          "10:00",
+          "22:00"
+        ],
+        "mi": [
+          "10:00",
+          "22:00"
+        ],
+        "do": [
+          "10:00",
+          "22:00"
+        ],
+        "fr": [
+          "10:00",
+          "22:00"
+        ],
+        "sa": [
+          "10:00",
+          "22:00"
+        ],
+        "so": [
+          "10:00",
+          "22:00"
+        ]
+      },
       "telefon": "",
       "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Hausgemachtes Eis, Waffeln und Kuchen.",
@@ -339,6 +437,34 @@
       "emoji": "🛒",
       "bestellen": false,
       "zeiten": "Mo–Sa 08:00–20:00 · So geschlossen",
+      "oeffnung": {
+        "mo": [
+          "08:00",
+          "20:00"
+        ],
+        "di": [
+          "08:00",
+          "20:00"
+        ],
+        "mi": [
+          "08:00",
+          "20:00"
+        ],
+        "do": [
+          "08:00",
+          "20:00"
+        ],
+        "fr": [
+          "08:00",
+          "20:00"
+        ],
+        "sa": [
+          "08:00",
+          "20:00"
+        ],
+        "so": null,
+        "feiertag": null
+      },
       "telefon": "",
       "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Lebensmittel, frisches Obst und Gemüse, türkische Spezialitäten.",
@@ -433,6 +559,34 @@
       "emoji": "💎",
       "bestellen": false,
       "zeiten": "Mo–Sa 10:00–18:00 · So & Feiertage geschlossen",
+      "oeffnung": {
+        "mo": [
+          "10:00",
+          "18:00"
+        ],
+        "di": [
+          "10:00",
+          "18:00"
+        ],
+        "mi": [
+          "10:00",
+          "18:00"
+        ],
+        "do": [
+          "10:00",
+          "18:00"
+        ],
+        "fr": [
+          "10:00",
+          "18:00"
+        ],
+        "sa": [
+          "10:00",
+          "18:00"
+        ],
+        "so": null,
+        "feiertag": null
+      },
       "telefon": "",
       "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Gold- und Diamantschmuck, An- und Verkauf von Gold und Münzen.",
@@ -459,6 +613,36 @@
       "emoji": "🌯",
       "bestellen": true,
       "zeiten": "Mo–So 11:00–22:00",
+      "oeffnung": {
+        "mo": [
+          "11:00",
+          "22:00"
+        ],
+        "di": [
+          "11:00",
+          "22:00"
+        ],
+        "mi": [
+          "11:00",
+          "22:00"
+        ],
+        "do": [
+          "11:00",
+          "22:00"
+        ],
+        "fr": [
+          "11:00",
+          "22:00"
+        ],
+        "sa": [
+          "11:00",
+          "22:00"
+        ],
+        "so": [
+          "11:00",
+          "22:00"
+        ]
+      },
       "telefon": "",
       "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Döner vom Spieß und Tantuni nach Mersiner Art.",

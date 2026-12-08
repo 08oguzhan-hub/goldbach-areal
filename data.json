@@ -101,15 +101,18 @@
             {
               "id": "ks1",
               "name": "Hummus mit Fladenbrot",
-              "preis": 6.5
+              "preis": 6.5,
+              "bild": "img/koz-cafe/humus.jpg"
             },
             {
               "id": "ks2",
               "name": "Gegrillter Halloumi",
               "text": "mit Granatapfel",
-              "preis": 8.9
+              "preis": 8.9,
+              "bild": "img/motiv/halloumi.svg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/humus.jpg"
         },
         {
           "kat": "Steaks",
@@ -118,20 +121,24 @@
               "id": "ks3",
               "name": "Rumpsteak 250 g",
               "text": "mit Beilage nach Wahl",
-              "preis": 26.9
+              "preis": 26.9,
+              "bild": "img/motiv/steak.svg"
             },
             {
               "id": "ks4",
               "name": "Rib-Eye 300 g",
               "text": "30 Tage dry aged",
-              "preis": 34.9
+              "preis": 34.9,
+              "bild": "img/motiv/steak.svg"
             },
             {
               "id": "ks5",
               "name": "Rinderfilet 200 g",
-              "preis": 36.5
+              "preis": 36.5,
+              "bild": "img/motiv/steak.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/steak.svg"
         },
         {
           "kat": "Burger",
@@ -140,14 +147,17 @@
               "id": "ks6",
               "name": "Köz Burger",
               "text": "Rind, Cheddar, Röstzwiebeln",
-              "preis": 15.9
+              "preis": 15.9,
+              "bild": "img/motiv/burger.svg"
             },
             {
               "id": "ks7",
               "name": "Chicken Burger",
-              "preis": 13.9
+              "preis": 13.9,
+              "bild": "img/motiv/burger.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/burger.svg"
         },
         {
           "kat": "Getränke",
@@ -155,19 +165,23 @@
             {
               "id": "ks8",
               "name": "Ayran",
-              "preis": 3.2
+              "preis": 3.2,
+              "bild": "img/motiv/ayran.svg"
             },
             {
               "id": "ks9",
               "name": "Cola 0,33 l",
-              "preis": 3.5
+              "preis": 3.5,
+              "bild": "img/motiv/cola.svg"
             },
             {
               "id": "ks10",
               "name": "Mineralwasser 0,75 l",
-              "preis": 5.9
+              "preis": 5.9,
+              "bild": "img/motiv/wasser.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/cola.svg"
         }
       ],
       "logo": "logos/koz-steak.png",
@@ -797,77 +811,92 @@
             {
               "id": "kc-074",
               "name": "Coca-Cola",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/cola.svg"
             },
             {
               "id": "kc-075",
               "name": "Coca-Cola Zero",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/cola-zero.svg"
             },
             {
               "id": "kc-076",
               "name": "Coca-Cola Light",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/cola-light.svg"
             },
             {
               "id": "kc-077",
               "name": "Mezzo Mix",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/mezzo.svg"
             },
             {
               "id": "kc-078",
               "name": "Fanta",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/fanta.svg"
             },
             {
               "id": "kc-079",
               "name": "Sprite",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/sprite.svg"
             },
             {
               "id": "kc-080",
               "name": "Uludağ Gazoz",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/gazoz.svg"
             },
             {
               "id": "kc-081",
               "name": "Fuze Tea",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/fuzetea.svg"
             },
             {
               "id": "kc-082",
               "name": "Apfelschorle",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/schorle.svg"
             },
             {
               "id": "kc-083",
               "name": "Mineralwasser",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/wasser.svg"
             },
             {
               "id": "kc-084",
               "name": "Stilles Wasser",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/wasser-still.svg"
             },
             {
               "id": "kc-085",
               "name": "Yayık Ayran",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/ayran.svg"
             },
             {
               "id": "kc-086",
               "name": "Orangensaft",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/orangensaft.svg"
             },
             {
               "id": "kc-087",
               "name": "Kirschsaft",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/kirschsaft.svg"
             },
             {
               "id": "kc-088",
               "name": "Apfelsaft",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/apfelsaft.svg"
             }
           ],
           "bild": "img/koz-cafe/softdrinks.jpg"
@@ -878,32 +907,38 @@
             {
               "id": "kc-089",
               "name": "Ceylon-Tee",
-              "preis": 2.0
+              "preis": 2.0,
+              "bild": "img/motiv/tee.svg"
             },
             {
               "id": "kc-090",
               "name": "Espresso",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/espresso.svg"
             },
             {
               "id": "kc-091",
               "name": "Kaffee",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/kaffee.svg"
             },
             {
               "id": "kc-092",
               "name": "Cappuccino",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/cappuccino.svg"
             },
             {
               "id": "kc-093",
               "name": "Latte Macchiato",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/latte.svg"
             },
             {
               "id": "kc-094",
               "name": "Heiße Schokolade",
-              "preis": 3.0
+              "preis": 3.0,
+              "bild": "img/motiv/schoko.svg"
             }
           ],
           "bild": "img/koz-cafe/tee.jpg"
@@ -969,25 +1004,30 @@
               "id": "ei1",
               "name": "Eiskugel",
               "text": "Sorte bitte in der Notiz angeben",
-              "preis": 1.8
+              "preis": 1.8,
+              "bild": "img/motiv/eiskugel.svg"
             },
             {
               "id": "ei2",
               "name": "Spaghetti-Eis",
-              "preis": 7.5
+              "preis": 7.5,
+              "bild": "img/motiv/spaghettieis.svg"
             },
             {
               "id": "ei3",
               "name": "Erdbeerbecher",
-              "preis": 8.5
+              "preis": 8.5,
+              "bild": "img/motiv/eisbecher.svg"
             },
             {
               "id": "ei4",
               "name": "Bratapfel-Eis",
               "text": "Winterkarte",
-              "preis": 7.9
+              "preis": 7.9,
+              "bild": "img/motiv/bratapfel.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/eisbecher.svg"
         },
         {
           "kat": "Waffeln & Kuchen",
@@ -995,19 +1035,23 @@
             {
               "id": "ei5",
               "name": "Waffel mit heißen Kirschen",
-              "preis": 6.9
+              "preis": 6.9,
+              "bild": "img/motiv/waffel.svg"
             },
             {
               "id": "ei6",
               "name": "Kaiserschmarrn",
-              "preis": 9.5
+              "preis": 9.5,
+              "bild": "img/motiv/kaiserschmarrn.svg"
             },
             {
               "id": "ei7",
               "name": "Käsekuchen",
-              "preis": 4.2
+              "preis": 4.2,
+              "bild": "img/motiv/kuchen.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/waffel.svg"
         },
         {
           "kat": "Getränke",
@@ -1015,19 +1059,23 @@
             {
               "id": "ei8",
               "name": "Latte Macchiato",
-              "preis": 4.2
+              "preis": 4.2,
+              "bild": "img/motiv/latte.svg"
             },
             {
               "id": "ei9",
               "name": "Heiße Schokolade",
-              "preis": 3.9
+              "preis": 3.9,
+              "bild": "img/motiv/schoko.svg"
             },
             {
               "id": "ei10",
               "name": "Eiskaffee",
-              "preis": 5.5
+              "preis": 5.5,
+              "bild": "img/motiv/eiskaffee.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/eiskaffee.svg"
         }
       ],
       "logo": "logos/eiscafe.png",
@@ -1100,21 +1148,25 @@
               "id": "sm1",
               "name": "Tomaten",
               "text": "pro kg",
-              "preis": 2.49
+              "preis": 2.49,
+              "bild": "img/motiv/tomaten.svg"
             },
             {
               "id": "sm2",
               "name": "Gurken",
               "text": "pro Stück",
-              "preis": 0.69
+              "preis": 0.69,
+              "bild": "img/motiv/gurken.svg"
             },
             {
               "id": "sm3",
               "name": "Mandarinen",
               "text": "pro kg",
-              "preis": 1.99
+              "preis": 1.99,
+              "bild": "img/motiv/mandarinen.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/tomaten.svg"
         },
         {
           "kat": "Bäckerei",
@@ -1122,14 +1174,17 @@
             {
               "id": "sm4",
               "name": "Fladenbrot",
-              "preis": 1.2
+              "preis": 1.2,
+              "bild": "img/motiv/fladenbrot.svg"
             },
             {
               "id": "sm5",
               "name": "Simit",
-              "preis": 0.9
+              "preis": 0.9,
+              "bild": "img/motiv/simit.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/simit.svg"
         },
         {
           "kat": "Feinkost",
@@ -1137,19 +1192,23 @@
             {
               "id": "sm6",
               "name": "Weißkäse 400 g",
-              "preis": 4.49
+              "preis": 4.49,
+              "bild": "img/motiv/kaese.svg"
             },
             {
               "id": "sm7",
               "name": "Sucuk 250 g",
-              "preis": 3.99
+              "preis": 3.99,
+              "bild": "img/motiv/sucuk.svg"
             },
             {
               "id": "sm8",
               "name": "Oliven 500 g",
-              "preis": 3.29
+              "preis": 3.29,
+              "bild": "img/motiv/oliven.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/oliven.svg"
         }
       ],
       "logo": "logos/supermarkt.png",
@@ -1268,20 +1327,24 @@
             {
               "id": "kd1",
               "name": "Döner im Brot",
-              "preis": 7.5
+              "preis": 7.5,
+              "bild": "img/motiv/doener.svg"
             },
             {
               "id": "kd2",
               "name": "Dürüm Döner",
-              "preis": 8.0
+              "preis": 8.0,
+              "bild": "img/motiv/duerum.svg"
             },
             {
               "id": "kd3",
               "name": "Döner-Teller",
               "text": "mit Reis oder Pommes",
-              "preis": 12.9
+              "preis": 12.9,
+              "bild": "img/koz-cafe/donerteller.jpg"
             }
-          ]
+          ],
+          "bild": "img/motiv/doener.svg"
         },
         {
           "kat": "Tantuni",
@@ -1289,14 +1352,17 @@
             {
               "id": "kd4",
               "name": "Tantuni Dürüm",
-              "preis": 8.5
+              "preis": 8.5,
+              "bild": "img/motiv/duerum.svg"
             },
             {
               "id": "kd5",
               "name": "Tantuni Teller",
-              "preis": 12.5
+              "preis": 12.5,
+              "bild": "img/motiv/doenerteller.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/duerum.svg"
         },
         {
           "kat": "Beilagen & Getränke",
@@ -1304,19 +1370,23 @@
             {
               "id": "kd6",
               "name": "Pommes",
-              "preis": 3.5
+              "preis": 3.5,
+              "bild": "img/motiv/pommes.svg"
             },
             {
               "id": "kd7",
               "name": "Ayran",
-              "preis": 2.0
+              "preis": 2.0,
+              "bild": "img/motiv/ayran.svg"
             },
             {
               "id": "kd8",
               "name": "Şalgam",
-              "preis": 2.5
+              "preis": 2.5,
+              "bild": "img/motiv/salgam.svg"
             }
-          ]
+          ],
+          "bild": "img/motiv/pommes.svg"
         }
       ],
       "logo": "logos/koz-doener.png",

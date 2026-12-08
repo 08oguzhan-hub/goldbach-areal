@@ -237,21 +237,25 @@
               "id": "kc-001",
               "name": "Frühstück am Tisch",
               "preis": 19.9,
-              "text": "Serpme Kahvaltı · Mo–Fr 08:00–12:00"
+              "text": "Serpme Kahvaltı · Mo–Fr 08:00–12:00",
+              "bild": "img/koz-cafe/serpme.jpg"
             },
             {
               "id": "kc-002",
               "name": "Frühstücksbuffet",
               "preis": 19.9,
-              "text": "Açık Büfe Kahvaltı · Sa, So & Feiertage 08:00–13:00"
+              "text": "Açık Büfe Kahvaltı · Sa, So & Feiertage 08:00–13:00",
+              "bild": "img/koz-cafe/buffet.jpg"
             },
             {
               "id": "kc-003",
               "name": "Frühstücksbuffet für Kinder (5–10 Jahre)",
               "preis": 9.9,
-              "text": "Çocuk Açık Büfe Kahvaltı"
+              "text": "Çocuk Açık Büfe Kahvaltı",
+              "bild": "img/koz-cafe/buffet.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/serpme.jpg"
         },
         {
           "kat": "Suppen",
@@ -260,27 +264,32 @@
               "id": "kc-004",
               "name": "Linsensuppe",
               "preis": 6.0,
-              "text": "Mercimek Çorbası"
+              "text": "Mercimek Çorbası",
+              "bild": "img/koz-cafe/linsen.jpg"
             },
             {
               "id": "kc-005",
               "name": "Rote Linsensuppe",
               "preis": 6.0,
-              "text": "Ezo Gelin Çorbası"
+              "text": "Ezo Gelin Çorbası",
+              "bild": "img/koz-cafe/ezogelin.jpg"
             },
             {
               "id": "kc-006",
               "name": "Fleischsuppe",
               "preis": 8.0,
-              "text": "Paça Çorbası"
+              "text": "Paça Çorbası",
+              "bild": "img/koz-cafe/paca.jpg"
             },
             {
               "id": "kc-007",
               "name": "Kuttelsuppe",
               "preis": 8.0,
-              "text": "İşkembe Çorbası"
+              "text": "İşkembe Çorbası",
+              "bild": "img/koz-cafe/iskembe.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/linsen.jpg"
         },
         {
           "kat": "Salate",
@@ -289,39 +298,46 @@
               "id": "kc-008",
               "name": "Chef Salat",
               "preis": 8.9,
-              "text": "Chef Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Petersilie"
+              "text": "Chef Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Petersilie",
+              "bild": "img/koz-cafe/chef.jpg"
             },
             {
               "id": "kc-009",
               "name": "Köz Spezial Salat",
               "preis": 8.9,
-              "text": "Köz Özel Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Oliven, Granatapfel, Walnuss"
+              "text": "Köz Özel Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Oliven, Granatapfel, Walnuss",
+              "bild": "img/koz-cafe/kozozel.jpg"
             },
             {
               "id": "kc-010",
               "name": "Löffelsalat",
               "preis": 8.9,
-              "text": "Kaşık Salatası · klein gehackte Tomaten, Gurken, Paprika, Käse"
+              "text": "Kaşık Salatası · klein gehackte Tomaten, Gurken, Paprika, Käse",
+              "bild": "img/koz-cafe/kasik.jpg"
             },
             {
               "id": "kc-011",
               "name": "Gavurdag Salat",
               "preis": 8.9,
-              "text": "Gavurdağ Salatası · klein gehackte Tomaten, Gurken, Paprika, Käse, Walnuss, Granatapfel"
+              "text": "Gavurdağ Salatası · klein gehackte Tomaten, Gurken, Paprika, Käse, Walnuss, Granatapfel",
+              "bild": "img/koz-cafe/gavurdag.jpg"
             },
             {
               "id": "kc-012",
               "name": "Gemischter Salat",
               "preis": 8.9,
-              "text": "Karışık Salatası · Salat, Gurken, Tomaten, Paprika, Mais"
+              "text": "Karışık Salatası · Salat, Gurken, Tomaten, Paprika, Mais",
+              "bild": "img/koz-cafe/karisik.jpg"
             },
             {
               "id": "kc-013",
               "name": "Hirtensalat",
               "preis": 8.9,
-              "text": "Çoban Salatası · Tomaten, Gurken, Käse, Petersilie"
+              "text": "Çoban Salatası · Tomaten, Gurken, Käse, Petersilie",
+              "bild": "img/koz-cafe/coban.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/kozozel.jpg"
         },
         {
           "kat": "Vorspeisen",
@@ -330,99 +346,116 @@
               "id": "kc-014",
               "name": "Scharfe Gemüse-Salsa",
               "preis": 4.9,
-              "text": "Antep Ezme · Paprika rot & grün, Zwiebel, Tomatenmark, Chili, Petersilie"
+              "text": "Antep Ezme · Paprika rot & grün, Zwiebel, Tomatenmark, Chili, Petersilie",
+              "bild": "img/koz-cafe/antep.jpg"
             },
             {
               "id": "kc-015",
               "name": "Sellerie-Creme",
               "preis": 4.9,
-              "text": "Kereviz Salatası · Joghurt, Knoblauch"
+              "text": "Kereviz Salatası · Joghurt, Knoblauch",
+              "bild": "img/koz-cafe/kereviz.jpg"
             },
             {
               "id": "kc-016",
               "name": "Karotten-Creme",
               "preis": 4.9,
-              "text": "Havuç Tarator · Karotten, Joghurt, Mayonnaise & Knoblauch"
+              "text": "Havuç Tarator · Karotten, Joghurt, Mayonnaise & Knoblauch",
+              "bild": "img/koz-cafe/havuc.jpg"
             },
             {
               "id": "kc-017",
               "name": "Kartoffelsalat nach russischer Art",
               "preis": 4.9,
-              "text": "Rus Salatası · Mais, Karotten, Erbsen, Gurken, Kartoffeln, Mayonnaise"
+              "text": "Rus Salatası · Mais, Karotten, Erbsen, Gurken, Kartoffeln, Mayonnaise",
+              "bild": "img/koz-cafe/rus.jpg"
             },
             {
               "id": "kc-018",
               "name": "Gegrillte Aubergine",
               "preis": 4.9,
-              "text": "Közlenmiş Patlıcan · Paprika, Auberginen & Olivenöl"
+              "text": "Közlenmiş Patlıcan · Paprika, Auberginen & Olivenöl",
+              "bild": "img/koz-cafe/kozpatlican.jpg"
             },
             {
               "id": "kc-019",
               "name": "Auberginen-Creme",
               "preis": 4.9,
-              "text": "Patlıcan Ezme · gegrillte Auberginen, Joghurt, Knoblauch, Olivenöl"
+              "text": "Patlıcan Ezme · gegrillte Auberginen, Joghurt, Knoblauch, Olivenöl",
+              "bild": "img/koz-cafe/patezme.jpg"
             },
             {
               "id": "kc-020",
               "name": "Hummus",
               "preis": 4.9,
-              "text": "Humus · Kichererbsen, Sesampaste & Olivenöl"
+              "text": "Humus · Kichererbsen, Sesampaste & Olivenöl",
+              "bild": "img/koz-cafe/humus.jpg"
             },
             {
               "id": "kc-021",
               "name": "Hummus mit Pastırma",
               "preis": 6.9,
-              "text": "Pastırmalı Humus · Kichererbsen, Sesampaste, Olivenöl, Pastırma"
+              "text": "Pastırmalı Humus · Kichererbsen, Sesampaste, Olivenöl, Pastırma",
+              "bild": "img/koz-cafe/pastirmahumus.jpg"
             },
             {
               "id": "kc-022",
               "name": "Tsatsiki",
               "preis": 4.9,
-              "text": "Cacık · mit Gurken, Minze & Joghurt"
+              "text": "Cacık · mit Gurken, Minze & Joghurt",
+              "bild": "img/koz-cafe/cacik.jpg"
             },
             {
               "id": "kc-023",
               "name": "Creme Haydari",
               "preis": 4.9,
-              "text": "Haydari · Joghurt, Dill, Knoblauch & Kräuter"
+              "text": "Haydari · Joghurt, Dill, Knoblauch & Kräuter",
+              "bild": "img/koz-cafe/haydari.jpg"
             },
             {
               "id": "kc-024",
               "name": "Scharfe Joghurt-Creme",
               "preis": 4.9,
-              "text": "Acılı Atom · Joghurt, Chili, Kräuter & Olivenöl"
+              "text": "Acılı Atom · Joghurt, Chili, Kräuter & Olivenöl",
+              "bild": "img/koz-cafe/atom.jpg"
             },
             {
               "id": "kc-025",
               "name": "Rote-Bete-Creme",
               "preis": 4.9,
-              "text": "Pembe Sultan · Joghurt & Rote Bete"
+              "text": "Pembe Sultan · Joghurt & Rote Bete",
+              "bild": "img/koz-cafe/pembe.jpg"
             },
             {
               "id": "kc-026",
               "name": "Gefüllte Bulgur-Bällchen (Stück)",
               "preis": 3.0,
-              "text": "İçli Köfte"
+              "text": "İçli Köfte",
+              "bild": "img/koz-cafe/icli.jpg"
             },
             {
               "id": "kc-027",
               "name": "Vegane Bulgur-Köfte mit scharfen Gewürzen",
               "preis": 8.9,
-              "text": "Çiğköfte"
+              "text": "Çiğköfte",
+              "bild": "img/koz-cafe/cigkofte.jpg"
             },
             {
               "id": "kc-028",
               "name": "Kalte Vorspeisen gemischt",
               "preis": 9.9,
-              "text": "Karışık Meze"
+              "text": "Karışık Meze",
+              "bild": "img/koz-cafe/meze.jpg"
             },
             {
               "id": "kc-029",
               "name": "Kalte Vorspeisen gemischt für 2 Personen",
               "preis": 20.0,
-              "text": "Karışık Meze Seti 2 Kişilik · jede weitere Person 5,00 €"
+              "text": "Karışık Meze Seti 2 Kişilik · jede weitere Person 5,00 €",
+              "bild": "img/koz-cafe/meze2.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/meze.jpg"
         },
         {
           "kat": "Grillspezialitäten",
@@ -431,99 +464,116 @@
               "id": "kc-030",
               "name": "Adana Kebab",
               "preis": 19.9,
-              "text": "Gegrillter Lammhackfleischspieß (scharf), mit Reis und Beilage"
+              "text": "Gegrillter Lammhackfleischspieß (scharf), mit Reis und Beilage",
+              "bild": "img/koz-cafe/adana.jpg"
             },
             {
               "id": "kc-031",
               "name": "Urfa Kebab",
               "preis": 19.9,
-              "text": "Gegrillter Lammhackfleischspieß, mit Reis und Beilage"
+              "text": "Gegrillter Lammhackfleischspieß, mit Reis und Beilage",
+              "bild": "img/koz-cafe/urfa.jpg"
             },
             {
               "id": "kc-032",
               "name": "Yoğurtlu Kebab",
               "preis": 21.9,
-              "text": "Lammhackfleischspieß mit Joghurt, geröstetem Brot und Tomatensoße"
+              "text": "Lammhackfleischspieß mit Joghurt, geröstetem Brot und Tomatensoße",
+              "bild": "img/koz-cafe/yogurtlu.jpg"
             },
             {
               "id": "kc-033",
               "name": "Beyti Kebab",
               "preis": 21.9,
-              "text": "Lammhackfleischspieß in Yufka eingerollt mit Käse, Tomatensoße und Joghurt"
+              "text": "Lammhackfleischspieß in Yufka eingerollt mit Käse, Tomatensoße und Joghurt",
+              "bild": "img/koz-cafe/beyti.jpg"
             },
             {
               "id": "kc-034",
               "name": "Patlıcan Kebab",
               "preis": 21.9,
-              "text": "Gegrillter Auberginenspieß, mit Reis und Beilage"
+              "text": "Gegrillter Auberginenspieß, mit Reis und Beilage",
+              "bild": "img/koz-cafe/patlicankebab.jpg"
             },
             {
               "id": "kc-035",
               "name": "Frenkli Kebab",
               "preis": 19.9,
-              "text": "Gegrillter Tomatenspieß, mit Reis und Beilage"
+              "text": "Gegrillter Tomatenspieß, mit Reis und Beilage",
+              "bild": "img/koz-cafe/frenkli.jpg"
             },
             {
               "id": "kc-036",
               "name": "Tavuk Şiş",
               "preis": 19.9,
-              "text": "Gegrillter Hähnchenspieß, mit Reis und Beilage"
+              "text": "Gegrillter Hähnchenspieß, mit Reis und Beilage",
+              "bild": "img/koz-cafe/tavuksis.jpg"
             },
             {
               "id": "kc-037",
               "name": "Tavuk Kanat",
               "preis": 19.9,
-              "text": "Gegrillte Hähnchenflügel, mit Reis und Beilage"
+              "text": "Gegrillte Hähnchenflügel, mit Reis und Beilage",
+              "bild": "img/koz-cafe/kanat.jpg"
             },
             {
               "id": "kc-038",
               "name": "Köfte",
               "preis": 18.9,
-              "text": "Gegrillte Hackfleischfrikadellen, mit Reis und Beilage"
+              "text": "Gegrillte Hackfleischfrikadellen, mit Reis und Beilage",
+              "bild": "img/koz-cafe/kofte.jpg"
             },
             {
               "id": "kc-039",
               "name": "Dana Bonfile Şiş",
               "preis": 24.9,
-              "text": "Gegrilltes Kalbsfilet, mit Reis und Beilage"
+              "text": "Gegrilltes Kalbsfilet, mit Reis und Beilage",
+              "bild": "img/koz-cafe/bonfile.jpg"
             },
             {
               "id": "kc-040",
               "name": "Şaşlık Kebab",
               "preis": 26.9,
-              "text": "Kalbsfilet am Spieß, mit Reis und Beilage"
+              "text": "Kalbsfilet am Spieß, mit Reis und Beilage",
+              "bild": "img/koz-cafe/saslik.jpg"
             },
             {
               "id": "kc-041",
               "name": "Kuzu Şiş",
               "preis": 24.9,
-              "text": "Gegrillter Lammspieß, mit Reis und Beilage"
+              "text": "Gegrillter Lammspieß, mit Reis und Beilage",
+              "bild": "img/koz-cafe/kuzusis.jpg"
             },
             {
               "id": "kc-042",
               "name": "Beyti Köz Sarma",
               "preis": 24.9,
-              "text": "Gegrilltes Lammfilet, mit Reis und Beilage"
+              "text": "Gegrilltes Lammfilet, mit Reis und Beilage",
+              "bild": "img/koz-cafe/sarma.jpg"
             },
             {
               "id": "kc-043",
               "name": "Kaburga",
               "preis": 26.9,
-              "text": "Gegrillte Lammrippen, mit Reis und Beilage"
+              "text": "Gegrillte Lammrippen, mit Reis und Beilage",
+              "bild": "img/koz-cafe/kaburga.jpg"
             },
             {
               "id": "kc-044",
               "name": "Kuzu Pirzola",
               "preis": 29.9,
-              "text": "Gegrillte Lammkoteletts, mit Reis und Beilage"
+              "text": "Gegrillte Lammkoteletts, mit Reis und Beilage",
+              "bild": "img/koz-cafe/pirzola.jpg"
             },
             {
               "id": "kc-045",
               "name": "Karışık Izgara – Gemischte Grillplatte",
               "preis": 28.9,
-              "text": "Adana, Lammspieß, Lammkotelett, 2 Hähnchenflügel, mit Reis und Beilage"
+              "text": "Adana, Lammspieß, Lammkotelett, 2 Hähnchenflügel, mit Reis und Beilage",
+              "bild": "img/koz-cafe/izgara.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/izgara.jpg"
         },
         {
           "kat": "Pfannengerichte",
@@ -532,51 +582,60 @@
               "id": "kc-046",
               "name": "Saç Kavurma",
               "preis": 23.9,
-              "text": "Lammgeschnetzeltes mit Paprika und Zwiebeln"
+              "text": "Lammgeschnetzeltes mit Paprika und Zwiebeln",
+              "bild": "img/koz-cafe/kavurma.jpg"
             },
             {
               "id": "kc-047",
               "name": "Et Sote",
               "preis": 23.9,
-              "text": "Lammgeschnetzeltes mit Tomaten, Paprika und Zwiebeln"
+              "text": "Lammgeschnetzeltes mit Tomaten, Paprika und Zwiebeln",
+              "bild": "img/koz-cafe/etsote.jpg"
             },
             {
               "id": "kc-048",
               "name": "Tavuk Sote",
               "preis": 19.9,
-              "text": "Hähnchengeschnetzeltes: Hähnchenbrust mit Tomaten, Paprika und Zwiebeln"
+              "text": "Hähnchengeschnetzeltes: Hähnchenbrust mit Tomaten, Paprika und Zwiebeln",
+              "bild": "img/koz-cafe/tavuksote.jpg"
             },
             {
               "id": "kc-049",
               "name": "Efendi Kebap",
               "preis": 23.9,
-              "text": "Lammfleisch mit Sahnesoße, Pilzen, Paprika und Reis"
+              "text": "Lammfleisch mit Sahnesoße, Pilzen, Paprika und Reis",
+              "bild": "img/koz-cafe/efendi.jpg"
             },
             {
               "id": "kc-050",
               "name": "Sebzeli Fırın Güveç",
               "preis": 14.9,
-              "text": "Gemüse-Auflauf aus dem Steinofen: Auberginen, Kartoffeln, Paprika, Tomaten, Zwiebeln, Knoblauch"
+              "text": "Gemüse-Auflauf aus dem Steinofen: Auberginen, Kartoffeln, Paprika, Tomaten, Zwiebeln, Knoblauch",
+              "bild": "img/koz-cafe/sebzeli.jpg"
             },
             {
               "id": "kc-051",
               "name": "Etli Fırın Güveç",
               "preis": 17.9,
-              "text": "Fleisch-Auflauf aus dem Steinofen: Fleisch, Auberginen, Kartoffeln, Paprika, Tomaten, Zwiebeln, Knoblauch"
+              "text": "Fleisch-Auflauf aus dem Steinofen: Fleisch, Auberginen, Kartoffeln, Paprika, Tomaten, Zwiebeln, Knoblauch",
+              "bild": "img/koz-cafe/etli.jpg"
             },
             {
               "id": "kc-052",
               "name": "Ali Nazik",
               "preis": 21.9,
-              "text": "Fleisch, Auberginen, Joghurt, Knoblauch"
+              "text": "Fleisch, Auberginen, Joghurt, Knoblauch",
+              "bild": "img/koz-cafe/alinazik.jpg"
             },
             {
               "id": "kc-053",
               "name": "Mantı",
               "preis": 14.9,
-              "text": "Ravioli gefüllt mit Hackfleisch, mit Joghurt & Soße"
+              "text": "Ravioli gefüllt mit Hackfleisch, mit Joghurt & Soße",
+              "bild": "img/koz-cafe/manti.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/kavurma.jpg"
         },
         {
           "kat": "Pide & Lahmacun",
@@ -585,57 +644,67 @@
               "id": "kc-054",
               "name": "Pide mit Käse",
               "preis": 9.0,
-              "text": "Peynirli Pide"
+              "text": "Peynirli Pide",
+              "bild": "img/koz-cafe/pkase.jpg"
             },
             {
               "id": "kc-055",
               "name": "Pide mit Spinat",
               "preis": 9.0,
-              "text": "Ispanaklı Pide"
+              "text": "Ispanaklı Pide",
+              "bild": "img/koz-cafe/pspinat.jpg"
             },
             {
               "id": "kc-056",
               "name": "Vegetarische Pide",
               "preis": 9.0,
-              "text": "Sebzeli Pide"
+              "text": "Sebzeli Pide",
+              "bild": "img/koz-cafe/pveg.jpg"
             },
             {
               "id": "kc-057",
               "name": "Pide mit Sucuk",
               "preis": 12.9,
-              "text": "Sucuklu Pide"
+              "text": "Sucuklu Pide",
+              "bild": "img/koz-cafe/psucuk.jpg"
             },
             {
               "id": "kc-058",
               "name": "Pide mit Hackfleisch",
               "preis": 12.9,
-              "text": "Kıymalı Pide"
+              "text": "Kıymalı Pide",
+              "bild": "img/koz-cafe/pkiyma.jpg"
             },
             {
               "id": "kc-059",
               "name": "Pide mit Kalbfleischstücken",
               "preis": 12.9,
-              "text": "Kuşbaşılı Pide"
+              "text": "Kuşbaşılı Pide",
+              "bild": "img/koz-cafe/pkusbasi.jpg"
             },
             {
               "id": "kc-060",
               "name": "Pide mit Dönerfleisch",
               "preis": 12.9,
-              "text": "Dönerli Pide"
+              "text": "Dönerli Pide",
+              "bild": "img/koz-cafe/pdoner.jpg"
             },
             {
               "id": "kc-061",
               "name": "Lahmacun mit Salat",
               "preis": 7.5,
-              "text": "Lahmacun"
+              "text": "Lahmacun",
+              "bild": "img/koz-cafe/lahmacun.jpg"
             },
             {
               "id": "kc-062",
               "name": "Lahmacun-Teller",
               "preis": 13.9,
-              "text": "Lahmacun Tabağı"
+              "text": "Lahmacun Tabağı",
+              "bild": "img/koz-cafe/lahmacunteller.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/pkiyma.jpg"
         },
         {
           "kat": "Döner",
@@ -644,21 +713,25 @@
               "id": "kc-063",
               "name": "Döner-Teller",
               "preis": 16.9,
-              "text": "Döner Tabağı · mit Reis, Salat & Soße"
+              "text": "Döner Tabağı · mit Reis, Salat & Soße",
+              "bild": "img/koz-cafe/donerteller.jpg"
             },
             {
               "id": "kc-064",
               "name": "Kleiner Döner-Teller",
               "preis": 9.9,
-              "text": "Küçük Döner Tabağı · mit Pommes, Salat & Soße"
+              "text": "Küçük Döner Tabağı · mit Pommes, Salat & Soße",
+              "bild": "img/koz-cafe/kucukdoner.jpg"
             },
             {
               "id": "kc-065",
               "name": "İskender Kebab",
               "preis": 17.9,
-              "text": "mit geröstetem Brot, Tomatensoße und Joghurt"
+              "text": "mit geröstetem Brot, Tomatensoße und Joghurt",
+              "bild": "img/koz-cafe/iskender.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/iskender.jpg"
         },
         {
           "kat": "Desserts",
@@ -667,47 +740,56 @@
               "id": "kc-066",
               "name": "Milchreis",
               "preis": 6.0,
-              "text": "Sütlaç"
+              "text": "Sütlaç",
+              "bild": "img/koz-cafe/sutlac.jpg"
             },
             {
               "id": "kc-067",
               "name": "Katmer",
-              "preis": 8.0
+              "preis": 8.0,
+              "bild": "img/koz-cafe/katmer.jpg"
             },
             {
               "id": "kc-068",
               "name": "Künefe",
-              "preis": 8.0
+              "preis": 8.0,
+              "bild": "img/koz-cafe/kunefe.jpg"
             },
             {
               "id": "kc-069",
               "name": "Baklava",
-              "preis": 6.0
+              "preis": 6.0,
+              "bild": "img/koz-cafe/baklava.jpg"
             },
             {
               "id": "kc-070",
               "name": "Kadayıf",
-              "preis": 7.0
+              "preis": 7.0,
+              "bild": "img/koz-cafe/kadayif.jpg"
             },
             {
               "id": "kc-071",
               "name": "Kugel Eis",
               "preis": 2.0,
-              "text": "Dondurma"
+              "text": "Dondurma",
+              "bild": "img/koz-cafe/eis.jpg"
             },
             {
               "id": "kc-072",
               "name": "Maraş-Eis",
               "preis": 3.0,
-              "text": "Maraş Dondurması"
+              "text": "Maraş Dondurması",
+              "bild": "img/koz-cafe/eis.jpg"
             },
             {
               "id": "kc-073",
               "name": "Kuchen",
               "preis": 6.0,
-              "text": "verschiedene Sorten"
+              "text": "verschiedene Sorten",
+              "bild": "img/koz-cafe/kuchen.jpg"
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/baklava.jpg"
         },
         {
           "kat": "Kalte Getränke",
@@ -787,7 +869,8 @@
               "name": "Apfelsaft",
               "preis": 3.0
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/softdrinks.jpg"
         },
         {
           "kat": "Heiße Getränke",
@@ -822,7 +905,8 @@
               "name": "Heiße Schokolade",
               "preis": 3.0
             }
-          ]
+          ],
+          "bild": "img/koz-cafe/tee.jpg"
         }
       ],
       "echt": true,

@@ -48,7 +48,7 @@
       "bestellen": true,
       "zeiten": "Di–So 12:00–23:00",
       "telefon": "",
-      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
+      "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Steaks und Grillgerichte vom Holzkohlegrill.",
       "angebote": [
         {
@@ -245,7 +245,7 @@
       "bestellen": true,
       "zeiten": "Mo–So 11:00–21:00",
       "telefon": "",
-      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
+      "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Hausgemachtes Eis, Waffeln und Kuchen.",
       "angebote": [
         {
@@ -334,7 +334,7 @@
       "bestellen": false,
       "zeiten": "Mo–Sa 07:00–21:00",
       "telefon": "",
-      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
+      "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Lebensmittel, frisches Obst und Gemüse, türkische Spezialitäten.",
       "kartenTitel": "Preise",
       "angebote": [
@@ -425,7 +425,7 @@
       "bestellen": false,
       "zeiten": "Mo–Sa 10:00–19:00",
       "telefon": "",
-      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
+      "adresse": "Schwertstraße 44, 71065 Sindelfingen",
       "info": "Gold- und Diamantschmuck, An- und Verkauf von Gold und Münzen.",
       "kartenTitel": "Goldpreise",
       "goldpreise": "https://08oguzhan-hub.github.io/al-altin/",

@@ -137,7 +137,8 @@
         }
       ],
       "logo": "logos/koz-steak.png",
-      "logoBg": "#221f20"
+      "logoBg": "#221f20",
+      "logoIcon": "logos/koz-steak-icon.png"
     },
     {
       "id": "koz-cafe",
@@ -327,7 +328,8 @@
         }
       ],
       "logo": "logos/eiscafe.png",
-      "logoBg": "#315d41"
+      "logoBg": "#315d41",
+      "logoIcon": "logos/eiscafe-icon.png"
     },
     {
       "id": "supermarkt",
@@ -420,7 +422,8 @@
         }
       ],
       "logo": "logos/supermarkt.png",
-      "logoBg": "#ffffff"
+      "logoBg": "#ffffff",
+      "logoIcon": "logos/supermarkt-icon.png"
     },
     {
       "id": "rubin",
@@ -445,7 +448,8 @@
       ],
       "karte": [],
       "logo": "logos/rubin.png",
-      "logoBg": "#000000"
+      "logoBg": "#000000",
+      "logoIcon": "logos/rubin-icon.png"
     },
     {
       "id": "koz-doener",
@@ -527,7 +531,8 @@
         }
       ],
       "logo": "logos/koz-doener.png",
-      "logoBg": "#000000"
+      "logoBg": "#000000",
+      "logoIcon": "logos/koz-doener-icon.png"
     }
   ]
 }

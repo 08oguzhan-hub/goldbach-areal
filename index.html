@@ -300,6 +300,8 @@ html:not([data-th=light]) .wm-d{display:block}
 .top .thm{margin-left:0!important}
 .bz-logo{position:relative;z-index:2}
 html[data-th=light] .bz:has(.bz-logo)::before{top:104px}
+.ic:has(.lgi){padding:0!important;overflow:hidden;border-color:var(--hair2)!important;background:none!important}
+.lgi{width:100%;height:100%;object-fit:cover;display:block}
 .bhead .row.has-logo{margin-top:14px}
 .bhead .row.has-logo h2{font-size:clamp(24px,6.5vw,32px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -379,7 +381,7 @@ html[data-th=light] .bz:has(.bz-logo)::before{top:104px}
   };
   const KIND = { 'koz-steak': 'steak', 'koz-cafe': 'cafe', eiscafe: 'eis', supermarkt: 'markt', rubin: 'juwel', 'koz-doener': 'doener' };
   const svg = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ICO.stern}</svg>`;
-  const icon = m => svg(m.icon || KIND[m.id] || 'stern');
+  const icon = m => m.logoIcon ? `<img class="lgi" src="${esc(m.logoIcon)}" alt="" loading="lazy">` : svg(m.icon || KIND[m.id] || 'stern');
   const ei = k => `<div class="ei">${svg(k)}</div>`;
 
   const T = {

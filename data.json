@@ -48,7 +48,7 @@
       "bestellen": true,
       "zeiten": "Di–So 12:00–23:00",
       "telefon": "",
-      "adresse": "Goldbach Areal",
+      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
       "info": "Steaks und Grillgerichte vom Holzkohlegrill.",
       "angebote": [
         {
@@ -146,7 +146,7 @@
       "bestellen": true,
       "zeiten": "Mo–So 08:00–22:00",
       "telefon": "",
-      "adresse": "Goldbach Areal",
+      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
       "info": "Türkisches Frühstück, warme Küche und Kaffeespezialitäten.",
       "angebote": [
         {
@@ -245,7 +245,7 @@
       "bestellen": true,
       "zeiten": "Mo–So 11:00–21:00",
       "telefon": "",
-      "adresse": "Goldbach Areal",
+      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
       "info": "Hausgemachtes Eis, Waffeln und Kuchen.",
       "angebote": [
         {
@@ -334,7 +334,7 @@
       "bestellen": false,
       "zeiten": "Mo–Sa 07:00–21:00",
       "telefon": "",
-      "adresse": "Goldbach Areal",
+      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
       "info": "Lebensmittel, frisches Obst und Gemüse, türkische Spezialitäten.",
       "kartenTitel": "Preise",
       "angebote": [
@@ -425,7 +425,7 @@
       "bestellen": false,
       "zeiten": "Mo–Sa 10:00–19:00",
       "telefon": "",
-      "adresse": "Goldbach Areal",
+      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
       "info": "Gold- und Diamantschmuck, An- und Verkauf von Gold und Münzen.",
       "kartenTitel": "Goldpreise",
       "goldpreise": "https://08oguzhan-hub.github.io/al-altin/",
@@ -448,7 +448,7 @@
       "bestellen": true,
       "zeiten": "Mo–So 11:00–23:00",
       "telefon": "",
-      "adresse": "Goldbach Areal",
+      "adresse": "Mercedesstraße 14, 71063 Sindelfingen",
       "info": "Döner vom Spieß und Tantuni nach Mersiner Art.",
       "angebote": [
         {

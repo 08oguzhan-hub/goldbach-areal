@@ -261,7 +261,6 @@ label.lb{display:block;font:600 11.5px var(--sans);letter-spacing:.14em;text-tra
 <nav class="tabs" aria-label="Menü">
   <button data-go="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="navStart"></span></button>
   <button data-go="#/marken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i="navBrands"></span></button>
-  <button data-go="#/bestellung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="badge" id="badge"></span><span data-i="navOrder"></span></button>
   <button data-go="#/mitteilungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span data-i="navNotif"></span></button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -461,8 +460,7 @@ label.lb{display:block;font:600 11.5px var(--sans);letter-spacing:.14em;text-tra
 
   function updateCartUI() {
     const n = cartCount(), bar = $('cartbar'), r = route();
-    $('badge').textContent = sessionValid() && n ? n : '';
-    if (sessionValid() && n && r[0] === 'marke' && r[1] === session.m) {
+        if (sessionValid() && n && r[0] === 'marke' && r[1] === session.m) {
       bar.hidden = false;
       bar.innerHTML = `<span>${n} ${esc(t('items'))} · <b>${eur(cartTotal(brand(session.m)))}</b></span><span class="go">${esc(t('toCart'))} ›</span>`;
     } else bar.hidden = true;
@@ -478,7 +476,7 @@ label.lb{display:block;font:600 11.5px var(--sans);letter-spacing:.14em;text-tra
     const r = route();
     const view = { '': 'v-start', marken: 'v-brands', marke: 'v-brand', bestellung: 'v-cart', mitteilungen: 'v-set' }[r[0] || ''] || 'v-start';
     document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== view);
-    const nav = { 'v-start': '#/', 'v-brands': '#/marken', 'v-brand': '#/marken', 'v-cart': '#/bestellung', 'v-set': '#/mitteilungen' }[view];
+    const nav = { 'v-start': '#/', 'v-brands': '#/marken', 'v-brand': '#/marken', 'v-cart': '#/marken', 'v-set': '#/mitteilungen' }[view];
     document.querySelectorAll('.tabs button').forEach(b => { if (b.dataset.go === nav) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (view === 'v-start') renderStart();
     else if (view === 'v-brands') renderBrands();

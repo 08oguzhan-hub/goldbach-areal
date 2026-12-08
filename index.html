@@ -14,6 +14,7 @@
 <title>Goldbach Areal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var t='light';try{t=JSON.parse(localStorage.getItem('gb-theme'))||'light'}catch(e){}document.documentElement.dataset.th=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f7f0e3':'#21151a'})()</script>
 <style>
 /* VOICE  ruhig, edel, wie die Karte eines guten Hauses: wenig Worte, viel Luft
    IDEA   eine in Gold geprägte Speisekarte auf schwarzem Karton, Rot als Siegel
@@ -21,7 +22,7 @@
    COLOUR Schwarz #070606, Gold #d6af5c / #f1d79a (Schriften, Linien), Rot #b3122b (Siegel, Knöpfe)
    TYPE   Cormorant Garamond (Titel, Namen) + Manrope (Text, Preise)
    LAYOUT schmale Kopfzeile, Bühne oben, eine Spalte bis 760px, Menü unten wie in einer App */
-:root{color-scheme:light;--bg:#f7f0e3;--s1:#fffaf2;--s2:#fffdf9;--ink:#2b1b14;--mute:#7d6b5a;--hair:#b8862b30;--hair2:#b8862b6b;--gold:#b8862b;--gold2:#8a5f16;--gold3:#6b470f;--red:#a50f29;--red2:#c8102e;--ok:#1f8a4c;--bad:#c8102e;--brand:#a50f29;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#21151a;--s1:#2b1c21;--s2:#36242a;--ink:#f7eee0;--mute:#c2b3a3;--hair:#e0bb6a40;--hair2:#e0bb6a80;--gold:#e3bd68;--gold2:#f7e1a8;--gold3:#a8823a;--red:#b3122b;--red2:#e0324b;--ok:#5fc987;--bad:#ff5b6b;--brand:#b3122b;--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:radial-gradient(70% 38% at 85% -8%,#6a0f20c0 0%,transparent 70%) no-repeat,radial-gradient(60% 30% at 0% 0%,#4a3410a0 0%,transparent 65%) no-repeat,var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);overflow-x:clip;min-height:100svh;-webkit-font-smoothing:antialiased}
@@ -37,7 +38,7 @@ a{color:inherit}
 .top h1{font-size:20px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 .top h1 span{color:var(--gold)}
 .top small{display:block;font:500 11px var(--sans);letter-spacing:.08em;color:var(--mute);margin-top:2px}
-.seg{margin-left:auto;display:flex;border:1px solid var(--hair2);border-radius:999px;padding:2px}
+.seg{display:flex;border:1px solid var(--hair2);border-radius:999px;padding:2px}
 .seg button{border:0;background:none;min-width:40px;min-height:32px;border-radius:999px;font:600 12px var(--sans);letter-spacing:.06em;cursor:pointer;color:var(--mute)}
 .seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#140f06}
 main{max-width:760px;margin:0 auto;padding:18px 18px calc(var(--sb) + 150px)}
@@ -103,7 +104,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px calc(var(--sb) + 150px)}
 .follow{position:absolute;right:18px;top:18px;z-index:1;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair2);background:#00000033;color:var(--gold2);border-radius:999px;padding:6px 13px;font:600 13px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
 .follow[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#140f06;border-color:var(--gold)}
 .follow svg{width:15px;height:15px}
-.btabs{position:sticky;top:calc(var(--st) + 55px);z-index:5;display:flex;gap:22px;overflow-x:auto;margin:0 -18px 6px;padding:0 18px;background:#070606f0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair);scrollbar-width:none}
+.btabs{position:sticky;top:calc(var(--st) + 55px);z-index:5;display:flex;gap:22px;overflow-x:auto;margin:0 -18px 6px;padding:0 18px;background:#21151af0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair);scrollbar-width:none}
 .btabs::-webkit-scrollbar{display:none}
 .btabs button{flex:none;border:0;background:none;padding:15px 0 13px;font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 .btabs button[aria-selected=true]{color:var(--gold2);border-bottom-color:var(--red2)}
@@ -213,43 +214,47 @@ label.lb{display:block;font:600 11.5px var(--sans);letter-spacing:.14em;text-tra
 .bz-l a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 10px;border-radius:999px;border:1px solid var(--hair2);background:#00000033;color:var(--gold2);font:600 13px var(--sans);text-decoration:none}
 .bz-l a.hot{border-color:var(--red2);background:#b3122b40;color:#fff}
 .bz-l a:active{background:var(--gold);color:#140f06}
-/* Helles Design: Creme-Hintergrund, dunkles Gold, Rot als Akzent */
-body{background:radial-gradient(70% 38% at 85% -8%,#c8102e14 0%,transparent 70%) no-repeat,radial-gradient(60% 30% at 0% 0%,#e9c77a40 0%,transparent 65%) no-repeat,var(--bg)}
-.top{background:#f7f0e3e6}
-.tabs{background:#fffaf2f0;box-shadow:0 -8px 24px -18px #6b470f55}
-.tabs button{color:#9a8a78}
-.btabs{background:#f7f0e3f2}
-.seg button[aria-pressed=true],.follow[aria-pressed=true],.tile .tag,.bz-h .tag{color:#fff;background:linear-gradient(180deg,#c99a3c,#a87a22)}
-.hero::before{background:radial-gradient(50% 50% at 50% 50%,#c8102e12,transparent 70%)}
-.hero h2{background:linear-gradient(180deg,#c99a3c 0%,#a87a22 45%,#6b470f 100%);-webkit-background-clip:text;background-clip:text}
-.bz{background:linear-gradient(180deg,#fffdf9,#fff7ea);border:1px solid var(--hair2);box-shadow:0 1px 0 #fff inset,0 14px 30px -22px #6b470f80}
-.bz::after{display:none}
-.bz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--red2),var(--red))}
-.bz-h .ic,.tile .ic{background:#c8102e0d;border-color:var(--gold);color:var(--red);box-shadow:0 0 0 4px #b8862b14}
-.bz-t small,.tile small{color:var(--gold)}
-.bz-l a{background:#fff;color:var(--gold2)}
-.bz-l a.hot{background:linear-gradient(180deg,var(--red2),var(--red));border-color:var(--red);color:#fff}
-.bz-l a:active{background:var(--gold);color:#fff}
-.tile{background:linear-gradient(180deg,#fffdf9,#fff7ea)}
-.tile::after{display:none}
-.bhead{background:radial-gradient(90% 120% at 100% 0%,#c8102e1f 0%,#f3e4c8 55%,#f7f0e3 100%)}
-.bhead .back,.follow{background:#ffffffb3;border-color:var(--hair2)}
-.bhead .ic{background:#fff;color:var(--red)}
-.bhead h2{background:linear-gradient(180deg,#b8862b,#8a5f16 55%,#6b470f);-webkit-background-clip:text;background-clip:text}
-.bhead p{color:var(--gold)}
-.note{background:#fffaf2;color:var(--ink)}
-.note.ok{background:#eaf6ee;border-color:#1f8a4c40}
-.tbl{background:linear-gradient(90deg,#eaf6ee,#f3faf5);border-color:#1f8a4c40}
-.demo{background:#fff7e6;border-color:#d4b06a;color:var(--gold2)}
-.cartbar{background:#2b1b14f2;color:#fff7e6}
-.toast{background:#2b1b14f5;color:#f7e1a8}
-textarea{background:#fff}
-textarea::placeholder,.foot{color:#a09080}
-.st{background:#eee;color:#555}.st.gesendet{background:#f6e7c6}.st.angenommen{background:#e3edfb;color:#2659a8}.st.fertig{background:#e2f3e8}.st.abgelehnt{background:#fbe3e6}
-.steps i{background:#2b1b1414}
-.tog{background:#e6dccb}.tog::after{background:#fff;box-shadow:0 1px 3px #0003}.tog:checked::after{background:#fff}
-.sheet{background:#2b1b1466}
-.qty button.minus{background:#fff}
+/* Helles Design (Standard): Creme-Hintergrund, dunkles Gold, Rot als Akzent */
+html[data-th=light]{color-scheme:light;--bg:#f7f0e3;--s1:#fffaf2;--s2:#fffdf9;--ink:#2b1b14;--mute:#7d6b5a;--hair:#b8862b30;--hair2:#b8862b6b;--gold:#b8862b;--gold2:#8a5f16;--gold3:#6b470f;--red:#a50f29;--red2:#c8102e;--ok:#1f8a4c;--bad:#c8102e;--brand:#a50f29;}
+html[data-th=light] body{background:radial-gradient(70% 38% at 85% -8%,#c8102e14 0%,transparent 70%) no-repeat,radial-gradient(60% 30% at 0% 0%,#e9c77a40 0%,transparent 65%) no-repeat,var(--bg)}
+html[data-th=light] .top{background:#f7f0e3e6}
+html[data-th=light] .tabs{background:#fffaf2f0;box-shadow:0 -8px 24px -18px #6b470f55}
+html[data-th=light] .tabs button{color:#9a8a78}
+html[data-th=light] .btabs{background:#f7f0e3f2}
+html[data-th=light] .seg button[aria-pressed=true],html[data-th=light] .follow[aria-pressed=true],html[data-th=light] .tile .tag,html[data-th=light] .bz-h .tag{color:#fff;background:linear-gradient(180deg,#c99a3c,#a87a22)}
+html[data-th=light] .hero::before{background:radial-gradient(50% 50% at 50% 50%,#c8102e12,transparent 70%)}
+html[data-th=light] .hero h2{background:linear-gradient(180deg,#c99a3c 0%,#a87a22 45%,#6b470f 100%);-webkit-background-clip:text;background-clip:text}
+html[data-th=light] .bz{background:linear-gradient(180deg,#fffdf9,#fff7ea);border:1px solid var(--hair2);box-shadow:0 1px 0 #fff inset,0 14px 30px -22px #6b470f80}
+html[data-th=light] .bz::after{display:none}
+html[data-th=light] .bz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--red2),var(--red))}
+html[data-th=light] .bz-h .ic,html[data-th=light] .tile .ic{background:#c8102e0d;border-color:var(--gold);color:var(--red);box-shadow:0 0 0 4px #b8862b14}
+html[data-th=light] .bz-t small,html[data-th=light] .tile small{color:var(--gold)}
+html[data-th=light] .bz-l a{background:#fff;color:var(--gold2)}
+html[data-th=light] .bz-l a.hot{background:linear-gradient(180deg,var(--red2),var(--red));border-color:var(--red);color:#fff}
+html[data-th=light] .bz-l a:active{background:var(--gold);color:#fff}
+html[data-th=light] .tile{background:linear-gradient(180deg,#fffdf9,#fff7ea)}
+html[data-th=light] .tile::after{display:none}
+html[data-th=light] .bhead{background:radial-gradient(90% 120% at 100% 0%,#c8102e1f 0%,#f3e4c8 55%,#f7f0e3 100%)}
+html[data-th=light] .bhead .back,html[data-th=light] .follow{background:#ffffffb3;border-color:var(--hair2)}
+html[data-th=light] .bhead .ic{background:#fff;color:var(--red)}
+html[data-th=light] .bhead h2{background:linear-gradient(180deg,#b8862b,#8a5f16 55%,#6b470f);-webkit-background-clip:text;background-clip:text}
+html[data-th=light] .bhead p{color:var(--gold)}
+html[data-th=light] .note{background:#fffaf2;color:var(--ink)}
+html[data-th=light] .note.ok{background:#eaf6ee;border-color:#1f8a4c40}
+html[data-th=light] .tbl{background:linear-gradient(90deg,#eaf6ee,#f3faf5);border-color:#1f8a4c40}
+html[data-th=light] .demo{background:#fff7e6;border-color:#d4b06a;color:var(--gold2)}
+html[data-th=light] .cartbar{background:#2b1b14f2;color:#fff7e6}
+html[data-th=light] .toast{background:#2b1b14f5;color:#f7e1a8}
+html[data-th=light] textarea{background:#fff}
+html[data-th=light] textarea::placeholder,html[data-th=light] .foot{color:#a09080}
+html[data-th=light] .st{background:#eee;color:#555}html[data-th=light] .st.gesendet{background:#f6e7c6}html[data-th=light] .st.angenommen{background:#e3edfb;color:#2659a8}html[data-th=light] .st.fertig{background:#e2f3e8}html[data-th=light] .st.abgelehnt{background:#fbe3e6}
+html[data-th=light] .steps i{background:#2b1b1414}
+html[data-th=light] .tog{background:#e6dccb}html[data-th=light] .tog::after{background:#fff;box-shadow:0 1px 3px #0003}html[data-th=light] .tog:checked::after{background:#fff}
+html[data-th=light] .sheet{background:#2b1b1466}
+html[data-th=light] .qty button.minus{background:#fff}
+.thm{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--hair2);background:none;color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0}
+.thm svg{width:18px;height:18px}
+.thm .moon{display:none}html[data-th=light] .thm .moon{display:block}html[data-th=light] .thm .sun{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -257,6 +262,7 @@ textarea::placeholder,.foot{color:#a09080}
 <header class="top"><div class="in">
   <img src="icons/icon.svg" alt="">
   <div><h1>Goldbach</h1><small data-i="tag"></small></div>
+  <button class="thm" id="thm" aria-label="Hell / Dunkel" style="margin-left:auto"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg></button>
   <div class="seg" role="group" aria-label="Sprache"><button data-l="de">DE</button><button data-l="tr">TR</button></div>
 </div></header>
 
@@ -338,6 +344,11 @@ textarea::placeholder,.foot{color:#a09080}
     de: { tag: 'Areal · Genuss & Einkauf', tapHint: 'Antippen, was dich interessiert', gold1: 'Goldpreise', kick: 'Willkommen im', install: '⤓ App aufs Handy holen', instT: 'Goldbach als App', instIos: '<li>Diese Seite in <b>Safari</b> öffnen.</li><li>Unten auf das <b>Teilen-Symbol</b> tippen (Quadrat mit Pfeil).</li><li><b>„Zum Home-Bildschirm“</b> wählen und „Hinzufügen“ tippen.</li>', instAnd: '<li><b>Android:</b> im Chrome-Menü <b>⋮</b> auf <b>„App installieren“</b> tippen.</li><li><b>Computer:</b> in der Adressleiste auf das <b>Installieren-Symbol</b> klicken.</li>', instS: 'Danach öffnest du Goldbach mit einem Tipp vom Startbildschirm.', ok: 'Verstanden', welcome: 'Angebote, Speisekarten und Preise aller Geschäfte am Goldbach.', gm: 'Guten Morgen', gd: 'Guten Tag', ge: 'Guten Abend', offersT: 'Aktuelle Angebote', brandsT: 'Unsere Geschäfte', newsT: 'Neuigkeiten', navStart: 'Start', navBrands: 'Geschäfte', navOrder: 'Bestellung', navNotif: 'Mitteilungen', menu: 'Speisekarte', offers: 'Angebote', offer1: 'Angebot', info: 'Info', reserve: 'Reservieren', back: 'Zurück', follow: 'Folgen', following: 'Folge ich', noOffers: 'Gerade keine Angebote.', until: 'gültig bis', hours: 'Öffnungszeiten', phone: 'Telefon', address: 'Adresse', call: 'Anrufen', viewOnly: 'Nur ansehen. Bestellen geht am Tisch: QR-Code auf dem Tisch mit der Handykamera scannen.', canOrder: 'Tisch {t}: Du kannst direkt hier bestellen.', atTable: 'Du bist am Tisch {t} bei {b}', leave: 'Tisch verlassen', leaveQ: 'Tisch wirklich verlassen? Danach ist nur noch Ansehen möglich.', left: 'Tisch verlassen', cartT: 'Deine Bestellung', cartEmpty: 'Noch nichts ausgewählt.', notes: 'Hinweis an die Küche (optional)', notesPh: 'z. B. ohne Zwiebeln, Steak medium', total: 'Gesamt', send: 'Bestellung abschicken', sending: 'Wird gesendet …', sent: 'Bestellung ist angekommen', sendErr: 'Senden fehlgeschlagen. Bitte nochmal versuchen oder das Personal rufen.', toCart: 'Zur Bestellung', items: 'Artikel', myOrders: 'Meine Bestellungen', s_gesendet: 'Gesendet', s_angenommen: 'In Zubereitung', s_fertig: 'Fertig, kommt gleich', s_abgelehnt: 'Abgelehnt – bitte Personal fragen', noTable: 'Bestellen geht nur am Tisch', noTableS: 'Scanne den QR-Code auf deinem Tisch mit der Handykamera. Danach kannst du direkt hier bestellen. Speisekarten und Preise kannst du jederzeit ansehen.', expired: 'Die Tischfreigabe ist abgelaufen. Bitte den QR-Code erneut scannen.', soonT: 'Reservierung kommt bald', soonS: 'Bald kannst du hier einen Tisch reservieren und bekommst die Bestätigung per E-Mail. Bis dahin gerne anrufen.', notifT: 'Angebote-Benachrichtigungen', notifS: 'Wähle, von welchen Geschäften du über neue Angebote informiert werden möchtest.', permAsk: 'Benachrichtigungen sind noch nicht erlaubt.', permAllow: 'Erlauben', permOn: 'Benachrichtigungen sind erlaubt.', permDenied: 'Benachrichtigungen sind im Browser blockiert. Bitte in den Einstellungen des Handys erlauben.', permNo: 'Dein Browser unterstützt keine Benachrichtigungen. Tipp: App zum Startbildschirm hinzufügen.', newOffer: 'Neues Angebot', aboutT: 'Über die App', aboutS: 'Eine App für alle Geschäfte am Goldbach Areal. Tipp: Über „Zum Startbildschirm hinzufügen“ wird sie zur App auf dem Handy.', gold: 'Goldpreise', goldS: 'Aktuelle Ankaufs- und Verkaufspreise für Gold nach Karat und Goldmünzen, live aktualisiert.', goldBtn: 'Goldpreise öffnen', demo: 'Beispiel-Speisekarten und -Preise: werden von den Geschäften noch ersetzt.', stand: 'Stand', unavailable: 'aus', orderAt: 'Bestellen bei', table: 'Tisch', added: 'Hinzugefügt', loadErr: 'Daten konnten nicht geladen werden.', tableOk: 'Tisch {t} freigegeben. Du kannst jetzt bestellen.', other: 'Du bist an einem Tisch bei {b}. Hier kannst du nur ansehen.', ordered: 'Bestellt' },
     tr: { tag: 'Areal · Lezzet & Alışveriş', tapHint: 'İlginizi çekene dokunun', gold1: 'Altın fiyatları', kick: 'Hoş geldiniz', install: '⤓ Uygulamayı telefona ekle', instT: 'Goldbach uygulaması', instIos: '<li>Bu sayfayı <b>Safari</b>’de açın.</li><li>Alttaki <b>Paylaş</b> simgesine dokunun (oklu kare).</li><li><b>„Ana Ekrana Ekle“</b>yi seçip „Ekle“ye dokunun.</li>', instAnd: '<li><b>Android:</b> Chrome menüsünde <b>⋮</b> → <b>„Uygulamayı yükle“</b>.</li><li><b>Bilgisayar:</b> adres çubuğundaki <b>yükle simgesine</b> tıklayın.</li>', instS: 'Sonra Goldbach’ı ana ekrandan tek dokunuşla açarsınız.', ok: 'Tamam', welcome: 'Goldbach’taki tüm işletmelerin kampanyaları, menüleri ve fiyatları.', gm: 'Günaydın', gd: 'İyi günler', ge: 'İyi akşamlar', offersT: 'Güncel kampanyalar', brandsT: 'İşletmelerimiz', newsT: 'Haberler', navStart: 'Ana sayfa', navBrands: 'İşletmeler', navOrder: 'Sipariş', navNotif: 'Bildirimler', menu: 'Menü', offers: 'Kampanyalar', offer1: 'Kampanya', info: 'Bilgi', reserve: 'Rezervasyon', back: 'Geri', follow: 'Takip et', following: 'Takipte', noOffers: 'Şu an kampanya yok.', until: 'son gün', hours: 'Çalışma saatleri', phone: 'Telefon', address: 'Adres', call: 'Ara', viewOnly: 'Sadece görüntüleme. Sipariş masada verilir: masadaki QR kodu telefon kamerasıyla okutun.', canOrder: 'Masa {t}: Buradan doğrudan sipariş verebilirsiniz.', atTable: '{b} – Masa {t}', leave: 'Masadan ayrıl', leaveQ: 'Masadan ayrılmak istiyor musunuz? Sonra sadece görüntüleme mümkün.', left: 'Masadan ayrıldınız', cartT: 'Siparişiniz', cartEmpty: 'Henüz bir şey seçilmedi.', notes: 'Mutfağa not (isteğe bağlı)', notesPh: 'örn. soğansız, et orta pişmiş', total: 'Toplam', send: 'Siparişi gönder', sending: 'Gönderiliyor …', sent: 'Sipariş iletildi', sendErr: 'Gönderilemedi. Lütfen tekrar deneyin veya personeli çağırın.', toCart: 'Siparişe git', items: 'ürün', myOrders: 'Siparişlerim', s_gesendet: 'Gönderildi', s_angenommen: 'Hazırlanıyor', s_fertig: 'Hazır, geliyor', s_abgelehnt: 'Reddedildi – personele sorun', noTable: 'Sipariş sadece masada', noTableS: 'Masanızdaki QR kodu telefon kamerasıyla okutun. Sonra buradan doğrudan sipariş verebilirsiniz. Menü ve fiyatları her zaman görebilirsiniz.', expired: 'Masa onayının süresi doldu. Lütfen QR kodu tekrar okutun.', soonT: 'Rezervasyon yakında', soonS: 'Yakında buradan masa ayırtabilecek ve onayı e-posta ile alacaksınız. O zamana kadar lütfen arayın.', notifT: 'Kampanya bildirimleri', notifS: 'Hangi işletmelerin yeni kampanyalarından haberdar olmak istediğinizi seçin.', permAsk: 'Bildirimlere henüz izin verilmedi.', permAllow: 'İzin ver', permOn: 'Bildirimlere izin verildi.', permDenied: 'Bildirimler tarayıcıda engellenmiş. Lütfen telefon ayarlarından izin verin.', permNo: 'Tarayıcınız bildirimleri desteklemiyor. İpucu: uygulamayı ana ekrana ekleyin.', newOffer: 'Yeni kampanya', aboutT: 'Uygulama hakkında', aboutS: 'Goldbach Areal’deki tüm işletmeler için tek uygulama. İpucu: „Ana ekrana ekle“ ile telefonda uygulama olur.', gold: 'Altın fiyatları', goldS: 'Ayar ve altın paralar için güncel alış ve satış fiyatları, canlı.', goldBtn: 'Altın fiyatlarını aç', demo: 'Örnek menü ve fiyatlar: işletmeler tarafından güncellenecek.', stand: 'Güncelleme', unavailable: 'yok', orderAt: 'Sipariş:', table: 'Masa', added: 'Eklendi', loadErr: 'Veriler yüklenemedi.', tableOk: 'Masa {t} onaylandı. Artık sipariş verebilirsiniz.', other: '{b} masasındasınız. Burada sadece görüntüleme mümkün.', ordered: 'Sipariş' }
   };
+  $('thm').addEventListener('click', () => {
+    const th = document.documentElement.dataset.th === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.th = th; store('theme', th);
+    document.querySelector('meta[name=theme-color]').content = th === 'light' ? '#f7f0e3' : '#21151a';
+  });
   let lang = read('lang', (navigator.language || 'de').startsWith('tr') ? 'tr' : 'de');
   const t = (k, o = {}) => (T[lang][k] ?? T.de[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => esc(o[x] ?? ''));
   const eur = v => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'de-DE', { style: 'currency', currency: 'EUR' }).format(v);

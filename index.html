@@ -353,7 +353,6 @@ label.lb{display:block;font:600 11.5px var(--sans);letter-spacing:.14em;text-tra
     if (m.goldpreise) links.push(['karte', t('gold1')]);
     else if ((m.karte || []).length) links.push(['karte', m.kartenTitel || t('menu')]);
     links.push(['angebote', t('offers') + (n ? ` · ${n}` : '')], ['info', t('info')]);
-    if (m.bestellen) links.push(['reservieren', t('reserve')]);
     return `<article class="bz"><a class="bz-h" href="${u}"><span class="ic">${icon(m)}</span><span class="bz-t"><b>${esc(m.name)}</b><small>${esc(m.art)}</small>${m.zeiten ? `<em>${esc(m.zeiten)}</em>` : ''}</span><span class="go" aria-hidden="true">›</span></a><nav class="bz-l">${links.map(([k, l]) => `<a href="${u}/${k}"${k === 'angebote' && n ? ' class="hot"' : ''}>${esc(l)}</a>`).join('')}</nav></article>`;
   };
   const offerHTML = (m, a) => `<button class="offer" style="--c:${esc(m.farbe)}" data-href="#/marke/${esc(m.id)}/angebote"><div class="who">${esc(m.name)}</div><h3>${esc(a.titel)}</h3><p>${esc(a.text || '')}</p>${priceHTML(a)}${a.bis ? `<div class="until">${esc(t('until'))} ${esc(fdate(a.bis))}</div>` : ''}</button>`;

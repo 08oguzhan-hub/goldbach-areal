@@ -6,12 +6,15 @@ body{background:radial-gradient(80% 30% at 100% -5%,#c8102e14 0%,transparent 60%
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h1,h2,h3{color:#8a5f16;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.005em}
+h1,h2,h3{color:#9a1229;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.005em}
 .top{position:sticky;top:0;z-index:10;background:#fffaf2f2;border-bottom:1px solid #b8862b40;box-shadow:0 6px 18px -14px #6b470f66;padding:calc(var(--st) + 10px) 16px 10px}
 .top .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top img{width:34px;height:34px;border-radius:9px}
 .top h1{margin:0;font-size:19px;letter-spacing:.14em;text-transform:uppercase}
 .top h1 span{color:var(--redl)}
+.top h1.wm{display:flex;align-items:center;gap:10px;line-height:0;letter-spacing:0}
+.top h1.wm img{width:auto;height:auto;max-height:32px;max-width:min(240px,55vw);border-radius:0}
+.top h1.wm .role{line-height:1;font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#b0122a;border-radius:999px;padding:5px 10px}
 .top select{margin-left:auto;background:#fff;border:1px solid #b8862b66;color:var(--gold);border-radius:10px;padding:8px 10px;min-height:42px;font-weight:600}
 .top select option{color:#000;background:#fff}
 .links{display:flex;gap:6px;font-size:13px}
@@ -46,7 +49,7 @@ h3{font-size:22px;margin:0}
 .o.new{animation:pulse 1.2s ease-in-out 3}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #c99a3c55}}
 .o .h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.o .tb{font:600 32px/1 'Cormorant Garamond',Georgia,serif;color:#8a5f16}
+.o .tb{font:600 32px/1 'Cormorant Garamond',Georgia,serif;color:#9a1229}
 .o ul{margin:0;padding-left:0;list-style:none;font-size:17px}
 .o li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
 .o li b{min-width:32px;color:var(--gold)}
@@ -101,7 +104,7 @@ input[type=checkbox]{accent-color:var(--red);width:20px;height:20px}
 .sheet{position:fixed;inset:0;z-index:50;background:#2b1b1466;backdrop-filter:blur(4px);display:grid;place-items:end center;padding:16px}
 .sheet-in{width:min(520px,100%);background:linear-gradient(180deg,#fffdf9,#fffaf2);border:1px solid #b8862b6b;border-radius:20px;padding:22px 20px calc(var(--sb) + 20px)}
 .sheet-in ol{padding-left:20px;margin:12px 0;line-height:1.7}
-.sheet-in b{color:#8a5f16}
+.sheet-in b{color:#9a1229}
 @media (min-width:700px){.sheet{place-items:center}}
 @media (max-width:560px){.top select{flex-basis:100%}}
 @media (max-width:560px){h2{font-size:26px}}

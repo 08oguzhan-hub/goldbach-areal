@@ -110,7 +110,7 @@
     const offs = (m.angebote || []).map((a, i) => `<div class="li"><div><b>${esc(a.titel)}</b><small>${esc(a.text || '')}${a.preis != null ? ' · ' + eur(a.preis) : ''}${a.vorher ? ' statt ' + eur(a.vorher) : ''}${a.bis ? ' · bis ' + esc(a.bis) : ''}${a.bis && a.bis < today() ? ' · <b style="color:var(--bad)">abgelaufen</b>' : ''}</small></div><button class="btn sm bad" data-del-off="${i}">Löschen</button></div>`).join('') || '<p class="muted">Keine Angebote.</p>';
     const news = (D.news || []).map((n, i) => n.marke === m.id ? `<div class="li"><div><b>${esc(n.titel)}</b><small>${esc(n.datum)} · ${esc(n.text)}</small></div><button class="btn sm bad" data-del-news="${i}">Löschen</button></div>` : '').join('') || '<p class="muted">Keine Neuigkeiten.</p>';
     const karte = (m.karte || []).map((k, ki) => `<div class="kat"><input type="text" ${fp(`marken.${mi}.karte.${ki}.kat`)} value="${esc(k.kat)}" aria-label="Kategorie"><button class="btn sm bad" data-del-kat="${ki}">Kategorie löschen</button></div>
-      <table><thead><tr><th>Name</th><th>Beschreibung</th><th>Preis €</th><th>Da</th><th></th></tr></thead><tbody>${k.items.map((it, ii) => `<tr><td><input type="text" ${fp(`marken.${mi}.karte.${ki}.items.${ii}.name`)} value="${esc(it.name)}"></td><td><input type="text" ${fp(`marken.${mi}.karte.${ki}.items.${ii}.text`)} value="${esc(it.text || '')}"></td><td class="n"><input type="number" step="0.01" min="0" ${fp(`marken.${mi}.karte.${ki}.items.${ii}.preis`)} value="${it.preis}"></td><td><input type="checkbox" data-aus="${ki}.${ii}" ${it.aus ? '' : 'checked'} title="Verfügbar" aria-label="Verfügbar"></td><td class="x"><button class="btn sm bad" data-del-item="${ki}.${ii}" aria-label="Löschen">✕</button></td></tr>`).join('')}</tbody></table>
+      <table><thead><tr><th>Name</th><th>Beschreibung</th><th>Preis €</th><th>Da</th><th></th></tr></thead><tbody>${k.items.map((it, ii) => `<tr><td><input type="text" ${fp(`marken.${mi}.karte.${ki}.items.${ii}.name`)} value="${esc(it.name)}"></td><td><input type="text" ${fp(`marken.${mi}.karte.${ki}.items.${ii}.text`)} value="${esc(it.text || '')}"></td><td class="n"><input type="number" step="0.01" min="0" ${fp(`marken.${mi}.karte.${ki}.items.${ii}.preis`)} value="${it.preis ?? ''}" placeholder="–"></td><td><input type="checkbox" data-aus="${ki}.${ii}" ${it.aus ? '' : 'checked'} title="Verfügbar" aria-label="Verfügbar"></td><td class="x"><button class="btn sm bad" data-del-item="${ki}.${ii}" aria-label="Löschen">✕</button></td></tr>`).join('')}</tbody></table>
       <button class="btn sm" data-add-item="${ki}" style="margin-top:6px">+ Eintrag</button>`).join('');
     const sk = D.marken.filter(x => !x.goldpreise).map(x => `<option value="${esc(x.id)}" ${x.id === (D.startKarte || 'koz-steak') ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
     $('editBody').innerHTML = `
@@ -150,7 +150,7 @@
   }
   $('editBody').addEventListener('input', e => {
     const p = e.target.dataset.p; if (!p) return;
-    setPath(p, e.target.type === 'number' ? (e.target.value === '' ? 0 : Math.round(parseFloat(e.target.value) * 100) / 100) : e.target.value);
+    setPath(p, e.target.type === 'number' ? (e.target.value === '' ? null : Math.round(parseFloat(e.target.value) * 100) / 100) : e.target.value);
     markDirty();
   });
   $('editBody').addEventListener('change', e => {

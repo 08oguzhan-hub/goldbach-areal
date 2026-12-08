@@ -599,10 +599,11 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
   const ZUS = {
     de: { 1: 'mit Farbstoff', 2: 'mit Konservierungsstoff', 3: 'mit Antioxidationsmittel', 4: 'mit Geschmacksverstärker', 5: 'geschwefelt', 6: 'geschwärzt', 7: 'gewachst', 8: 'mit Phosphat', 9: 'mit Süßungsmittel', 10: 'enthält eine Phenylalaninquelle', 11: 'koffeinhaltig', 12: 'chininhaltig' },
     tr: { 1: 'renklendirici', 2: 'koruyucu', 3: 'antioksidan', 4: 'lezzet artırıcı', 5: 'kükürtlenmiş', 6: 'karartılmış', 7: 'mumlanmış', 8: 'fosfat', 9: 'tatlandırıcı', 10: 'fenilalanin kaynağı', 11: 'kafeinli', 12: 'kinin içerir' } };
-  function algLegend(k) {
+  const zusTxt = (m, z) => m && m.zusatzLegende ? (m.zusatzLegende[lang] || m.zusatzLegende.de || {})[z] || (lang === 'tr' ? `Katkı maddesi ${z} – personele sorun` : `Zusatzstoff ${z} – bitte Personal fragen`) : ZUS[lang][z] || z;
+  function algLegend(k, m) {
     const al = [...new Set(k.items.flatMap(i => i.allergene || []))].sort(), zs = [...new Set(k.items.flatMap(i => i.zusatz || []))].sort((a, b) => a - b);
     if (!al.length && !zs.length) return '';
-    return `<div class="alegend"><b>${esc(t('allergens'))}</b>${al.map(a => `<span><i>${esc(a)}</i>${esc(ALG[lang][a])}</span>`).join('')}${zs.length ? `<b style="margin-top:8px">${esc(t('additives'))}</b>${zs.map(z => `<span><i class="z">${esc(z)}</i>${esc(ZUS[lang][z])}</span>`).join('')}` : ''}</div>`;
+    return `<div class="alegend"><b>${esc(t('allergens'))}</b>${al.map(a => `<span><i>${esc(a)}</i>${esc(ALG[lang][a])}</span>`).join('')}${zs.length ? `<b style="margin-top:8px">${esc(t('additives'))}</b>${zs.map(z => `<span><i class="z">${esc(z)}</i>${esc(zusTxt(m, z))}</span>`).join('')}` : ''}</div>`;
   }
   let lastSub = null;
   function renderBrand(id, tab, sub) {
@@ -631,16 +632,16 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
       const karte = m.karte || [], ki = sub != null && karte[+sub] ? +sub : null, base = `#/marke/${esc(id)}/karte`;
       const itemHTML = it => {
         const off = it.aus, n = cart[it.id] || 0;
-        const ctl = canOrder && !off ? (n ? `<div class="qty"><button class="minus" data-dec="${esc(it.id)}" aria-label="−">−</button><span>${n}</span><button data-inc="${esc(it.id)}" aria-label="+">+</button></div>` : `<button class="add" data-inc="${esc(it.id)}" aria-label="${esc(t('added'))}: ${esc(it.name)}">+</button>`) : '';
-        const alg = (it.allergene || []).length || (it.zusatz || []).length ? `<span class="alg">${(it.allergene || []).map(a => `<i title="${esc(ALG[lang][a] || a)}">${esc(a)}</i>`).join('')}${(it.zusatz || []).map(z => `<i class="z" title="${esc(ZUS[lang][z] || z)}">${esc(z)}</i>`).join('')}</span>` : '';
-        return `<div class="item${off ? ' off' : ''}${it.bild ? ' pic' : ''}">${it.bild ? `<img class="ith" src="${esc(it.bild)}" alt="" loading="lazy">` : ''}<div class="t"><b>${esc(it.name)}</b>${it.text ? `<small>${esc(it.text)}</small>` : ''}${alg}</div><span class="p">${eur(it.preis)}</span>${ctl}</div>`;
+        const ctl = canOrder && !off && it.preis != null ? (n ? `<div class="qty"><button class="minus" data-dec="${esc(it.id)}" aria-label="−">−</button><span>${n}</span><button data-inc="${esc(it.id)}" aria-label="+">+</button></div>` : `<button class="add" data-inc="${esc(it.id)}" aria-label="${esc(t('added'))}: ${esc(it.name)}">+</button>`) : '';
+        const alg = (it.allergene || []).length || (it.zusatz || []).length ? `<span class="alg">${(it.allergene || []).map(a => `<i title="${esc(ALG[lang][a] || a)}">${esc(a)}</i>`).join('')}${(it.zusatz || []).map(z => `<i class="z" title="${esc(zusTxt(m, z))}">${esc(z)}</i>`).join('')}</span>` : '';
+        return `<div class="item${off ? ' off' : ''}${it.bild ? ' pic' : ''}">${it.bild ? `<img class="ith" src="${esc(it.bild)}" alt="" loading="lazy">` : ''}<div class="t"><b>${esc(it.name)}</b>${it.text ? `<small>${esc(it.text)}</small>` : ''}${alg}</div><span class="p">${it.preis == null ? '' : eur(it.preis)}</span>${ctl}</div>`;
       };
       if (ki === null) {
         body = hint + demo + `<div class="ktiles">${karte.map((k, i) => `<a class="ktile${k.bild ? '' : ' nopic'}" href="${base}/${i}">${k.bild ? `<img src="${esc(k.bild)}" alt="" loading="lazy">` : ''}<span><b>${esc(k.kat)}</b><small>${k.items.length} ${esc(t(k.items.length === 1 ? 'dish1' : 'dishes'))}</small></span></a>`).join('')}</div>` + (m.kartenHinweis ? `<p class="khint">${esc(m.kartenHinweis)}</p>` : '');
       } else {
         const k = karte[ki], prev = karte[ki - 1], next = karte[ki + 1];
         body = hint + `<a class="kback" href="${base}">‹ ${esc(t('allCats'))}</a>` + (k.bild ? `<div class="kbanner"><img src="${esc(k.bild)}" alt=""><h3>${esc(k.kat)}</h3></div>` : `<h3 class="kat">${esc(k.kat)}</h3>`) + `<div class="items">${k.items.map(itemHTML).join('')}</div>`
-          + (m.allergenInfo ? algLegend(k) : '') + `<nav class="kpn">${prev ? `<a href="${base}/${ki - 1}">‹ ${esc(prev.kat)}</a>` : '<span></span>'}${next ? `<a href="${base}/${ki + 1}">${esc(next.kat)} ›</a>` : ''}</nav>` + (m.kartenHinweis ? `<p class="khint">${esc(m.kartenHinweis)}</p>` : '');
+          + (m.allergenInfo ? algLegend(k, m) : '') + `<nav class="kpn">${prev ? `<a href="${base}/${ki - 1}">‹ ${esc(prev.kat)}</a>` : '<span></span>'}${next ? `<a href="${base}/${ki + 1}">${esc(next.kat)} ›</a>` : ''}</nav>` + (m.kartenHinweis ? `<p class="khint">${esc(m.kartenHinweis)}</p>` : '');
       }
       const subKey = id + '/' + ki;
       if (lastSub !== null && lastSub !== subKey) requestAnimationFrame(() => { const bt = document.querySelector('.btabs'); if (bt) window.scrollTo({ top: Math.max(0, bt.getBoundingClientRect().top + scrollY - 60), behavior: 'instant' }); });

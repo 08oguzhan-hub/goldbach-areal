@@ -2756,7 +2756,7 @@
       },
       "telefon": "",
       "adresse": "Schwertstraße 44, 71065 Sindelfingen",
-      "info": "Hausgemachtes Eis, Waffeln und Kuchen.",
+      "info": "Eis, Eisbecher, Spaghetti-Eis, Crêpes, Waffeln, Kaffee und Kuchen.",
       "angebote": [
         {
           "id": "a-ei-1",
@@ -2767,89 +2767,1270 @@
       ],
       "karte": [
         {
-          "kat": "Eis",
+          "kat": "Kaffee & Heißgetränke",
+          "bild": "img/eiscafe/cappuccino.jpg",
           "items": [
             {
-              "id": "ei1",
-              "name": "Eiskugel",
-              "text": "Sorte bitte in der Notiz angeben",
-              "preis": 1.8,
-              "bild": "img/motiv/eiskugel.svg"
+              "id": "ec-001",
+              "name": "Tasse Kaffee",
+              "preis": 2.5,
+              "zusatz": [
+                2
+              ],
+              "bild": "img/motiv/kaffee.svg"
             },
             {
-              "id": "ei2",
-              "name": "Spaghetti-Eis",
-              "preis": 7.5,
-              "bild": "img/motiv/spaghettieis.svg"
+              "id": "ec-002",
+              "name": "Espresso",
+              "preis": 2.5,
+              "zusatz": [
+                2
+              ],
+              "bild": "img/motiv/espresso.svg"
             },
             {
-              "id": "ei3",
-              "name": "Erdbeerbecher",
-              "preis": 8.5,
-              "bild": "img/motiv/eisbecher.svg"
-            },
-            {
-              "id": "ei4",
-              "name": "Bratapfel-Eis",
-              "text": "Winterkarte",
-              "preis": 7.9,
-              "bild": "img/motiv/bratapfel.svg"
-            }
-          ],
-          "bild": "img/motiv/eisbecher.svg"
-        },
-        {
-          "kat": "Waffeln & Kuchen",
-          "items": [
-            {
-              "id": "ei5",
-              "name": "Waffel mit heißen Kirschen",
-              "preis": 6.9,
-              "bild": "img/motiv/waffel.svg"
-            },
-            {
-              "id": "ei6",
-              "name": "Kaiserschmarrn",
-              "preis": 9.5,
-              "bild": "img/motiv/kaiserschmarrn.svg"
-            },
-            {
-              "id": "ei7",
-              "name": "Käsekuchen",
+              "id": "ec-003",
+              "name": "Espresso Doppio",
               "preis": 4.2,
-              "bild": "img/motiv/kuchen.svg"
-            }
-          ],
-          "bild": "img/motiv/waffel.svg"
-        },
-        {
-          "kat": "Getränke",
-          "items": [
+              "zusatz": [
+                2
+              ],
+              "bild": "img/motiv/espresso.svg"
+            },
             {
-              "id": "ei8",
+              "id": "ec-004",
+              "name": "Espresso Macchiato",
+              "preis": 2.8,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
+              "bild": "img/motiv/espresso.svg"
+            },
+            {
+              "id": "ec-005",
+              "name": "Espresso Affogato",
+              "preis": 4.5,
+              "text": "mit einer Kugel Vanilleeis",
+              "bild": "img/motiv/espresso.svg"
+            },
+            {
+              "id": "ec-006",
               "name": "Latte Macchiato",
-              "preis": 4.2,
+              "preis": 3.8,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
               "bild": "img/motiv/latte.svg"
             },
             {
-              "id": "ei9",
+              "id": "ec-007",
+              "name": "Latte mit Vanilleeis",
+              "preis": 5.5,
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
+              "bild": "img/motiv/latte.svg"
+            },
+            {
+              "id": "ec-008",
+              "name": "Latte Zimt",
+              "preis": 4.3,
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                2
+              ],
+              "bild": "img/motiv/latte.svg"
+            },
+            {
+              "id": "ec-009",
+              "name": "Latte Caramel",
+              "preis": 4.3,
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                2
+              ],
+              "bild": "img/motiv/latte.svg"
+            },
+            {
+              "id": "ec-010",
+              "name": "Cappuccino",
+              "preis": 3.6,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
+              "bild": "img/eiscafe/cappuccino.jpg"
+            },
+            {
+              "id": "ec-011",
+              "name": "Cappuccino mit Sahne",
+              "preis": 4.3,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
+              "bild": "img/eiscafe/cappuccino.jpg"
+            },
+            {
+              "id": "ec-012",
+              "name": "Cappuccino Zimt",
+              "preis": 4.3,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
+              "bild": "img/eiscafe/cappuccino.jpg"
+            },
+            {
+              "id": "ec-013",
+              "name": "Cappuccino Caramel",
+              "preis": 4.3,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
+              "bild": "img/eiscafe/cappuccino.jpg"
+            },
+            {
+              "id": "ec-014",
               "name": "Heiße Schokolade",
-              "preis": 3.9,
+              "preis": 3.8,
+              "allergene": [
+                "g"
+              ],
               "bild": "img/motiv/schoko.svg"
             },
             {
-              "id": "ei10",
-              "name": "Eiskaffee",
-              "preis": 5.5,
-              "bild": "img/motiv/eiskaffee.svg"
+              "id": "ec-015",
+              "name": "Heiße Schokolade mit Sahne",
+              "preis": 4.6,
+              "allergene": [
+                "g"
+              ],
+              "zusatz": [
+                2
+              ],
+              "bild": "img/motiv/schoko.svg"
+            },
+            {
+              "id": "ec-016",
+              "name": "Tee",
+              "preis": 3.8,
+              "text": "verschiedene Sorten",
+              "bild": "img/motiv/tee.svg"
             }
-          ],
-          "bild": "img/motiv/eiskaffee.svg"
+          ]
+        },
+        {
+          "kat": "Softdrinks & Säfte",
+          "bild": "img/eiscafe/softdrinks.jpg",
+          "items": [
+            {
+              "id": "ec-017",
+              "name": "Acqua Panna (still) 0,25 l",
+              "preis": 3.3,
+              "bild": "img/motiv/wasser-still.svg"
+            },
+            {
+              "id": "ec-018",
+              "name": "San Pellegrino (spritzig) 0,25 l",
+              "preis": 3.3,
+              "bild": "img/motiv/wasser.svg"
+            },
+            {
+              "id": "ec-019",
+              "name": "Coca-Cola 0,33 l",
+              "preis": 3.5,
+              "zusatz": [
+                1,
+                2
+              ],
+              "bild": "img/eiscafe/cola.jpg"
+            },
+            {
+              "id": "ec-020",
+              "name": "Coca-Cola Zero 0,33 l",
+              "preis": 3.5,
+              "zusatz": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "bild": "img/motiv/cola-zero.svg"
+            },
+            {
+              "id": "ec-021",
+              "name": "Fanta 0,33 l",
+              "preis": 3.5,
+              "zusatz": [
+                1
+              ],
+              "bild": "img/eiscafe/fanta.jpg"
+            },
+            {
+              "id": "ec-022",
+              "name": "Sprite 0,33 l",
+              "preis": 3.5,
+              "bild": "img/eiscafe/sprite.jpg"
+            },
+            {
+              "id": "ec-023",
+              "name": "Spezi 0,33 l",
+              "preis": 3.5,
+              "zusatz": [
+                1,
+                2
+              ],
+              "bild": "img/motiv/cola.svg"
+            },
+            {
+              "id": "ec-024",
+              "name": "Bitterino 0,1 l",
+              "preis": 3.2,
+              "zusatz": [
+                1,
+                3
+              ],
+              "bild": "img/motiv/bitter.svg"
+            },
+            {
+              "id": "ec-025",
+              "name": "Apfelsaft 0,2 l",
+              "preis": 2.8,
+              "bild": "img/motiv/apfelsaft.svg"
+            },
+            {
+              "id": "ec-026",
+              "name": "Apfelsaft 0,4 l",
+              "preis": 4.8,
+              "bild": "img/motiv/apfelsaft.svg"
+            },
+            {
+              "id": "ec-027",
+              "name": "Johannisbeersaft 0,2 l",
+              "preis": 2.8,
+              "bild": "img/motiv/kirschsaft.svg"
+            },
+            {
+              "id": "ec-028",
+              "name": "Johannisbeersaft 0,4 l",
+              "preis": 4.8,
+              "bild": "img/motiv/kirschsaft.svg"
+            },
+            {
+              "id": "ec-029",
+              "name": "Orangensaft 0,2 l",
+              "preis": 2.8,
+              "bild": "img/motiv/orangensaft.svg"
+            },
+            {
+              "id": "ec-030",
+              "name": "Orangensaft 0,4 l",
+              "preis": 4.8,
+              "bild": "img/motiv/orangensaft.svg"
+            },
+            {
+              "id": "ec-031",
+              "name": "Saftschorle 0,3 l",
+              "preis": 2.6,
+              "bild": "img/motiv/schorle.svg"
+            },
+            {
+              "id": "ec-032",
+              "name": "Saftschorle 0,4 l",
+              "preis": 4.6,
+              "bild": "img/motiv/schorle.svg"
+            },
+            {
+              "id": "ec-033",
+              "name": "Red Bull 0,2 l",
+              "preis": 3.5,
+              "zusatz": [
+                9
+              ],
+              "bild": "img/motiv/energy.svg"
+            },
+            {
+              "id": "ec-034",
+              "name": "Orangina 0,2 l",
+              "preis": 3.5,
+              "zusatz": [
+                1,
+                3
+              ],
+              "bild": "img/motiv/orangensaft.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Eisportionen",
+          "bild": "img/eiscafe/eisturm.jpg",
+          "items": [
+            {
+              "id": "ec-035",
+              "name": "1 Kugel",
+              "preis": 2.2,
+              "bild": "img/eiscafe/vanille.jpg"
+            },
+            {
+              "id": "ec-036",
+              "name": "Kinder Portion",
+              "preis": 4.4,
+              "text": "2 Kugeln",
+              "bild": "img/eiscafe/kinderportion.jpg"
+            },
+            {
+              "id": "ec-037",
+              "name": "Kleine Portion",
+              "preis": 6.6,
+              "text": "3 Kugeln",
+              "bild": "img/eiscafe/erdbeer.jpg"
+            },
+            {
+              "id": "ec-038",
+              "name": "Mittlere Portion",
+              "preis": 8.8,
+              "text": "4 Kugeln",
+              "bild": "img/eiscafe/mango.jpg"
+            },
+            {
+              "id": "ec-039",
+              "name": "Große Portion",
+              "preis": 10.5,
+              "text": "5 Kugeln",
+              "bild": "img/eiscafe/pistazie.jpg"
+            },
+            {
+              "id": "ec-040",
+              "name": "Riesen Portion",
+              "preis": 15.0,
+              "text": "7 Kugeln",
+              "bild": "img/eiscafe/eisturm.jpg"
+            },
+            {
+              "id": "ec-041",
+              "name": "Portion Sahne",
+              "preis": 1.5,
+              "allergene": [
+                "g"
+              ],
+              "bild": "img/eiscafe/sahne.jpg"
+            },
+            {
+              "id": "ec-042",
+              "name": "Portion Soße",
+              "preis": 1.5,
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/motiv/schoko.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Eissorten",
+          "bild": "img/eiscafe/engelblau.jpg",
+          "items": [
+            {
+              "id": "ec-043",
+              "name": "Milcheis",
+              "text": "Vanille · Schokolade · Amarena · Haselnuss · Pistazie · Stracciatella · Cookies",
+              "bild": "img/eiscafe/schoko.jpg"
+            },
+            {
+              "id": "ec-044",
+              "name": "Milcheis – Spezialsorten",
+              "text": "Joghurt-Himbeer · Snickers · Nutella · Walnuss · Joghurt · Karamell · Kokosnuss · Engelblau",
+              "bild": "img/eiscafe/engelblau.jpg"
+            },
+            {
+              "id": "ec-045",
+              "name": "Fruchteis",
+              "text": "Erdbeer · Mango · Banane · Himbeere · Zitrone · Honigmelone",
+              "bild": "img/eiscafe/erdbeer.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Kids",
+          "bild": "img/eiscafe/micky-mouse.jpg",
+          "items": [
+            {
+              "id": "ec-046",
+              "name": "Biene Maja",
+              "preis": 6.5,
+              "text": "Gemischtes Eis, Sahne, Smarties, Schokosoße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/biene-maja.jpg"
+            },
+            {
+              "id": "ec-047",
+              "name": "Pinocchio",
+              "preis": 6.5,
+              "text": "Gemischtes Eis, Sahne, Smarties, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/pinocchio.jpg"
+            },
+            {
+              "id": "ec-048",
+              "name": "Micky Mouse",
+              "preis": 6.5,
+              "text": "Gemischtes Eis, Sahne, Smarties, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/micky-mouse.jpg"
+            },
+            {
+              "id": "ec-049",
+              "name": "Spaghetti Smarties",
+              "preis": 6.5,
+              "text": "Vanilleeis, Sahne, weiße Schokoraspel, Erdbeersoße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/spaghetti-smarties.jpg"
+            },
+            {
+              "id": "ec-050",
+              "name": "Kinder Überraschung",
+              "preis": 7.5,
+              "text": "Gemischtes Eis, Sahne, Smarties, Überraschungsei",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/kinder-ueberraschung.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Die Nussigen",
+          "bild": "img/eiscafe/haselnuss.jpg",
+          "items": [
+            {
+              "id": "ec-051",
+              "name": "Walnuss Becher",
+              "preis": 9.9,
+              "text": "Gemischtes Eis, Sahne, Walnüsse, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/walnuss.jpg"
+            },
+            {
+              "id": "ec-052",
+              "name": "Haselnuss Becher",
+              "preis": 9.9,
+              "text": "Gemischtes Eis, Sahne, Haselnüsse, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/haselnuss.jpg"
+            },
+            {
+              "id": "ec-053",
+              "name": "Pistazien Becher",
+              "preis": 11.9,
+              "text": "Pistazieneis, Sahne, Pistazienkerne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/pistazien.jpg"
+            },
+            {
+              "id": "ec-054",
+              "name": "Krokant Becher",
+              "preis": 9.0,
+              "text": "Gemischtes Eis, Sahne, Krokant, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/krokant.jpg"
+            },
+            {
+              "id": "ec-055",
+              "name": "Schoko Becher",
+              "preis": 9.0,
+              "text": "Gemischtes Eis, Sahne, Schokoraspel, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/schoko-becher.jpg"
+            },
+            {
+              "id": "ec-056",
+              "name": "Eisbecher mit Raffaello",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, Sahne, Kokosraspel, Raffaello-Pralinen, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/raffaello.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Pralinentraum",
+          "bild": "img/eiscafe/rocher.jpg",
+          "items": [
+            {
+              "id": "ec-057",
+              "name": "Eisbecher mit Rocher",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, Sahne, Rocher-Pralinen, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/rocher.jpg"
+            },
+            {
+              "id": "ec-058",
+              "name": "Eisbecher mit Giotto",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, Sahne, Giotto-Pralinen, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/giotto.jpg"
+            },
+            {
+              "id": "ec-059",
+              "name": "Eisbecher mit Yoghurette",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, Sahne, frische Erdbeeren, Yoghurette, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/yoghurette.jpg"
+            },
+            {
+              "id": "ec-060",
+              "name": "Tartufo Nero",
+              "preis": 9.9,
+              "text": "Nusseis gefüllt mit Amarenasoße, gerollt in Schokoraspel, Sahne, Amarenakirsche, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/tartufo-nero.jpg"
+            },
+            {
+              "id": "ec-061",
+              "name": "Tartufo Bianco",
+              "preis": 9.9,
+              "text": "Vanilleeis gefüllt mit Karamellsoße, gerollt in weißen Schokoraspeln, Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/tartufo-bianco.jpg"
+            },
+            {
+              "id": "ec-062",
+              "name": "Schwarzwald Becher",
+              "preis": 9.9,
+              "text": "Gemischtes Eis, Sahne, Schattenmorellen, Schokoraspel, Kirschsoße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/schwarzwald.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Fruchtbecher",
+          "bild": "img/eiscafe/erdbeer-becher.jpg",
+          "items": [
+            {
+              "id": "ec-063",
+              "name": "Erdbeer Becher",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, frische Erdbeeren (Saison), Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/erdbeer-becher.jpg"
+            },
+            {
+              "id": "ec-064",
+              "name": "Melonen Becher",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, frische Melone, Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/melonen.jpg"
+            },
+            {
+              "id": "ec-065",
+              "name": "Kiwi Becher",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, Kiwischeiben, Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/kiwi.jpg"
+            },
+            {
+              "id": "ec-066",
+              "name": "Amarena Becher",
+              "preis": 10.3,
+              "text": "Gemischtes Eis, Amarenakirschen, Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/amarena-becher.jpg"
+            },
+            {
+              "id": "ec-067",
+              "name": "Frucht Becher",
+              "preis": 11.5,
+              "text": "Gemischtes Eis, Früchte, Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/joghurt-fruechte.jpg"
+            },
+            {
+              "id": "ec-068",
+              "name": "Obstsalat",
+              "preis": 7.9,
+              "text": "ohne Eis",
+              "bild": "img/eiscafe/obstsalat.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Eisküche – Spaghetti-Eis",
+          "bild": "img/eiscafe/spaghetti-erdbeer.jpg",
+          "items": [
+            {
+              "id": "ec-069",
+              "name": "Spaghetti Classic",
+              "preis": 9.2,
+              "text": "Vanilleeis, Sahne, weiße Schokoraspel, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/spaghetti-classic.jpg"
+            },
+            {
+              "id": "ec-070",
+              "name": "Spaghetti Schoko",
+              "preis": 9.2,
+              "text": "Vanilleeis, Sahne, weiße Schokoraspel, Schokosoße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/spaghetti-schoko.jpg"
+            },
+            {
+              "id": "ec-071",
+              "name": "Spaghetti Amarena",
+              "preis": 10.3,
+              "text": "Vanilleeis, Sahne, weiße Schokoraspel, Amarenakirschen, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/spaghetti-amarena.jpg"
+            },
+            {
+              "id": "ec-072",
+              "name": "Spaghetti Bonito",
+              "preis": 10.3,
+              "text": "Vanilleeis, Sahne, weiße Schokoraspel, Bananenscheiben, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/spaghetti-bonito.jpg"
+            },
+            {
+              "id": "ec-073",
+              "name": "Spaghetti Erdbeer",
+              "preis": 10.3,
+              "text": "Vanilleeis, Sahne, weiße Schokoraspel, Erdbeeren, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/spaghetti-erdbeer.jpg"
+            },
+            {
+              "id": "ec-074",
+              "name": "Spaghetti Pistazie",
+              "preis": 11.9,
+              "text": "Pistazieneis, Sahne, Pistazienkerne, Pistaziensoße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/spaghetti-pistazie.jpg"
+            },
+            {
+              "id": "ec-075",
+              "name": "Banana Split",
+              "preis": 9.5,
+              "text": "Gemischtes Eis, Banane, Sahne, Schokoraspel, Schokosoße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/banana-split.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Coole Drinks",
+          "bild": "img/eiscafe/eisschokolade.jpg",
+          "items": [
+            {
+              "id": "ec-076",
+              "name": "Eiskaffee",
+              "preis": 6.5,
+              "text": "Vanilleeis, kalter Kaffee und Sahne",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7,
+                9
+              ],
+              "bild": "img/eiscafe/eiskaffee.jpg"
+            },
+            {
+              "id": "ec-077",
+              "name": "Eisschokolade",
+              "preis": 6.5,
+              "text": "Vanilleeis, kalte Schokolade und Sahne",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/eisschokolade.jpg"
+            },
+            {
+              "id": "ec-078",
+              "name": "Milchmix",
+              "preis": 5.0,
+              "text": "Geschmack nach Wahl",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/milchmix.jpg"
+            },
+            {
+              "id": "ec-079",
+              "name": "Milchmix mit Sahne",
+              "preis": 6.5,
+              "text": "Geschmack nach Wahl",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/milchmix.jpg"
+            },
+            {
+              "id": "ec-080",
+              "name": "Flipper",
+              "preis": 6.5,
+              "text": "Vanilleeis, Orangensaft und Sahne",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "bild": "img/motiv/orangensaft.svg"
+            }
+          ]
+        },
+        {
+          "kat": "Joghurteria",
+          "bild": "img/eiscafe/joghurt-fruechte.jpg",
+          "items": [
+            {
+              "id": "ec-081",
+              "name": "Joghurt Erdbeer",
+              "preis": 9.5,
+              "text": "Gemischtes Eis, frischer Naturjoghurt, Erdbeeren (Saison), Soße",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/joghurt-erdbeer.jpg"
+            },
+            {
+              "id": "ec-082",
+              "name": "Joghurt Banane",
+              "preis": 9.5,
+              "text": "Gemischtes Eis, frischer Naturjoghurt, Bananenscheiben, Soße",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/joghurt-banane.jpg"
+            },
+            {
+              "id": "ec-083",
+              "name": "Joghurt Amarena",
+              "preis": 9.5,
+              "text": "Gemischtes Eis, frischer Naturjoghurt, Amarenakirschen, Soße",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/joghurt-amarena.jpg"
+            },
+            {
+              "id": "ec-084",
+              "name": "Joghurt Früchte",
+              "preis": 11.0,
+              "text": "Gemischtes Eis, frischer Naturjoghurt, gemischte Früchte der Saison, Soße",
+              "allergene": [
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/joghurt-fruechte.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Crêpes",
+          "bild": "img/eiscafe/crepe-erdbeer.jpg",
+          "items": [
+            {
+              "id": "ec-085",
+              "name": "Crêpes Puderzucker",
+              "preis": 6.5,
+              "text": "mit Puderzucker",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/eiscafe/crepe-puderzucker.jpg"
+            },
+            {
+              "id": "ec-086",
+              "name": "Crêpes Nutella",
+              "preis": 8.0,
+              "text": "mit Puderzucker",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "bild": "img/eiscafe/crepe-nutella.jpg"
+            },
+            {
+              "id": "ec-087",
+              "name": "Crêpes Erdbeer",
+              "preis": 9.5,
+              "text": "1 Kugel Vanilleeis, Erdbeeren, Sahne, Erdbeersoße und Puderzucker",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/crepe-erdbeer.jpg"
+            },
+            {
+              "id": "ec-088",
+              "name": "Crêpes Kirschen",
+              "preis": 9.5,
+              "text": "1 Kugel Vanilleeis, Kirschen, Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/crepe-kirschen.jpg"
+            },
+            {
+              "id": "ec-089",
+              "name": "Crêpes Bonito",
+              "preis": 9.5,
+              "text": "1 Kugel Vanilleeis, Banane, Sahne, Nutella und Puderzucker",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "bild": "img/eiscafe/crepe-bonito.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Waffeln",
+          "bild": "img/eiscafe/waffel-erdbeer.jpg",
+          "items": [
+            {
+              "id": "ec-090",
+              "name": "Waffel Puderzucker",
+              "preis": 6.5,
+              "text": "mit Puderzucker",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "bild": "img/motiv/waffel.svg"
+            },
+            {
+              "id": "ec-091",
+              "name": "Waffel Nutella",
+              "preis": 9.5,
+              "text": "1 Kugel Vanilleeis, Nutella, Sahne, Soße",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/waffel-nutella.jpg"
+            },
+            {
+              "id": "ec-092",
+              "name": "Waffel Kirsche",
+              "preis": 9.5,
+              "text": "1 Kugel Vanilleeis, heiße Kirschen, Sahne, Soße und Puderzucker",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/waffel-kirsche.jpg"
+            },
+            {
+              "id": "ec-093",
+              "name": "Waffel Banane",
+              "preis": 9.5,
+              "text": "1 Kugel Vanilleeis, Banane, Sahne, Nutella und Puderzucker",
+              "allergene": [
+                "a",
+                "c",
+                "g",
+                "h"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/waffel-banane.jpg"
+            },
+            {
+              "id": "ec-094",
+              "name": "Waffel Erdbeer",
+              "preis": 9.5,
+              "text": "1 Kugel Vanilleeis, Erdbeeren, Sahne, Erdbeersoße",
+              "allergene": [
+                "a",
+                "c",
+                "g"
+              ],
+              "zusatz": [
+                1,
+                7
+              ],
+              "bild": "img/eiscafe/waffel-erdbeer.jpg"
+            }
+          ]
+        },
+        {
+          "kat": "Kuchen & Torten",
+          "bild": "img/eiscafe/tiramisu.jpg",
+          "items": [
+            {
+              "id": "ec-095",
+              "name": "Kuchen & Torten des Tages",
+              "text": "Wechselt täglich – fragen Sie unser Personal oder werfen Sie einen Blick in die Kuchenvitrine.",
+              "bild": "img/eiscafe/tiramisu.jpg"
+            },
+            {
+              "id": "ec-096",
+              "name": "Käsekuchen & Co.",
+              "text": "Aktuelles Angebot und Preise an der Vitrine",
+              "bild": "img/eiscafe/kaesekuchen.jpg"
+            }
+          ]
         }
       ],
       "logo": "logos/eiscafe.png",
       "logoBg": "#315d41",
-      "logoIcon": "logos/eiscafe-icon.png"
+      "logoIcon": "logos/eiscafe-icon.png",
+      "echt": true,
+      "allergenInfo": true,
+      "kartenHinweis": "Eissorten und Kuchen wechseln regelmäßig – ein Blick in die Vitrine lohnt sich. Buchstaben = Allergene, Zahlen = Zusatzstoffe. Fragen zu Allergenen? Unser Personal hilft gern. Alle Preise in Euro inkl. MwSt.",
+      "zusatzLegende": {
+        "de": {
+          "1": "mit Farbstoff",
+          "2": "koffeinhaltig"
+        },
+        "tr": {
+          "1": "renklendirici",
+          "2": "kafeinli"
+        }
+      }
     },
     {
       "id": "supermarkt",

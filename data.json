@@ -135,7 +135,9 @@
             }
           ]
         }
-      ]
+      ],
+      "logo": "logos/koz-steak.png",
+      "logoBg": "#221f20"
     },
     {
       "id": "koz-cafe",
@@ -323,7 +325,9 @@
             }
           ]
         }
-      ]
+      ],
+      "logo": "logos/eiscafe.png",
+      "logoBg": "#315d41"
     },
     {
       "id": "supermarkt",
@@ -414,7 +418,9 @@
             }
           ]
         }
-      ]
+      ],
+      "logo": "logos/supermarkt.png",
+      "logoBg": "#ffffff"
     },
     {
       "id": "rubin",
@@ -437,7 +443,9 @@
           "bis": "2026-12-31"
         }
       ],
-      "karte": []
+      "karte": [],
+      "logo": "logos/rubin.png",
+      "logoBg": "#000000"
     },
     {
       "id": "koz-doener",
@@ -517,7 +525,9 @@
             }
           ]
         }
-      ]
+      ],
+      "logo": "logos/koz-doener.png",
+      "logoBg": "#000000"
     }
   ]
 }

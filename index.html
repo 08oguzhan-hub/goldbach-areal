@@ -473,7 +473,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     if (m.goldpreise) links.push(['karte', t('gold1')]);
     else if ((m.karte || []).length) links.push(['karte', m.kartenTitel || t('menu')]);
     links.push(['angebote', t('offers') + (n ? ` · ${n}` : '')], ['info', t('info')]);
-    return `<article class="bz">${m.logo ? `<a class="bz-logo" href="${u}" style="background:${esc(m.logoBg || '#000')}"><img src="${esc(m.logo)}" alt="${esc(m.name)}" loading="lazy"></a>` : ''}<a class="bz-h" href="${u}">${m.logo ? '' : `<span class="ic">${icon(m)}</span>`}<span class="bz-t"><b>${esc(m.name)}</b><small>${esc(m.art)}</small>${m.oeffnung ? `${openBadge(m)}<em>${esc(todayTxt(m))}</em>` : m.zeiten ? `<em>${esc(m.zeiten).split(' · ').join('<br>')}</em>` : ''}</span><span class="go" aria-hidden="true">›</span></a><nav class="bz-l">${links.map(([k, l]) => `<a href="${u}/${k}"${k === 'angebote' && n ? ' class="hot"' : ''}>${esc(l)}</a>`).join('')}</nav></article>`;
+    return `<article class="bz">${m.logo ? `<a class="bz-logo" href="${u}" style="background:${esc(m.logoBg || '#000')}"><img src="${esc(m.logo)}" alt="${esc(m.name)}" loading="lazy"></a>` : ''}<a class="bz-h" href="${u}">${m.logo ? '' : `<span class="ic">${icon(m)}</span>`}<span class="bz-t"><b>${esc(m.name)}</b><small>${esc(m.art)}</small>${m.oeffnung ? openBadge(m, false, true) : ''}</span><span class="go" aria-hidden="true">›</span></a><nav class="bz-l">${links.map(([k, l]) => `<a href="${u}/${k}"${k === 'angebote' && n ? ' class="hot"' : ''}>${esc(l)}</a>`).join('')}</nav></article>`;
   };
   const offerHTML = (m, a) => `<button class="offer" style="--c:${esc(m.farbe)}" data-href="#/marke/${esc(m.id)}/angebote"><div class="who">${esc(m.name)}</div><h3>${esc(a.titel)}</h3><p>${esc(a.text || '')}</p>${priceHTML(a)}${a.bis ? `<div class="until">${esc(t('until'))} ${esc(fdate(a.bis))}</div>` : ''}</button>`;
   const cartCount = () => Object.values(cart).reduce((s, n) => s + n, 0);
@@ -521,7 +521,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     for (let i = 1; i <= 8; i++) { const d = new Date(now); d.setDate(d.getDate() + i); const s = daySlot(m, d); if (s) return { open: false, next: s[0], day: i, wd: d.getDay() }; }
     return { open: false };
   }
-  function openBadge(m, big) {
+  function openBadge(m, big, short) { // short: nur Geöffnet/Geschlossen, genaue Zeiten nur unter Info
     const st = openState(m); if (!st) return '';
     let txt;
     if (st.open) txt = t('openUntil', { t: st.until });
@@ -529,7 +529,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     else if (st.day === 0) txt = t('opensAt', { t: st.next });
     else if (st.day === 1) txt = t('opensTom', { t: st.next });
     else txt = t('opensDay', { d: WDN[lang][st.wd], t: st.next });
-    return `<span class="oc ${st.open ? 'on' : 'off'}${big ? ' big' : ''}"><i></i><b>${esc(t(st.open ? 'openNow' : 'closedNow'))}</b>${st.next || st.open ? `<span>${esc(txt)}</span>` : ''}</span>`;
+    return `<span class="oc ${st.open ? 'on' : 'off'}${big ? ' big' : ''}"><i></i><b>${esc(t(st.open ? 'openNow' : 'closedNow'))}</b>${!short && (st.next || st.open) ? `<span>${esc(txt)}</span>` : ''}</span>`;
   }
   const slotTxt = s => s ? `${s[0]} – ${s[1]}` : t('closed');
   function todayTxt(m) { const s = daySlot(m, new Date()); return s === undefined ? '' : `${t(isHoliday(new Date()) && 'feiertag' in m.oeffnung ? 'holidayToday' : 'today')}: ${slotTxt(s)}`; }
@@ -595,7 +595,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     } else if (cur === 'reservieren') {
       body = `<div class="empty">${ei('kal')}<h3>${esc(t('soonT'))}</h3><p style="margin:0 0 14px">${esc(t('soonS'))}</p>${m.telefon ? `<a class="btn pri" href="tel:${esc(m.telefon.replace(/[^+\d]/g, ''))}">${esc(t('call'))}</a>` : ''}</div>`;
     }
-    v.innerHTML = `<div class="bhead"><button class="back" data-href="#/">‹ ${esc(t('back'))}</button><button class="follow" data-follow="${esc(id)}" aria-pressed="${fol}">${ICON_BELL}${esc(t(fol ? 'following' : 'follow'))}</button>${m.logo ? `<div class="blogo" style="background:${esc(m.logoBg || '#000')}"><img src="${esc(m.logo)}" alt="${esc(m.name)}"></div>` : ''}<div class="row${m.logo ? ' has-logo' : ''}">${m.logo ? '' : `<span class="ic">${icon(m)}</span>`}<div><h2>${esc(m.name)}</h2><p>${esc(m.art)}</p>${openBadge(m, true)}</div></div></div>
+    v.innerHTML = `<div class="bhead"><button class="back" data-href="#/">‹ ${esc(t('back'))}</button><button class="follow" data-follow="${esc(id)}" aria-pressed="${fol}">${ICON_BELL}${esc(t(fol ? 'following' : 'follow'))}</button>${m.logo ? `<div class="blogo" style="background:${esc(m.logoBg || '#000')}"><img src="${esc(m.logo)}" alt="${esc(m.name)}"></div>` : ''}<div class="row${m.logo ? ' has-logo' : ''}">${m.logo ? '' : `<span class="ic">${icon(m)}</span>`}<div><h2>${esc(m.name)}</h2><p>${esc(m.art)}</p>${openBadge(m, true, true)}</div></div></div>
       <div class="btabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${k === cur}" data-href="#/marke/${esc(id)}/${k}">${esc(l)}</button>`).join('')}</div>
       <div>${body}</div>`;
   }

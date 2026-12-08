@@ -7,8 +7,8 @@
   "start_url": "./personal.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0a0808",
-  "theme_color": "#000000",
+  "background_color": "#f7f0e3",
+  "theme_color": "#fffaf2",
   "icons": [
     { "src": "icons/icon-personal-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-personal-512.png", "sizes": "512x512", "type": "image/png" },

@@ -234,59 +234,429 @@
           "kat": "Frühstück",
           "items": [
             {
-              "id": "kc1",
-              "name": "Serpme Kahvaltı (für 2)",
-              "preis": 39.0
+              "id": "kc-001",
+              "name": "Frühstück am Tisch",
+              "preis": 19.9,
+              "text": "Serpme Kahvaltı · Mo–Fr 08:00–12:00"
             },
             {
-              "id": "kc2",
-              "name": "Menemen",
-              "preis": 9.5
+              "id": "kc-002",
+              "name": "Frühstücksbuffet",
+              "preis": 19.9,
+              "text": "Açık Büfe Kahvaltı · Sa, So & Feiertage 08:00–13:00"
             },
             {
-              "id": "kc3",
-              "name": "Sucuklu Yumurta",
-              "preis": 10.5
+              "id": "kc-003",
+              "name": "Frühstücksbuffet für Kinder (5–10 Jahre)",
+              "preis": 9.9,
+              "text": "Çocuk Açık Büfe Kahvaltı"
             }
           ]
         },
         {
-          "kat": "Hauptgerichte",
+          "kat": "Suppen",
           "items": [
             {
-              "id": "kc4",
-              "name": "Adana Kebap",
-              "preis": 18.9
+              "id": "kc-004",
+              "name": "Linsensuppe",
+              "preis": 6.0,
+              "text": "Mercimek Çorbası"
             },
             {
-              "id": "kc5",
-              "name": "Hähnchen Şiş",
-              "preis": 16.9
+              "id": "kc-005",
+              "name": "Rote Linsensuppe",
+              "preis": 6.0,
+              "text": "Ezo Gelin Çorbası"
             },
             {
-              "id": "kc6",
+              "id": "kc-006",
+              "name": "Fleischsuppe",
+              "preis": 8.0,
+              "text": "Paça Çorbası"
+            },
+            {
+              "id": "kc-007",
+              "name": "Kuttelsuppe",
+              "preis": 8.0,
+              "text": "İşkembe Çorbası"
+            }
+          ]
+        },
+        {
+          "kat": "Salate",
+          "items": [
+            {
+              "id": "kc-008",
+              "name": "Chef Salat",
+              "preis": 8.9,
+              "text": "Chef Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Petersilie"
+            },
+            {
+              "id": "kc-009",
+              "name": "Köz Spezial Salat",
+              "preis": 8.9,
+              "text": "Köz Özel Salatası · Salat, Gurken, Tomaten, Paprika, Mais, Käse, Oliven, Granatapfel, Walnuss"
+            },
+            {
+              "id": "kc-010",
+              "name": "Löffelsalat",
+              "preis": 8.9,
+              "text": "Kaşık Salatası · klein gehackte Tomaten, Gurken, Paprika, Käse"
+            },
+            {
+              "id": "kc-011",
+              "name": "Gavurdag Salat",
+              "preis": 8.9,
+              "text": "Gavurdağ Salatası · klein gehackte Tomaten, Gurken, Paprika, Käse, Walnuss, Granatapfel"
+            },
+            {
+              "id": "kc-012",
+              "name": "Gemischter Salat",
+              "preis": 8.9,
+              "text": "Karışık Salatası · Salat, Gurken, Tomaten, Paprika, Mais"
+            },
+            {
+              "id": "kc-013",
+              "name": "Hirtensalat",
+              "preis": 8.9,
+              "text": "Çoban Salatası · Tomaten, Gurken, Käse, Petersilie"
+            }
+          ]
+        },
+        {
+          "kat": "Vorspeisen",
+          "items": [
+            {
+              "id": "kc-014",
+              "name": "Scharfe Gemüse-Salsa",
+              "preis": 4.9,
+              "text": "Antep Ezme · Paprika rot & grün, Zwiebel, Tomatenmark, Chili, Petersilie"
+            },
+            {
+              "id": "kc-015",
+              "name": "Sellerie-Creme",
+              "preis": 4.9,
+              "text": "Kereviz Salatası · Joghurt, Knoblauch"
+            },
+            {
+              "id": "kc-016",
+              "name": "Karotten-Creme",
+              "preis": 4.9,
+              "text": "Havuç Tarator · Karotten, Joghurt, Mayonnaise & Knoblauch"
+            },
+            {
+              "id": "kc-017",
+              "name": "Kartoffelsalat nach russischer Art",
+              "preis": 4.9,
+              "text": "Rus Salatası · Mais, Karotten, Erbsen, Gurken, Kartoffeln, Mayonnaise"
+            },
+            {
+              "id": "kc-018",
+              "name": "Gegrillte Aubergine",
+              "preis": 4.9,
+              "text": "Közlenmiş Patlıcan · Paprika, Auberginen & Olivenöl"
+            },
+            {
+              "id": "kc-019",
+              "name": "Auberginen-Creme",
+              "preis": 4.9,
+              "text": "Patlıcan Ezme · gegrillte Auberginen, Joghurt, Knoblauch, Olivenöl"
+            },
+            {
+              "id": "kc-020",
+              "name": "Hummus",
+              "preis": 4.9,
+              "text": "Humus · Kichererbsen, Sesampaste & Olivenöl"
+            },
+            {
+              "id": "kc-021",
+              "name": "Hummus mit Pastırma",
+              "preis": 6.9,
+              "text": "Pastırmalı Humus · Kichererbsen, Sesampaste, Olivenöl, Pastırma"
+            },
+            {
+              "id": "kc-022",
+              "name": "Tsatsiki",
+              "preis": 4.9,
+              "text": "Cacık · mit Gurken, Minze & Joghurt"
+            },
+            {
+              "id": "kc-023",
+              "name": "Creme Haydari",
+              "preis": 4.9,
+              "text": "Haydari · Joghurt, Dill, Knoblauch & Kräuter"
+            },
+            {
+              "id": "kc-024",
+              "name": "Scharfe Joghurt-Creme",
+              "preis": 4.9,
+              "text": "Acılı Atom · Joghurt, Chili, Kräuter & Olivenöl"
+            },
+            {
+              "id": "kc-025",
+              "name": "Rote-Bete-Creme",
+              "preis": 4.9,
+              "text": "Pembe Sultan · Joghurt & Rote Bete"
+            },
+            {
+              "id": "kc-026",
+              "name": "Gefüllte Bulgur-Bällchen (Stück)",
+              "preis": 3.0,
+              "text": "İçli Köfte"
+            },
+            {
+              "id": "kc-027",
+              "name": "Vegane Bulgur-Köfte mit scharfen Gewürzen",
+              "preis": 8.9,
+              "text": "Çiğköfte"
+            },
+            {
+              "id": "kc-028",
+              "name": "Kalte Vorspeisen gemischt",
+              "preis": 9.9,
+              "text": "Karışık Meze"
+            },
+            {
+              "id": "kc-029",
+              "name": "Kalte Vorspeisen gemischt für 2 Personen",
+              "preis": 20.0,
+              "text": "Karışık Meze Seti 2 Kişilik · jede weitere Person 5,00 €"
+            }
+          ]
+        },
+        {
+          "kat": "Grillspezialitäten",
+          "items": [
+            {
+              "id": "kc-030",
+              "name": "Adana Kebab",
+              "preis": 19.9,
+              "text": "Gegrillter Lammhackfleischspieß (scharf), mit Reis und Beilage"
+            },
+            {
+              "id": "kc-031",
+              "name": "Urfa Kebab",
+              "preis": 19.9,
+              "text": "Gegrillter Lammhackfleischspieß, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-032",
+              "name": "Yoğurtlu Kebab",
+              "preis": 21.9,
+              "text": "Lammhackfleischspieß mit Joghurt, geröstetem Brot und Tomatensoße"
+            },
+            {
+              "id": "kc-033",
+              "name": "Beyti Kebab",
+              "preis": 21.9,
+              "text": "Lammhackfleischspieß in Yufka eingerollt mit Käse, Tomatensoße und Joghurt"
+            },
+            {
+              "id": "kc-034",
+              "name": "Patlıcan Kebab",
+              "preis": 21.9,
+              "text": "Gegrillter Auberginenspieß, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-035",
+              "name": "Frenkli Kebab",
+              "preis": 19.9,
+              "text": "Gegrillter Tomatenspieß, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-036",
+              "name": "Tavuk Şiş",
+              "preis": 19.9,
+              "text": "Gegrillter Hähnchenspieß, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-037",
+              "name": "Tavuk Kanat",
+              "preis": 19.9,
+              "text": "Gegrillte Hähnchenflügel, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-038",
+              "name": "Köfte",
+              "preis": 18.9,
+              "text": "Gegrillte Hackfleischfrikadellen, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-039",
+              "name": "Dana Bonfile Şiş",
+              "preis": 24.9,
+              "text": "Gegrilltes Kalbsfilet, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-040",
+              "name": "Şaşlık Kebab",
+              "preis": 26.9,
+              "text": "Kalbsfilet am Spieß, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-041",
+              "name": "Kuzu Şiş",
+              "preis": 24.9,
+              "text": "Gegrillter Lammspieß, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-042",
+              "name": "Beyti Köz Sarma",
+              "preis": 24.9,
+              "text": "Gegrilltes Lammfilet, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-043",
+              "name": "Kaburga",
+              "preis": 26.9,
+              "text": "Gegrillte Lammrippen, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-044",
+              "name": "Kuzu Pirzola",
+              "preis": 29.9,
+              "text": "Gegrillte Lammkoteletts, mit Reis und Beilage"
+            },
+            {
+              "id": "kc-045",
+              "name": "Karışık Izgara – Gemischte Grillplatte",
+              "preis": 28.9,
+              "text": "Adana, Lammspieß, Lammkotelett, 2 Hähnchenflügel, mit Reis und Beilage"
+            }
+          ]
+        },
+        {
+          "kat": "Pfannengerichte",
+          "items": [
+            {
+              "id": "kc-046",
+              "name": "Saç Kavurma",
+              "preis": 23.9,
+              "text": "Lammgeschnetzeltes mit Paprika und Zwiebeln"
+            },
+            {
+              "id": "kc-047",
+              "name": "Et Sote",
+              "preis": 23.9,
+              "text": "Lammgeschnetzeltes mit Tomaten, Paprika und Zwiebeln"
+            },
+            {
+              "id": "kc-048",
+              "name": "Tavuk Sote",
+              "preis": 19.9,
+              "text": "Hähnchengeschnetzeltes: Hähnchenbrust mit Tomaten, Paprika und Zwiebeln"
+            },
+            {
+              "id": "kc-049",
+              "name": "Efendi Kebap",
+              "preis": 23.9,
+              "text": "Lammfleisch mit Sahnesoße, Pilzen, Paprika und Reis"
+            },
+            {
+              "id": "kc-050",
+              "name": "Sebzeli Fırın Güveç",
+              "preis": 14.9,
+              "text": "Gemüse-Auflauf aus dem Steinofen: Auberginen, Kartoffeln, Paprika, Tomaten, Zwiebeln, Knoblauch"
+            },
+            {
+              "id": "kc-051",
+              "name": "Etli Fırın Güveç",
+              "preis": 17.9,
+              "text": "Fleisch-Auflauf aus dem Steinofen: Fleisch, Auberginen, Kartoffeln, Paprika, Tomaten, Zwiebeln, Knoblauch"
+            },
+            {
+              "id": "kc-052",
+              "name": "Ali Nazik",
+              "preis": 21.9,
+              "text": "Fleisch, Auberginen, Joghurt, Knoblauch"
+            },
+            {
+              "id": "kc-053",
               "name": "Mantı",
-              "preis": 14.5
+              "preis": 14.9,
+              "text": "Ravioli gefüllt mit Hackfleisch, mit Joghurt & Soße"
             }
           ]
         },
         {
-          "kat": "Kaffee & Tee",
+          "kat": "Pide & Lahmacun",
           "items": [
             {
-              "id": "kc7",
-              "name": "Türkischer Kaffee",
-              "preis": 3.5
+              "id": "kc-054",
+              "name": "Pide mit Käse",
+              "preis": 9.0,
+              "text": "Peynirli Pide"
             },
             {
-              "id": "kc8",
-              "name": "Çay",
-              "preis": 2.0
+              "id": "kc-055",
+              "name": "Pide mit Spinat",
+              "preis": 9.0,
+              "text": "Ispanaklı Pide"
             },
             {
-              "id": "kc9",
-              "name": "Cappuccino",
-              "preis": 3.9
+              "id": "kc-056",
+              "name": "Vegetarische Pide",
+              "preis": 9.0,
+              "text": "Sebzeli Pide"
+            },
+            {
+              "id": "kc-057",
+              "name": "Pide mit Sucuk",
+              "preis": 12.9,
+              "text": "Sucuklu Pide"
+            },
+            {
+              "id": "kc-058",
+              "name": "Pide mit Hackfleisch",
+              "preis": 12.9,
+              "text": "Kıymalı Pide"
+            },
+            {
+              "id": "kc-059",
+              "name": "Pide mit Kalbfleischstücken",
+              "preis": 12.9,
+              "text": "Kuşbaşılı Pide"
+            },
+            {
+              "id": "kc-060",
+              "name": "Pide mit Dönerfleisch",
+              "preis": 12.9,
+              "text": "Dönerli Pide"
+            },
+            {
+              "id": "kc-061",
+              "name": "Lahmacun mit Salat",
+              "preis": 7.5,
+              "text": "Lahmacun"
+            },
+            {
+              "id": "kc-062",
+              "name": "Lahmacun-Teller",
+              "preis": 13.9,
+              "text": "Lahmacun Tabağı"
+            }
+          ]
+        },
+        {
+          "kat": "Döner",
+          "items": [
+            {
+              "id": "kc-063",
+              "name": "Döner-Teller",
+              "preis": 16.9,
+              "text": "Döner Tabağı · mit Reis, Salat & Soße"
+            },
+            {
+              "id": "kc-064",
+              "name": "Kleiner Döner-Teller",
+              "preis": 9.9,
+              "text": "Küçük Döner Tabağı · mit Pommes, Salat & Soße"
+            },
+            {
+              "id": "kc-065",
+              "name": "İskender Kebab",
+              "preis": 17.9,
+              "text": "mit geröstetem Brot, Tomatensoße und Joghurt"
             }
           ]
         },
@@ -294,18 +664,169 @@
           "kat": "Desserts",
           "items": [
             {
-              "id": "kc10",
-              "name": "Baklava",
-              "preis": 6.5
+              "id": "kc-066",
+              "name": "Milchreis",
+              "preis": 6.0,
+              "text": "Sütlaç"
             },
             {
-              "id": "kc11",
+              "id": "kc-067",
+              "name": "Katmer",
+              "preis": 8.0
+            },
+            {
+              "id": "kc-068",
               "name": "Künefe",
-              "preis": 8.5
+              "preis": 8.0
+            },
+            {
+              "id": "kc-069",
+              "name": "Baklava",
+              "preis": 6.0
+            },
+            {
+              "id": "kc-070",
+              "name": "Kadayıf",
+              "preis": 7.0
+            },
+            {
+              "id": "kc-071",
+              "name": "Kugel Eis",
+              "preis": 2.0,
+              "text": "Dondurma"
+            },
+            {
+              "id": "kc-072",
+              "name": "Maraş-Eis",
+              "preis": 3.0,
+              "text": "Maraş Dondurması"
+            },
+            {
+              "id": "kc-073",
+              "name": "Kuchen",
+              "preis": 6.0,
+              "text": "verschiedene Sorten"
+            }
+          ]
+        },
+        {
+          "kat": "Kalte Getränke",
+          "items": [
+            {
+              "id": "kc-074",
+              "name": "Coca-Cola",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-075",
+              "name": "Coca-Cola Zero",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-076",
+              "name": "Coca-Cola Light",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-077",
+              "name": "Mezzo Mix",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-078",
+              "name": "Fanta",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-079",
+              "name": "Sprite",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-080",
+              "name": "Uludağ Gazoz",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-081",
+              "name": "Fuze Tea",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-082",
+              "name": "Apfelschorle",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-083",
+              "name": "Mineralwasser",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-084",
+              "name": "Stilles Wasser",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-085",
+              "name": "Yayık Ayran",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-086",
+              "name": "Orangensaft",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-087",
+              "name": "Kirschsaft",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-088",
+              "name": "Apfelsaft",
+              "preis": 3.0
+            }
+          ]
+        },
+        {
+          "kat": "Heiße Getränke",
+          "items": [
+            {
+              "id": "kc-089",
+              "name": "Ceylon-Tee",
+              "preis": 2.0
+            },
+            {
+              "id": "kc-090",
+              "name": "Espresso",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-091",
+              "name": "Kaffee",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-092",
+              "name": "Cappuccino",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-093",
+              "name": "Latte Macchiato",
+              "preis": 3.0
+            },
+            {
+              "id": "kc-094",
+              "name": "Heiße Schokolade",
+              "preis": 3.0
             }
           ]
         }
-      ]
+      ],
+      "echt": true,
+      "kartenHinweis": "Abbildungen ähnlich. Informationen zu Allergenen und Zusatzstoffen erhalten Sie auf Nachfrage bei unserem Servicepersonal."
     },
     {
       "id": "eiscafe",

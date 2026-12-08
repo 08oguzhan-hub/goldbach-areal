@@ -333,6 +333,12 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
 .hours tr.now th,.hours tr.now td{color:var(--gold2);font-weight:800;background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .hours tr.now th{border-radius:10px 0 0 10px}.hours tr.now td{border-radius:0 10px 10px 0}
 .hours tr:first-child th,.hours tr:first-child td{border-top:0}
+/* Speisekarte: Kategorie-Sprungleiste */
+.katnav{display:flex;gap:8px;overflow-x:auto;margin:6px -18px 0;padding:4px 18px 8px;scrollbar-width:none}
+.katnav::-webkit-scrollbar{display:none}
+.katnav button{flex:none;border:1px solid var(--hair2);background:var(--s1);color:var(--gold2);border-radius:999px;padding:8px 14px;font:600 13px var(--sans);cursor:pointer;white-space:nowrap}
+.katnav button:active{background:var(--gold);color:#fff}
+.khint{margin:26px 0 0;font-size:12.5px;color:var(--mute);text-align:center;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -581,11 +587,11 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
         else if (sessionValid()) hint = `<div class="note">${ICON_INFO}<div>${t('other', { b: brand(session.m).name })}</div></div>`;
         else hint = `<div class="note">${ICON_QR}<div>${esc(t('viewOnly'))}</div></div>`;
       }
-      body = hint + (D.beispiel ? `<div class="demo" style="margin:0 0 4px">${esc(t('demo'))}</div>` : '') + (m.karte || []).map(k => `<h3 class="kat">${esc(k.kat)}</h3><div class="items">${k.items.map(it => {
+      body = hint + (D.beispiel && !m.echt ? `<div class="demo" style="margin:0 0 4px">${esc(t('demo'))}</div>` : '') + ((m.karte || []).length > 4 ? `<nav class="katnav">${m.karte.map((k, ki) => `<button data-kat="k${ki}">${esc(k.kat)}</button>`).join('')}</nav>` : '') + (m.karte || []).map((k, ki) => `<h3 class="kat" id="k${ki}">${esc(k.kat)}</h3><div class="items">${k.items.map(it => {
         const off = it.aus, n = cart[it.id] || 0;
         const ctl = canOrder && !off ? (n ? `<div class="qty"><button class="minus" data-dec="${esc(it.id)}" aria-label="−">−</button><span>${n}</span><button data-inc="${esc(it.id)}" aria-label="+">+</button></div>` : `<button class="add" data-inc="${esc(it.id)}" aria-label="${esc(t('added'))}: ${esc(it.name)}">+</button>`) : '';
         return `<div class="item${off ? ' off' : ''}"><div class="t"><b>${esc(it.name)}</b>${it.text ? `<small>${esc(it.text)}</small>` : ''}</div><span class="p">${eur(it.preis)}</span>${ctl}</div>`;
-      }).join('')}</div>`).join('');
+      }).join('')}</div>`).join('') + (m.kartenHinweis ? `<p class="khint">${esc(m.kartenHinweis)}</p>` : '');
     } else if (cur === 'angebote') {
       const offs = activeOffers(m);
       body = offs.length ? `<div style="display:grid;gap:10px">${offs.map(a => `<div class="offer" style="--c:${esc(m.farbe)};flex:none;cursor:default"><h3>${esc(a.titel)}</h3><p>${esc(a.text || '')}</p>${priceHTML(a)}${a.bis ? `<div class="until">${esc(t('until'))} ${esc(fdate(a.bis))}</div>` : ''}</div>`).join('')}</div>` : `<div class="empty">${ei('tag')}${esc(t('noOffers'))}</div>`;
@@ -749,11 +755,12 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
 
   /* ---------- Ereignisse ---------- */
   document.addEventListener('click', e => {
-    const el = e.target.closest('[data-href],[data-go],[data-inc],[data-dec],[data-act],[data-follow],[data-l],#cartbar,#sendBtn');
+    const el = e.target.closest('[data-href],[data-go],[data-inc],[data-dec],[data-act],[data-follow],[data-l],[data-kat],#cartbar,#sendBtn');
     if (!el) return;
     if (el.dataset.href) { location.hash = el.dataset.href; return; }
     if (el.dataset.go) { location.hash = el.dataset.go; return; }
     if (el.dataset.l) { lang = el.dataset.l; store('lang', lang); syncSW(); render(); return; }
+    if (el.dataset.kat) { const h = document.getElementById(el.dataset.kat); if (h) window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 130, behavior: 'smooth' }); return; }
     if (el.id === 'cartbar') { location.hash = '#/bestellung'; return; }
     if (el.id === 'sendBtn') { sendOrder(); return; }
     if (el.dataset.inc || el.dataset.dec) {

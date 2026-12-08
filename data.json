@@ -7,11 +7,36 @@
     "kanal": "goldbach-8bea17555d14",
     "tischMinuten": 180
   },
+  "startKarte": "koz-steak",
   "news": [
-    { "id": "n1", "marke": "koz-steak", "datum": "2026-12-06", "titel": "Neu: Dry-Aged-Wochen", "text": "Bis Ende Dezember Rib-Eye vom Holzkohlegrill, 30 Tage gereift." },
-    { "id": "n2", "marke": "eiscafe", "datum": "2026-12-05", "titel": "Winterkarte ist da", "text": "Heiße Waffeln, Kaiserschmarrn und Bratapfel-Eis." },
-    { "id": "n3", "marke": "rubin", "datum": "2026-12-04", "titel": "Goldankauf zum Tageskurs", "text": "Altgold, Münzen und Schmuck: Bewertung vor Ort, sofortige Auszahlung." },
-    { "id": "n4", "marke": "supermarkt", "datum": "2026-12-03", "titel": "Frisches Brot ab 7 Uhr", "text": "Jeden Morgen frisches Fladenbrot und Simit aus dem Steinofen." }
+    {
+      "id": "n1",
+      "marke": "koz-steak",
+      "datum": "2026-12-06",
+      "titel": "Neu: Dry-Aged-Wochen",
+      "text": "Bis Ende Dezember Rib-Eye vom Holzkohlegrill, 30 Tage gereift."
+    },
+    {
+      "id": "n2",
+      "marke": "eiscafe",
+      "datum": "2026-12-05",
+      "titel": "Winterkarte ist da",
+      "text": "Heiße Waffeln, Kaiserschmarrn und Bratapfel-Eis."
+    },
+    {
+      "id": "n3",
+      "marke": "rubin",
+      "datum": "2026-12-04",
+      "titel": "Goldankauf zum Tageskurs",
+      "text": "Altgold, Münzen und Schmuck: Bewertung vor Ort, sofortige Auszahlung."
+    },
+    {
+      "id": "n4",
+      "marke": "supermarkt",
+      "datum": "2026-12-03",
+      "titel": "Frisches Brot ab 7 Uhr",
+      "text": "Jeden Morgen frisches Fladenbrot und Simit aus dem Steinofen."
+    }
   ],
   "marken": [
     {
@@ -26,27 +51,90 @@
       "adresse": "Goldbach Areal",
       "info": "Steaks und Grillgerichte vom Holzkohlegrill.",
       "angebote": [
-        { "id": "a-ks-1", "titel": "Mittagsmenü", "text": "Steak-Sandwich mit Pommes und Getränk", "preis": 14.9, "vorher": 18.5, "bis": "2026-12-31" }
+        {
+          "id": "a-ks-1",
+          "titel": "Mittagsmenü",
+          "text": "Steak-Sandwich mit Pommes und Getränk",
+          "preis": 14.9,
+          "vorher": 18.5,
+          "bis": "2026-12-31"
+        }
       ],
       "karte": [
-        { "kat": "Vorspeisen", "items": [
-          { "id": "ks1", "name": "Hummus mit Fladenbrot", "preis": 6.5 },
-          { "id": "ks2", "name": "Gegrillter Halloumi", "text": "mit Granatapfel", "preis": 8.9 }
-        ] },
-        { "kat": "Steaks", "items": [
-          { "id": "ks3", "name": "Rumpsteak 250 g", "text": "mit Beilage nach Wahl", "preis": 26.9 },
-          { "id": "ks4", "name": "Rib-Eye 300 g", "text": "30 Tage dry aged", "preis": 34.9 },
-          { "id": "ks5", "name": "Rinderfilet 200 g", "preis": 36.5 }
-        ] },
-        { "kat": "Burger", "items": [
-          { "id": "ks6", "name": "Köz Burger", "text": "Rind, Cheddar, Röstzwiebeln", "preis": 15.9 },
-          { "id": "ks7", "name": "Chicken Burger", "preis": 13.9 }
-        ] },
-        { "kat": "Getränke", "items": [
-          { "id": "ks8", "name": "Ayran", "preis": 3.2 },
-          { "id": "ks9", "name": "Cola 0,33 l", "preis": 3.5 },
-          { "id": "ks10", "name": "Mineralwasser 0,75 l", "preis": 5.9 }
-        ] }
+        {
+          "kat": "Vorspeisen",
+          "items": [
+            {
+              "id": "ks1",
+              "name": "Hummus mit Fladenbrot",
+              "preis": 6.5
+            },
+            {
+              "id": "ks2",
+              "name": "Gegrillter Halloumi",
+              "text": "mit Granatapfel",
+              "preis": 8.9
+            }
+          ]
+        },
+        {
+          "kat": "Steaks",
+          "items": [
+            {
+              "id": "ks3",
+              "name": "Rumpsteak 250 g",
+              "text": "mit Beilage nach Wahl",
+              "preis": 26.9
+            },
+            {
+              "id": "ks4",
+              "name": "Rib-Eye 300 g",
+              "text": "30 Tage dry aged",
+              "preis": 34.9
+            },
+            {
+              "id": "ks5",
+              "name": "Rinderfilet 200 g",
+              "preis": 36.5
+            }
+          ]
+        },
+        {
+          "kat": "Burger",
+          "items": [
+            {
+              "id": "ks6",
+              "name": "Köz Burger",
+              "text": "Rind, Cheddar, Röstzwiebeln",
+              "preis": 15.9
+            },
+            {
+              "id": "ks7",
+              "name": "Chicken Burger",
+              "preis": 13.9
+            }
+          ]
+        },
+        {
+          "kat": "Getränke",
+          "items": [
+            {
+              "id": "ks8",
+              "name": "Ayran",
+              "preis": 3.2
+            },
+            {
+              "id": "ks9",
+              "name": "Cola 0,33 l",
+              "preis": 3.5
+            },
+            {
+              "id": "ks10",
+              "name": "Mineralwasser 0,75 l",
+              "preis": 5.9
+            }
+          ]
+        }
       ]
     },
     {
@@ -61,28 +149,91 @@
       "adresse": "Goldbach Areal",
       "info": "Türkisches Frühstück, warme Küche und Kaffeespezialitäten.",
       "angebote": [
-        { "id": "a-kc-1", "titel": "Frühstück für zwei", "text": "Serpme Kahvaltı mit Tee satt, Sa und So", "preis": 34.0, "vorher": 39.0, "bis": "2026-12-31" }
+        {
+          "id": "a-kc-1",
+          "titel": "Frühstück für zwei",
+          "text": "Serpme Kahvaltı mit Tee satt, Sa und So",
+          "preis": 34.0,
+          "vorher": 39.0,
+          "bis": "2026-12-31"
+        }
       ],
       "karte": [
-        { "kat": "Frühstück", "items": [
-          { "id": "kc1", "name": "Serpme Kahvaltı (für 2)", "preis": 39.0 },
-          { "id": "kc2", "name": "Menemen", "preis": 9.5 },
-          { "id": "kc3", "name": "Sucuklu Yumurta", "preis": 10.5 }
-        ] },
-        { "kat": "Hauptgerichte", "items": [
-          { "id": "kc4", "name": "Adana Kebap", "preis": 18.9 },
-          { "id": "kc5", "name": "Hähnchen Şiş", "preis": 16.9 },
-          { "id": "kc6", "name": "Mantı", "preis": 14.5 }
-        ] },
-        { "kat": "Kaffee & Tee", "items": [
-          { "id": "kc7", "name": "Türkischer Kaffee", "preis": 3.5 },
-          { "id": "kc8", "name": "Çay", "preis": 2.0 },
-          { "id": "kc9", "name": "Cappuccino", "preis": 3.9 }
-        ] },
-        { "kat": "Desserts", "items": [
-          { "id": "kc10", "name": "Baklava", "preis": 6.5 },
-          { "id": "kc11", "name": "Künefe", "preis": 8.5 }
-        ] }
+        {
+          "kat": "Frühstück",
+          "items": [
+            {
+              "id": "kc1",
+              "name": "Serpme Kahvaltı (für 2)",
+              "preis": 39.0
+            },
+            {
+              "id": "kc2",
+              "name": "Menemen",
+              "preis": 9.5
+            },
+            {
+              "id": "kc3",
+              "name": "Sucuklu Yumurta",
+              "preis": 10.5
+            }
+          ]
+        },
+        {
+          "kat": "Hauptgerichte",
+          "items": [
+            {
+              "id": "kc4",
+              "name": "Adana Kebap",
+              "preis": 18.9
+            },
+            {
+              "id": "kc5",
+              "name": "Hähnchen Şiş",
+              "preis": 16.9
+            },
+            {
+              "id": "kc6",
+              "name": "Mantı",
+              "preis": 14.5
+            }
+          ]
+        },
+        {
+          "kat": "Kaffee & Tee",
+          "items": [
+            {
+              "id": "kc7",
+              "name": "Türkischer Kaffee",
+              "preis": 3.5
+            },
+            {
+              "id": "kc8",
+              "name": "Çay",
+              "preis": 2.0
+            },
+            {
+              "id": "kc9",
+              "name": "Cappuccino",
+              "preis": 3.9
+            }
+          ]
+        },
+        {
+          "kat": "Desserts",
+          "items": [
+            {
+              "id": "kc10",
+              "name": "Baklava",
+              "preis": 6.5
+            },
+            {
+              "id": "kc11",
+              "name": "Künefe",
+              "preis": 8.5
+            }
+          ]
+        }
       ]
     },
     {
@@ -97,25 +248,81 @@
       "adresse": "Goldbach Areal",
       "info": "Hausgemachtes Eis, Waffeln und Kuchen.",
       "angebote": [
-        { "id": "a-ei-1", "titel": "Happy Hour", "text": "Mo–Fr 15–17 Uhr: jeder Eisbecher 1 € günstiger", "bis": "2026-12-31" }
+        {
+          "id": "a-ei-1",
+          "titel": "Happy Hour",
+          "text": "Mo–Fr 15–17 Uhr: jeder Eisbecher 1 € günstiger",
+          "bis": "2026-12-31"
+        }
       ],
       "karte": [
-        { "kat": "Eis", "items": [
-          { "id": "ei1", "name": "Eiskugel", "text": "Sorte bitte in der Notiz angeben", "preis": 1.8 },
-          { "id": "ei2", "name": "Spaghetti-Eis", "preis": 7.5 },
-          { "id": "ei3", "name": "Erdbeerbecher", "preis": 8.5 },
-          { "id": "ei4", "name": "Bratapfel-Eis", "text": "Winterkarte", "preis": 7.9 }
-        ] },
-        { "kat": "Waffeln & Kuchen", "items": [
-          { "id": "ei5", "name": "Waffel mit heißen Kirschen", "preis": 6.9 },
-          { "id": "ei6", "name": "Kaiserschmarrn", "preis": 9.5 },
-          { "id": "ei7", "name": "Käsekuchen", "preis": 4.2 }
-        ] },
-        { "kat": "Getränke", "items": [
-          { "id": "ei8", "name": "Latte Macchiato", "preis": 4.2 },
-          { "id": "ei9", "name": "Heiße Schokolade", "preis": 3.9 },
-          { "id": "ei10", "name": "Eiskaffee", "preis": 5.5 }
-        ] }
+        {
+          "kat": "Eis",
+          "items": [
+            {
+              "id": "ei1",
+              "name": "Eiskugel",
+              "text": "Sorte bitte in der Notiz angeben",
+              "preis": 1.8
+            },
+            {
+              "id": "ei2",
+              "name": "Spaghetti-Eis",
+              "preis": 7.5
+            },
+            {
+              "id": "ei3",
+              "name": "Erdbeerbecher",
+              "preis": 8.5
+            },
+            {
+              "id": "ei4",
+              "name": "Bratapfel-Eis",
+              "text": "Winterkarte",
+              "preis": 7.9
+            }
+          ]
+        },
+        {
+          "kat": "Waffeln & Kuchen",
+          "items": [
+            {
+              "id": "ei5",
+              "name": "Waffel mit heißen Kirschen",
+              "preis": 6.9
+            },
+            {
+              "id": "ei6",
+              "name": "Kaiserschmarrn",
+              "preis": 9.5
+            },
+            {
+              "id": "ei7",
+              "name": "Käsekuchen",
+              "preis": 4.2
+            }
+          ]
+        },
+        {
+          "kat": "Getränke",
+          "items": [
+            {
+              "id": "ei8",
+              "name": "Latte Macchiato",
+              "preis": 4.2
+            },
+            {
+              "id": "ei9",
+              "name": "Heiße Schokolade",
+              "preis": 3.9
+            },
+            {
+              "id": "ei10",
+              "name": "Eiskaffee",
+              "preis": 5.5
+            }
+          ]
+        }
       ]
     },
     {
@@ -131,24 +338,82 @@
       "info": "Lebensmittel, frisches Obst und Gemüse, türkische Spezialitäten.",
       "kartenTitel": "Preise",
       "angebote": [
-        { "id": "a-sm-1", "titel": "Wochenangebot Obst", "text": "Mandarinen 1 kg", "preis": 1.99, "vorher": 2.79, "bis": "2026-12-12" },
-        { "id": "a-sm-2", "titel": "Sonnenblumenöl 1 l", "text": "solange der Vorrat reicht", "preis": 1.49, "vorher": 2.29, "bis": "2026-12-12" }
+        {
+          "id": "a-sm-1",
+          "titel": "Wochenangebot Obst",
+          "text": "Mandarinen 1 kg",
+          "preis": 1.99,
+          "vorher": 2.79,
+          "bis": "2026-12-12"
+        },
+        {
+          "id": "a-sm-2",
+          "titel": "Sonnenblumenöl 1 l",
+          "text": "solange der Vorrat reicht",
+          "preis": 1.49,
+          "vorher": 2.29,
+          "bis": "2026-12-12"
+        }
       ],
       "karte": [
-        { "kat": "Obst & Gemüse", "items": [
-          { "id": "sm1", "name": "Tomaten", "text": "pro kg", "preis": 2.49 },
-          { "id": "sm2", "name": "Gurken", "text": "pro Stück", "preis": 0.69 },
-          { "id": "sm3", "name": "Mandarinen", "text": "pro kg", "preis": 1.99 }
-        ] },
-        { "kat": "Bäckerei", "items": [
-          { "id": "sm4", "name": "Fladenbrot", "preis": 1.2 },
-          { "id": "sm5", "name": "Simit", "preis": 0.9 }
-        ] },
-        { "kat": "Feinkost", "items": [
-          { "id": "sm6", "name": "Weißkäse 400 g", "preis": 4.49 },
-          { "id": "sm7", "name": "Sucuk 250 g", "preis": 3.99 },
-          { "id": "sm8", "name": "Oliven 500 g", "preis": 3.29 }
-        ] }
+        {
+          "kat": "Obst & Gemüse",
+          "items": [
+            {
+              "id": "sm1",
+              "name": "Tomaten",
+              "text": "pro kg",
+              "preis": 2.49
+            },
+            {
+              "id": "sm2",
+              "name": "Gurken",
+              "text": "pro Stück",
+              "preis": 0.69
+            },
+            {
+              "id": "sm3",
+              "name": "Mandarinen",
+              "text": "pro kg",
+              "preis": 1.99
+            }
+          ]
+        },
+        {
+          "kat": "Bäckerei",
+          "items": [
+            {
+              "id": "sm4",
+              "name": "Fladenbrot",
+              "preis": 1.2
+            },
+            {
+              "id": "sm5",
+              "name": "Simit",
+              "preis": 0.9
+            }
+          ]
+        },
+        {
+          "kat": "Feinkost",
+          "items": [
+            {
+              "id": "sm6",
+              "name": "Weißkäse 400 g",
+              "preis": 4.49
+            },
+            {
+              "id": "sm7",
+              "name": "Sucuk 250 g",
+              "preis": 3.99
+            },
+            {
+              "id": "sm8",
+              "name": "Oliven 500 g",
+              "preis": 3.29
+            }
+          ]
+        }
       ]
     },
     {
@@ -165,7 +430,12 @@
       "kartenTitel": "Goldpreise",
       "goldpreise": "https://08oguzhan-hub.github.io/al-altin/",
       "angebote": [
-        { "id": "a-ru-1", "titel": "Trauringe", "text": "10 % Rabatt auf alle Trauringpaare im Dezember", "bis": "2026-12-31" }
+        {
+          "id": "a-ru-1",
+          "titel": "Trauringe",
+          "text": "10 % Rabatt auf alle Trauringpaare im Dezember",
+          "bis": "2026-12-31"
+        }
       ],
       "karte": []
     },
@@ -181,23 +451,72 @@
       "adresse": "Goldbach Areal",
       "info": "Döner vom Spieß und Tantuni nach Mersiner Art.",
       "angebote": [
-        { "id": "a-kd-1", "titel": "Döner-Menü", "text": "Döner im Brot, Pommes und Ayran", "preis": 10.5, "vorher": 12.4, "bis": "2026-12-31" }
+        {
+          "id": "a-kd-1",
+          "titel": "Döner-Menü",
+          "text": "Döner im Brot, Pommes und Ayran",
+          "preis": 10.5,
+          "vorher": 12.4,
+          "bis": "2026-12-31"
+        }
       ],
       "karte": [
-        { "kat": "Döner", "items": [
-          { "id": "kd1", "name": "Döner im Brot", "preis": 7.5 },
-          { "id": "kd2", "name": "Dürüm Döner", "preis": 8.0 },
-          { "id": "kd3", "name": "Döner-Teller", "text": "mit Reis oder Pommes", "preis": 12.9 }
-        ] },
-        { "kat": "Tantuni", "items": [
-          { "id": "kd4", "name": "Tantuni Dürüm", "preis": 8.5 },
-          { "id": "kd5", "name": "Tantuni Teller", "preis": 12.5 }
-        ] },
-        { "kat": "Beilagen & Getränke", "items": [
-          { "id": "kd6", "name": "Pommes", "preis": 3.5 },
-          { "id": "kd7", "name": "Ayran", "preis": 2.0 },
-          { "id": "kd8", "name": "Şalgam", "preis": 2.5 }
-        ] }
+        {
+          "kat": "Döner",
+          "items": [
+            {
+              "id": "kd1",
+              "name": "Döner im Brot",
+              "preis": 7.5
+            },
+            {
+              "id": "kd2",
+              "name": "Dürüm Döner",
+              "preis": 8.0
+            },
+            {
+              "id": "kd3",
+              "name": "Döner-Teller",
+              "text": "mit Reis oder Pommes",
+              "preis": 12.9
+            }
+          ]
+        },
+        {
+          "kat": "Tantuni",
+          "items": [
+            {
+              "id": "kd4",
+              "name": "Tantuni Dürüm",
+              "preis": 8.5
+            },
+            {
+              "id": "kd5",
+              "name": "Tantuni Teller",
+              "preis": 12.5
+            }
+          ]
+        },
+        {
+          "kat": "Beilagen & Getränke",
+          "items": [
+            {
+              "id": "kd6",
+              "name": "Pommes",
+              "preis": 3.5
+            },
+            {
+              "id": "kd7",
+              "name": "Ayran",
+              "preis": 2.0
+            },
+            {
+              "id": "kd8",
+              "name": "Şalgam",
+              "preis": 2.5
+            }
+          ]
+        }
       ]
     }
   ]

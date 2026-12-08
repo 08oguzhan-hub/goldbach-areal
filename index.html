@@ -114,7 +114,7 @@ main{max-width:760px;margin:0 auto;padding:18px 18px calc(var(--sb) + 150px)}
 .until{font-size:12px;color:var(--mute);margin-top:8px;letter-spacing:.02em}
 .card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--hair);border-radius:18px;padding:18px}
 /* Neuigkeiten */
-.news{display:grid;gap:0;border-top:1px solid var(--hair)}
+.news{display:grid;gap:0}
 .news article{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px 2px;border-bottom:1px solid var(--hair);cursor:pointer}
 .news .ic{width:40px;height:40px;padding:9px;border-radius:50%;border:1px solid var(--hair2);color:var(--gold)}
 .news h3{font-size:21px;color:var(--gold2)}
@@ -297,11 +297,7 @@ html[data-th=light] .qty button.minus{background:#fff}
   <section class="view" id="v-start">
     <div id="tblHome"></div>
     <div class="hero"><div class="kick" data-i="kick"></div><h2>Goldbach <em>Areal</em></h2><div class="orn"><i></i></div><p class="greet" id="greet"></p><button class="btn sm inst" id="instBtn" hidden data-i="install"></button></div>
-    <div class="sec first"><h2 data-i="brandsT"></h2><span class="hint" data-i="tapHint"></span></div>
-    <div class="biz" id="gridHome"></div>
-    <div class="sec"><h2 data-i="offersT"></h2></div>
-    <div class="offers" id="offAll"></div>
-    <div class="sec"><h2 data-i="newsT"></h2></div>
+    <div class="sec first"><h2 data-i="newsT"></h2></div>
     <div class="news" id="newsAll"></div>
     <div id="demoBox" style="margin-top:22px"></div>
     <p class="foot" id="stand"></p>
@@ -439,15 +435,20 @@ html[data-th=light] .qty button.minus{background:#fff}
     const m = brand(session.m);
     return `<div class="tbl">${ICON_QR}<div>${t('atTable', { t: session.t, b: m.name })}</div><button class="btn sm" data-act="leave">${esc(t('leave'))}</button></div>`;
   }
+  // Neuigkeiten ohne „bis“ oder mit „bis“ ab heute
+  const activeNews = () => (D.news || []).filter(n => !n.bis || n.bis >= new Date().toISOString().slice(0, 10));
+  // Keine Neuigkeiten: Startseite öffnet direkt die Speisekarte (Geschäft in data.json „startKarte“)
+  const startTarget = () => {
+    if (activeNews().length) return null;
+    const m = (sessionValid() && brand(session.m)) || brand(D.startKarte) || D.marken.find(x => (x.karte || []).length) || D.marken[0];
+    return m ? `#/marke/${m.id}/karte` : null;
+  };
   function renderStart() {
     const h = new Date().getHours();
     $('greet').textContent = t(h < 11 ? 'gm' : h < 18 ? 'gd' : 'ge') + ' · ' + new Date().toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
     $('tblHome').innerHTML = tableBanner();
     $('demoBox').innerHTML = D.beispiel ? `<div class="demo">${esc(t('demo'))}</div>` : '';
-    const offs = D.marken.flatMap(m => activeOffers(m).map(a => offerHTML(m, a)));
-    $('offAll').innerHTML = offs.join('') || `<div class="card" style="flex:1">${esc(t('noOffers'))}</div>`;
-    $('gridHome').innerHTML = D.marken.map(tileHTML).join('');
-    $('newsAll').innerHTML = [...(D.news || [])].sort((a, b) => (b.datum || '').localeCompare(a.datum || '')).map(n => {
+    $('newsAll').innerHTML = activeNews().sort((a, b) => (b.datum || '').localeCompare(a.datum || '')).map(n => {
       const m = brand(n.marke) || { name: 'Goldbach Areal', id: '' };
       return `<article style="--c:${esc(m.farbe)}" data-href="${m.id ? '#/marke/' + esc(m.id) : '#/'}"><div class="ic">${icon(m)}</div><div><div class="meta">${esc(m.name)} · ${esc(fdate(n.datum))}</div><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p></div></article>`;
     }).join('');
@@ -546,6 +547,7 @@ html[data-th=light] .qty button.minus{background:#fff}
     document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(el.dataset.i));
     document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
     const r = route();
+    if (!r[0]) { const tgt = startTarget(); if (tgt) { location.replace(tgt); return; } }
     const view = { '': 'v-start', marken: 'v-brands', marke: 'v-brand', bestellung: 'v-cart', mitteilungen: 'v-set' }[r[0] || ''] || 'v-start';
     document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== view);
     const nav = { 'v-start': '#/', 'v-brands': '#/marken', 'v-brand': '#/marken', 'v-cart': '#/marken', 'v-set': '#/mitteilungen' }[view];

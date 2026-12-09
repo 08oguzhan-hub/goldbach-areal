@@ -175,3 +175,19 @@ body.wide main,body.wide .top .in{max-width:1600px}
 .rdone li{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
 .rdone li span{margin-left:auto;color:var(--mute)}
 @media (max-width:900px){.saal{grid-template-columns:1fr}.tside{position:static;max-height:none;order:-1}}
+
+/* Tische: besetzt / frei */
+.tlegend .lg-occ{background:#f1e4cf;border-color:#9a6c1c}
+.tlegend .tsum{margin-left:auto;color:var(--ink);font-size:13.5px}
+.thint{margin:-4px 0 10px}
+.tt.occ{background:#f1e4cf;border-color:#b8862b}.tt.occ small{color:#7a5212}
+.tt:not(.busy) b{color:#b9a58a}
+.tt:not(.busy){background:#fffdf9;border-style:dashed}
+.tsheet h3{font-size:34px}
+.tchoice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tchoice .btn{min-height:58px;font-size:17px}
+.btn.occ.on{background:#9a6c1c;border-color:#9a6c1c;color:#fff}
+.btn.free.on{background:#1f7a3d;border-color:#1f7a3d;color:#fff}
+.tsheet .rc{margin:8px 0}
+.tsheet .btn.ghost{width:100%;background:none;border:0;color:var(--mute);margin-top:6px}
+.rc .btn.free{width:100%;color:#1f7a3d;border-color:#1f7a3d66;background:#fff}

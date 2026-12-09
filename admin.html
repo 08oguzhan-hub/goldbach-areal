@@ -27,24 +27,7 @@
 </div></header>
 
 <main>
-  <section class="view" id="v-tables" hidden>
-    <div class="saalhead">
-      <h2 id="tTitle">Tische</h2>
-      <span class="conn" id="tConn"><i></i><span>–</span></span>
-      <div class="saalset">
-        <label>Tische <input type="text" id="tRange" placeholder="1-70" title="z. B. 1-70 oder 1-60,T1,T2"></label>
-        <label>Dein Name <input type="text" id="tName" maxlength="20" placeholder="z. B. Ali"></label>
-        <button class="btn sm" id="tSound">🔔 Ton an</button>
-      </div>
-    </div>
-    <div class="saal">
-      <div>
-        <div class="tlegend"><span><i class="lg-ruf"></i>Kellner gerufen</span><span><i class="lg-bill"></i>Rechnung</span><span><i class="lg-work"></i>In Bearbeitung</span><span><i class="lg-ord"></i>Offene Bestellung</span><span><i></i>Frei</span></div>
-        <div class="tgrid" id="tGrid"></div>
-      </div>
-      <aside class="tside" id="tSide" aria-live="polite"></aside>
-    </div>
-  </section>
+  <section class="view" id="v-tables" hidden></section>
 
   <section class="view" id="v-edit">
     <h2>Inhalte pflegen</h2>
@@ -98,10 +81,12 @@
 </nav>
 
 <script src="lib/backoffice.js"></script>
+<script src="lib/tische.js"></script>
 <script>GB.install(document.getElementById('instBtn'), 'Goldbach Admin');</script>
 <script>
 {
-  const { $, esc, eur, store, read, today, rid, S, brand, ntfy, chan, loadData, saveData, checkToken, secret, setSecret, sign, fillShops, tabs } = GB;
+  const { $, esc, eur, store, read, today, rid, S, brand, ntfy, chan, loadData, saveData, checkToken, secret, setSecret, sign, tablesFrom, fillShops, tabs } = GB;
+  GB.tische.mount($('v-tables'), { onBadge: n => { $('tBadge').textContent = n || ''; document.title = (n ? `(${n}) ` : '') + 'Goldbach Admin'; } });
   let dirty = false, published = new Set(), show;
 
   /* ---------- Inhalte ---------- */
@@ -212,121 +197,7 @@
   $('dlBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S.D, null, 2) + '\n'], { type: 'application/json' })); a.download = 'data.json'; a.click(); });
   window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
-  /* ---------- Tische live: Kellner-Rufe und offene Bestellungen ----------
-     Liest den Kanal des Geschäfts (wie personal.html). Rufe werden mit „Übernehmen“ (in Bearbeitung, mit Name)
-     und „Erledigt“ bestätigt; das geht an alle Geräte und an das Handy des Gastes. */
-  const CALL_TXT = { kellner: 'Kellner gerufen', bar: 'Rechnung – bar', karte: 'Rechnung – Karte' };
-  const CALL_MAX = 2 * 3600e3;
-  let tES = null, tCalls = new Map(), tOrders = new Map(), tFirst = true, tSound = read('sound', true), tFocus = null;
-  const ago = ts => { const m = Math.floor((Date.now() - ts) / 60000); return m < 1 ? 'gerade eben' : m < 60 ? `vor ${m} Min.` : `vor ${Math.floor(m / 60)} Std. ${m % 60} Min.`; };
-  const hm = ts => new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  function beepCall() {
-    if (!tSound) return;
-    try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .18, .36].forEach(d => { const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = 1318; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.45, a.currentTime + d + .01); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + d + .16); o.start(a.currentTime + d); o.stop(a.currentTime + d + .17); }); } catch (e) {}
-  }
-  function tConnState(st) { const c = $('tConn'); c.className = 'conn ' + st; c.querySelector('span').textContent = st === 'on' ? 'Live verbunden' : st === 'off' ? 'Keine Verbindung – versuche erneut …' : 'Verbinde …'; }
-  function tConnect() {
-    tES?.close(); tES = null; tCalls = new Map(); tOrders = new Map(); tFirst = true;
-    const m = brand(S.shop);
-    $('tTitle').textContent = 'Tische · ' + (m?.name || '');
-    $('tRange').value = read('qrTables-' + S.shop, '1-70');
-    if (!m?.bestellen) { $('tGrid').innerHTML = ''; $('tSide').innerHTML = '<div class="card warn">Dieses Geschäft hat keine Tischbedienung. Oben ein Restaurant wählen oder unter „Inhalte“ die Tischbestellung einschalten.</div>'; tConnState(''); updTBadge(); return; }
-    renderTables();
-    tConnState('wait');
-    tES = new EventSource(`${ntfy()}/${chan(m.id)}/sse?since=12h`);
-    tES.onopen = () => { tConnState('on'); setTimeout(() => { tFirst = false; }, 1500); };
-    tES.onerror = () => tConnState('off');
-    tES.onmessage = ev => { try { tHandle(JSON.parse(JSON.parse(ev.data).message || '{}')); } catch (e) {} };
-  }
-  async function tHandle(j) {
-    if (j.typ === 'rufstatus') {
-      const c = tCalls.get(j.id); if (!c) return;
-      const rank = { offen: 0, unterwegs: 1, erledigt: 2 };
-      if (rank[j.status] == null || rank[j.status] < rank[c.status]) return;
-      c.status = j.status; c.von = j.von || c.von || ''; c[j.status === 'erledigt' ? 'doneTs' : 'workTs'] = j.ts || Date.now();
-      return renderTables();
-    }
-    if (j.typ === 'status') { const o = tOrders.get(j.id); if (o) { o.status = j.status; renderTables(); } return; }
-    if (j.marke !== S.shop || !/^[A-Za-z0-9-]{1,10}$/.test(j.tisch || '')) return;
-    const exp = await sign(S.shop, j.tisch);
-    const check = exp == null ? 'u' : exp === j.k ? 'y' : 'n';
-    if (check === 'n') return;
-    if (j.typ === 'bestellung' && !tOrders.has(j.id)) { tOrders.set(j.id, { id: j.id, tisch: j.tisch, ts: j.ts, status: 'gesendet' }); return renderTables(); }
-    if (j.typ === 'ruf' && CALL_TXT[j.art] && !tCalls.has(j.id)) {
-      // Ein neuer Ruf vom selben Tisch ersetzt einen älteren, noch offenen
-      for (const c of tCalls.values()) if (c.tisch === j.tisch && c.status === 'offen' && c.ts < j.ts) c.status = 'ersetzt';
-      tCalls.set(j.id, { ...j, status: 'offen', check });
-      renderTables();
-      if (!tFirst && Date.now() - j.ts < 15 * 60000) {
-        beepCall();
-        if (document.hidden && 'Notification' in window && Notification.permission === 'granted') try { new Notification(`Tisch ${j.tisch}: ${CALL_TXT[j.art]}`, { icon: 'icons/icon-192.png', tag: 'call-' + j.id }); } catch (e) {}
-      }
-    }
-  }
-  async function tSet(id, status) {
-    const c = tCalls.get(id); if (!c) return;
-    const name = ($('tName').value || '').trim().slice(0, 20);
-    if (status === 'unterwegs' && !name) { $('tName').focus(); $('tName').classList.add('need'); setTimeout(() => $('tName').classList.remove('need'), 1600); }
-    const prev = { status: c.status, von: c.von }; const ts = Date.now();
-    c.status = status; c.von = name || c.von || ''; c[status === 'erledigt' ? 'doneTs' : 'workTs'] = ts; renderTables();
-    try {
-      const body = JSON.stringify({ typ: 'rufstatus', id, status, von: c.von, ts });
-      const r1 = await fetch(`${ntfy()}/${c.antwort}`, { method: 'POST', body });
-      await fetch(`${ntfy()}/${chan(S.shop)}`, { method: 'POST', body, headers: { Priority: 'min' } });
-      if (!r1.ok) throw new Error();
-    } catch (e) { Object.assign(c, prev); renderTables(); alert('Konnte nicht gesendet werden. Bitte Internetverbindung prüfen.'); }
-  }
-  const openCalls = () => [...tCalls.values()].filter(c => (c.status === 'offen' || c.status === 'unterwegs') && Date.now() - c.ts < CALL_MAX).sort((a, b) => a.ts - b.ts);
-  function updTBadge() { const n = openCalls().filter(c => c.status === 'offen').length; $('tBadge').textContent = n || ''; document.title = (n ? `(${n}) ` : '') + 'Goldbach Admin'; }
-  function renderTables() {
-    if (!brand(S.shop)?.bestellen) return;
-    const tbs = tablesFrom($('tRange').value || '1-70');
-    const open = openCalls(), byT = {};
-    open.forEach(c => { (byT[c.tisch] ||= []).push(c); });
-    const ordT = {};
-    [...tOrders.values()].filter(o => (o.status === 'gesendet' || o.status === 'angenommen') && Date.now() - o.ts < 3 * 3600e3).forEach(o => { ordT[o.tisch] = (ordT[o.tisch] || 0) + 1; });
-    $('tGrid').innerHTML = tbs.map(tb => {
-      const cs = byT[tb] || [], c = cs.find(x => x.status === 'offen') || cs[0];
-      const cls = !c ? (ordT[tb] ? 'ord' : '') : c.status === 'unterwegs' ? 'work' : c.art === 'kellner' ? 'ruf' : 'bill';
-      const lbl = !c ? (ordT[tb] ? `${ordT[tb]} Bestellung${ordT[tb] > 1 ? 'en' : ''}` : 'frei') : c.status === 'unterwegs' ? (c.von ? '→ ' + c.von : 'in Arbeit') : c.art === 'kellner' ? 'Kellner!' : c.art === 'bar' ? 'Rechnung bar' : 'Rechnung Karte';
-      return `<button class="tt ${cls}${tFocus === tb ? ' focus' : ''}" data-tt="${esc(tb)}" aria-label="Tisch ${esc(tb)}: ${esc(lbl)}"><b>${esc(tb)}</b><small>${esc(lbl)}</small></button>`;
-    }).join('');
-    const done = [...tCalls.values()].filter(c => c.status === 'erledigt').sort((a, b) => (b.doneTs || 0) - (a.doneTs || 0)).slice(0, 8);
-    const nOpen = open.filter(c => c.status === 'offen').length;
-    $('tSide').innerHTML = `<h3>Rufe${nOpen ? ` <span class="cnt">${nOpen} offen</span>` : ''}</h3>` +
-      (open.length ? open.map(c => `<article class="rc ${c.status === 'unterwegs' ? 'work' : c.art === 'kellner' ? 'ruf' : 'bill'}${tFocus === c.tisch ? ' focus' : ''}" id="rc-${esc(c.id)}">
-        <div class="rh"><b>Tisch ${esc(c.tisch)}</b><span>${esc(hm(c.ts))}</span></div>
-        <div class="rt">${c.art === 'kellner' ? '🛎' : '🧾'} ${esc(CALL_TXT[c.art])}</div>
-        <small>${c.status === 'unterwegs' ? `In Bearbeitung${c.von ? ` von <b>${esc(c.von)}</b>` : ''} · ${esc(ago(c.workTs || c.ts))}` : `Wartet ${esc(ago(c.ts).replace('vor ', 'seit '))}`}${c.check === 'u' ? ' · QR nicht geprüft' : ''}</small>
-        <div class="row">${c.status === 'offen' ? `<button class="btn blue" data-tw="${esc(c.id)}">Übernehmen</button>` : ''}<button class="btn ok" data-td="${esc(c.id)}">Erledigt</button></div></article>`).join('')
-        : '<div class="rnone">✓ Keine offenen Rufe</div>') +
-      (done.length ? `<h4>Zuletzt erledigt</h4><ul class="rdone">${done.map(c => `<li><b>Tisch ${esc(c.tisch)}</b> ${esc(CALL_TXT[c.art])}<span>${esc(hm(c.doneTs || c.ts))}${c.von ? ' · ' + esc(c.von) : ''}</span></li>`).join('')}</ul>` : '');
-    updTBadge();
-  }
-  $('tGrid').addEventListener('click', e => {
-    const b = e.target.closest('[data-tt]'); if (!b) return;
-    tFocus = tFocus === b.dataset.tt ? null : b.dataset.tt; renderTables();
-    const c = openCalls().find(x => x.tisch === tFocus); if (c) $('rc-' + c.id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-  $('tSide').addEventListener('click', e => { const b = e.target.closest('[data-tw],[data-td]'); if (b) tSet(b.dataset.tw || b.dataset.td, b.dataset.tw ? 'unterwegs' : 'erledigt'); });
-  $('tRange').addEventListener('change', () => { if (tablesFrom($('tRange').value).length) store('qrTables-' + S.shop, $('tRange').value.trim()); renderTables(); });
-  $('tName').value = read('staffName', '');
-  $('tName').addEventListener('input', () => store('staffName', $('tName').value.trim()));
-  const updTSound = () => { $('tSound').textContent = tSound ? '🔔 Ton an' : '🔕 Ton aus'; };
-  $('tSound').addEventListener('click', () => { tSound = !tSound; store('sound', tSound); updTSound(); if (tSound) beepCall(); });
-  updTSound();
-  setInterval(() => { if (tES) renderTables(); }, 30000);
-
   /* ---------- QR-Codes ---------- */
-  function tablesFrom(s) {
-    const out = [];
-    for (const part of s.split(',').map(x => x.trim()).filter(Boolean)) {
-      const r = part.match(/^(\d+)\s*-\s*(\d+)$/);
-      if (r) { for (let i = +r[1]; i <= +r[2] && out.length < 200; i++) out.push(String(i)); }
-      else if (/^[A-Za-z0-9-]{1,10}$/.test(part)) out.push(part);
-    }
-    return [...new Set(out)];
-  }
   const qrSVG = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); };
   async function makeQR() {
     const m = brand(S.shop), msg = $('qrMsg');
@@ -377,12 +248,12 @@
     $('qrBase').value = read('qrBase', new URL('./', location.href).href);
     const onView = v => {
       document.body.classList.toggle('wide', v === 'v-tables');
-      if (v === 'v-tables') { if (!tES || tES.readyState === 2 || tES.url.indexOf(chan(S.shop) + '/') < 0) tConnect(); else renderTables(); }
+      if (v === 'v-tables') GB.tische.connect();
       if (v === 'v-edit') renderEdit();
       if (v === 'v-key') { renderKeys(); $('setupQR').innerHTML = ''; }
       if (v === 'v-qr') { $('qrTables').value = read('qrTables-' + S.shop, '1-70'); $('qrs').innerHTML = ''; $('qrMsg').textContent = ''; }
     };
-    fillShops(() => true, () => { tES?.close(); tES = null; onView(read('aview', 'v-tables')); });
+    fillShops(() => true, () => onView(read('aview', 'v-tables')));
     show = tabs(onView, 'aview');
     if ('Notification' in window && Notification.permission === 'default') document.addEventListener('click', () => Notification.requestPermission().catch(() => {}), { once: true });
     if (S.token) tokMsg();

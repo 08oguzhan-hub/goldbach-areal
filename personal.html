@@ -34,6 +34,7 @@
     <div class="olist" id="olist"></div>
   </section>
 
+  <section class="view" id="v-tables" hidden></section>
   <section class="view" id="v-setup" hidden>
     <h2>Gerät einrichten</h2>
     <div class="card">
@@ -55,10 +56,12 @@
 
 <nav class="tabs">
   <button data-v="v-orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg><span class="badge" id="badge"></span>Bestellungen</button>
+  <button data-v="v-tables"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg><span class="badge" id="tBadge"></span>Tische</button>
   <button data-v="v-setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einrichten</button>
 </nav>
 
 <script src="lib/backoffice.js"></script>
+<script src="lib/tische.js"></script>
 <script>GB.install(document.getElementById('instBtn'), 'Goldbach Personal');</script>
 <script>
 {
@@ -197,9 +200,10 @@
 
   (async () => {
     try { await loadData(); } catch (e) { document.querySelector('main').innerHTML = '<div class="empty">Daten konnten nicht geladen werden. Internetverbindung prüfen.</div>'; return; }
-    fillShops(m => m.bestellen, connect);
+    GB.tische.mount($('v-tables'), { onBadge: n => { $('tBadge').textContent = n || ''; } });
+    fillShops(m => m.bestellen, () => { connect(); if (!$('v-tables').hidden) GB.tische.connect(); });
     updSound(); connect();
-    tabs(v => { if (v === 'v-setup') renderSetup(); }, 'pview');
+    tabs(v => { document.body.classList.toggle('wide', v === 'v-tables'); if (v === 'v-setup') renderSetup(); if (v === 'v-tables') GB.tische.connect(); }, 'pview');
     if ('Notification' in window && Notification.permission === 'granted') $('permBtn').textContent = '✓ Erlaubt';
   })();
 }

@@ -174,6 +174,35 @@ main{max-width:760px;margin:0 auto;padding:18px 18px calc(var(--sb) + 150px)}
 .callfab.wait{background:linear-gradient(180deg,#2f9a5e,#1f7a48)}
 .callfab.wait svg{animation:ring 1.4s ease-in-out infinite}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}}
+.rescards{display:grid;gap:10px}
+.rescard{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:18px;background:var(--s1);border:1px solid var(--hair2);text-decoration:none;color:var(--ink)}
+.rescard .rl{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;overflow:hidden;flex:none}
+.rescard .rl.noimg{background:var(--s2);border:1px solid var(--hair2);color:var(--gold2)}
+.rescard .rl.noimg svg{width:34px;height:34px}
+.rescard .rl img{width:90%;height:90%;object-fit:contain}
+.rescard .rn{display:flex;flex-direction:column;gap:4px;flex:1;align-items:flex-start}
+.rescard .rn>b{font:600 19px/1.15 var(--serif,Georgia),serif;color:var(--gold2)}
+.rescard .btn{flex:none}
+.resform{display:grid;gap:12px}
+.resform h3{margin:0;font-size:26px}
+.resform p{margin:0}
+.resform .rg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resform label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.resform input,.resform select,.resform textarea{font:500 16px var(--sans,inherit);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg);border:1px solid var(--hair2);border-radius:12px;padding:11px 12px;min-height:46px;width:100%}
+.resform textarea{resize:vertical}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;margin-top:-6px}
+.slot{border:1px solid var(--hair2);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 0;font:600 14px var(--sans,inherit);cursor:pointer;font-variant-numeric:tabular-nums}
+.slot.on{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;border-color:transparent}
+.rclosed{grid-column:1/-1;color:var(--bad,#c8102e);font-weight:600}
+.resform .small{font-size:12.5px}
+.resform .btn.pri{justify-content:center;padding:15px;font-size:15px}
+.myres{display:grid;gap:8px}
+.resitem{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--hair2);background:var(--s1);border-left:6px solid #c99a3c}
+.resitem div{display:flex;flex-direction:column;gap:2px;flex:1}
+.resitem small{color:var(--mute)}
+.resitem .rs{font-weight:700;font-size:13.5px;color:#a8741a}
+.resitem.bestaetigt{border-left-color:#1f8a4c}.resitem.bestaetigt .rs{color:#1f8a4c}
+.resitem.abgelehnt{border-left-color:#c8102e}.resitem.abgelehnt .rs{color:#c8102e}
 .callopts{display:grid;gap:10px;margin:16px 0 10px}
 .callopts .btn{justify-content:center;width:100%;padding:15px;font-size:15px}
 .sheet-in .btn.ghost{width:100%;justify-content:center;background:none;border:0;color:var(--mute)}
@@ -392,6 +421,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     <div class="hero"><div class="kick" data-i="kick"></div><p class="greet" id="greet"></p><button class="btn sm inst" id="instBtn" hidden data-i="install"></button></div>
     <div id="newsBox"><div class="sec first"><h2 data-i="newsT"></h2></div>
     <div class="news" id="newsAll"></div></div>
+    <div id="resHome"></div>
     <div class="sec" id="brandsHead"><h2 data-i="brandsT"></h2></div>
     <div class="biz" id="gridHome"></div>
     <div id="demoBox" style="margin-top:22px"></div>
@@ -461,12 +491,12 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
   const ei = k => `<div class="ei">${svg(k)}</div>`;
 
   const T = {
-    de: { tag: 'Areal · Genuss & Einkauf', tapHint: 'Antippen, was dich interessiert', gold1: 'Goldpreise', kick: 'Willkommen', install: '⤓ App aufs Handy holen', instT: 'Goldbach als App', instIos: '<li>Diese Seite in <b>Safari</b> öffnen.</li><li>Unten auf das <b>Teilen-Symbol</b> tippen (Quadrat mit Pfeil).</li><li><b>„Zum Home-Bildschirm“</b> wählen und „Hinzufügen“ tippen.</li>', instAnd: '<li><b>Android:</b> im Chrome-Menü <b>⋮</b> auf <b>„App installieren“</b> tippen.</li><li><b>Computer:</b> in der Adressleiste auf das <b>Installieren-Symbol</b> klicken.</li>', instS: 'Danach öffnest du Goldbach mit einem Tipp vom Startbildschirm.', ok: 'Verstanden', welcome: 'Angebote, Speisekarten und Preise aller Geschäfte am Goldbach.', gm: 'Guten Morgen', gd: 'Guten Tag', ge: 'Guten Abend', offersT: 'Aktuelle Angebote', brandsT: 'Unsere Geschäfte', newsT: 'Neuigkeiten', navStart: 'Start', navBrands: 'Geschäfte', navOrder: 'Bestellung', navNotif: 'Mitteilungen', menu: 'Speisekarte', allCats: 'Alle Kategorien', allergens: 'Allergene', additives: 'Zusatzstoffe', dishes: 'Gerichte', dish1: 'Gericht', offers: 'Angebote', offer1: 'Angebot', info: 'Info', reserve: 'Reservieren', back: 'Zurück', follow: 'Folgen', following: 'Folge ich', noOffers: 'Gerade keine Angebote.', until: 'gültig bis', hours: 'Öffnungszeiten', phone: 'Telefon', address: 'Adresse', route: 'Route planen', openNow: 'Geöffnet', closedNow: 'Geschlossen', openUntil: 'bis {t} Uhr', opensAt: 'öffnet um {t} Uhr', opensTom: 'öffnet morgen {t} Uhr', opensDay: 'öffnet {d} {t} Uhr', closed: 'geschlossen', today: 'Heute', holidayToday: 'Heute (Feiertag)', holidays: 'Feiertage', call: 'Anrufen', viewOnly: 'Nur ansehen. Bestellen geht am Tisch: QR-Code auf dem Tisch mit der Handykamera scannen.', canOrder: 'Tisch {t}: Du kannst direkt hier bestellen.', atTable: 'Du bist am Tisch {t} bei {b}', leave: 'Tisch verlassen', leaveQ: 'Tisch wirklich verlassen? Danach ist nur noch Ansehen möglich.', left: 'Tisch verlassen', cartT: 'Deine Bestellung', cartEmpty: 'Noch nichts ausgewählt.', notes: 'Hinweis an die Küche (optional)', notesPh: 'z. B. ohne Zwiebeln, Steak medium', total: 'Gesamt', send: 'Bestellung abschicken', sending: 'Wird gesendet …', sent: 'Bestellung ist angekommen', sendErr: 'Senden fehlgeschlagen. Bitte nochmal versuchen oder das Personal rufen.', toCart: 'Zur Bestellung', items: 'Artikel', myOrders: 'Meine Bestellungen', s_gesendet: 'Gesendet', s_angenommen: 'In Zubereitung', s_fertig: 'Fertig, kommt gleich', s_abgelehnt: 'Abgelehnt – bitte Personal fragen', noTable: 'Bestellen geht nur am Tisch', noTableS: 'Scanne den QR-Code auf deinem Tisch mit der Handykamera. Danach kannst du direkt hier bestellen. Speisekarten und Preise kannst du jederzeit ansehen.', expired: 'Die Tischfreigabe ist abgelaufen. Bitte den QR-Code erneut scannen.', soonT: 'Reservierung kommt bald', soonS: 'Bald kannst du hier einen Tisch reservieren und bekommst die Bestätigung per E-Mail. Bis dahin gerne anrufen.', notifT: 'Angebote-Benachrichtigungen', notifS: 'Wähle, von welchen Geschäften du über neue Angebote informiert werden möchtest.', permAsk: 'Benachrichtigungen sind noch nicht erlaubt.', permAllow: 'Erlauben', permOn: 'Benachrichtigungen sind erlaubt.', permDenied: 'Benachrichtigungen sind im Browser blockiert. Bitte in den Einstellungen des Handys erlauben.', permNo: 'Dein Browser unterstützt keine Benachrichtigungen. Tipp: App zum Startbildschirm hinzufügen.', newOffer: 'Neues Angebot', aboutT: 'Über die App', aboutS: 'Eine App für alle Geschäfte am Goldbach Areal. Tipp: Über „Zum Startbildschirm hinzufügen“ wird sie zur App auf dem Handy.', gold: 'Goldpreise', goldS: 'Aktuelle Ankaufs- und Verkaufspreise für Gold nach Karat und Goldmünzen, live aktualisiert.', goldBtn: 'Goldpreise öffnen', demo: 'Beispiel-Speisekarten und -Preise: werden von den Geschäften noch ersetzt.', stand: 'Stand', unavailable: 'aus', orderAt: 'Bestellen bei', table: 'Tisch', added: 'Hinzugefügt', loadErr: 'Daten konnten nicht geladen werden.', tableOk: 'Tisch {t} freigegeben. Du kannst jetzt bestellen.', other: 'Du bist an einem Tisch bei {b}. Hier kannst du nur ansehen.', ordered: 'Bestellt', callBtn: 'Kellner rufen', callT: 'Service an Tisch {t}', callS: 'Wir kommen zu dir. Was dürfen wir tun?', callWaiter: 'Kellner rufen', callCash: 'Rechnung bitte – bar', callCard: 'Rechnung bitte – mit Karte', cancel: 'Abbrechen', callSent: 'Gerufen. Das Personal ist informiert.', callAck: 'Kommt gleich zu dir', callWait: 'Schon gerufen – bitte einen Moment', callErr: 'Rufen hat nicht geklappt. Bitte nochmal versuchen.', callPending: 'Gerufen …', callComing: 'Kommt gleich' },
-    tr: { tag: 'Areal · Lezzet & Alışveriş', tapHint: 'İlginizi çekene dokunun', gold1: 'Altın fiyatları', kick: 'Hoş geldiniz', install: '⤓ Uygulamayı telefona ekle', instT: 'Goldbach uygulaması', instIos: '<li>Bu sayfayı <b>Safari</b>’de açın.</li><li>Alttaki <b>Paylaş</b> simgesine dokunun (oklu kare).</li><li><b>„Ana Ekrana Ekle“</b>yi seçip „Ekle“ye dokunun.</li>', instAnd: '<li><b>Android:</b> Chrome menüsünde <b>⋮</b> → <b>„Uygulamayı yükle“</b>.</li><li><b>Bilgisayar:</b> adres çubuğundaki <b>yükle simgesine</b> tıklayın.</li>', instS: 'Sonra Goldbach’ı ana ekrandan tek dokunuşla açarsınız.', ok: 'Tamam', welcome: 'Goldbach’taki tüm işletmelerin kampanyaları, menüleri ve fiyatları.', gm: 'Günaydın', gd: 'İyi günler', ge: 'İyi akşamlar', offersT: 'Güncel kampanyalar', brandsT: 'İşletmelerimiz', newsT: 'Haberler', navStart: 'Ana sayfa', navBrands: 'İşletmeler', navOrder: 'Sipariş', navNotif: 'Bildirimler', menu: 'Menü', allCats: 'Tüm kategoriler', allergens: 'Alerjenler', additives: 'Katkı maddeleri', dishes: 'ürün', dish1: 'ürün', offers: 'Kampanyalar', offer1: 'Kampanya', info: 'Bilgi', reserve: 'Rezervasyon', back: 'Geri', follow: 'Takip et', following: 'Takipte', noOffers: 'Şu an kampanya yok.', until: 'son gün', hours: 'Çalışma saatleri', phone: 'Telefon', address: 'Adres', route: 'Yol tarifi', openNow: 'Açık', closedNow: 'Kapalı', openUntil: '{t}’e kadar', opensAt: '{t}’de açılır', opensTom: 'yarın {t}’de açılır', opensDay: '{d} {t}’de açılır', closed: 'kapalı', today: 'Bugün', holidayToday: 'Bugün (tatil)', holidays: 'Resmî tatiller', call: 'Ara', viewOnly: 'Sadece görüntüleme. Sipariş masada verilir: masadaki QR kodu telefon kamerasıyla okutun.', canOrder: 'Masa {t}: Buradan doğrudan sipariş verebilirsiniz.', atTable: '{b} – Masa {t}', leave: 'Masadan ayrıl', leaveQ: 'Masadan ayrılmak istiyor musunuz? Sonra sadece görüntüleme mümkün.', left: 'Masadan ayrıldınız', cartT: 'Siparişiniz', cartEmpty: 'Henüz bir şey seçilmedi.', notes: 'Mutfağa not (isteğe bağlı)', notesPh: 'örn. soğansız, et orta pişmiş', total: 'Toplam', send: 'Siparişi gönder', sending: 'Gönderiliyor …', sent: 'Sipariş iletildi', sendErr: 'Gönderilemedi. Lütfen tekrar deneyin veya personeli çağırın.', toCart: 'Siparişe git', items: 'ürün', myOrders: 'Siparişlerim', s_gesendet: 'Gönderildi', s_angenommen: 'Hazırlanıyor', s_fertig: 'Hazır, geliyor', s_abgelehnt: 'Reddedildi – personele sorun', noTable: 'Sipariş sadece masada', noTableS: 'Masanızdaki QR kodu telefon kamerasıyla okutun. Sonra buradan doğrudan sipariş verebilirsiniz. Menü ve fiyatları her zaman görebilirsiniz.', expired: 'Masa onayının süresi doldu. Lütfen QR kodu tekrar okutun.', soonT: 'Rezervasyon yakında', soonS: 'Yakında buradan masa ayırtabilecek ve onayı e-posta ile alacaksınız. O zamana kadar lütfen arayın.', notifT: 'Kampanya bildirimleri', notifS: 'Hangi işletmelerin yeni kampanyalarından haberdar olmak istediğinizi seçin.', permAsk: 'Bildirimlere henüz izin verilmedi.', permAllow: 'İzin ver', permOn: 'Bildirimlere izin verildi.', permDenied: 'Bildirimler tarayıcıda engellenmiş. Lütfen telefon ayarlarından izin verin.', permNo: 'Tarayıcınız bildirimleri desteklemiyor. İpucu: uygulamayı ana ekrana ekleyin.', newOffer: 'Yeni kampanya', aboutT: 'Uygulama hakkında', aboutS: 'Goldbach Areal’deki tüm işletmeler için tek uygulama. İpucu: „Ana ekrana ekle“ ile telefonda uygulama olur.', gold: 'Altın fiyatları', goldS: 'Ayar ve altın paralar için güncel alış ve satış fiyatları, canlı.', goldBtn: 'Altın fiyatlarını aç', demo: 'Örnek menü ve fiyatlar: işletmeler tarafından güncellenecek.', stand: 'Güncelleme', unavailable: 'yok', orderAt: 'Sipariş:', table: 'Masa', added: 'Eklendi', loadErr: 'Veriler yüklenemedi.', tableOk: 'Masa {t} onaylandı. Artık sipariş verebilirsiniz.', other: '{b} masasındasınız. Burada sadece görüntüleme mümkün.', ordered: 'Sipariş', callBtn: 'Garson çağır', callT: 'Masa {t} için servis', callS: 'Hemen geliyoruz. Ne yapabiliriz?', callWaiter: 'Garson çağır', callCash: 'Hesap lütfen – nakit', callCard: 'Hesap lütfen – kartla', cancel: 'Vazgeç', callSent: 'Çağrıldı. Personel bilgilendirildi.', callAck: 'Hemen geliyor', callWait: 'Zaten çağrıldı – lütfen biraz bekleyin', callErr: 'Çağrı gönderilemedi. Lütfen tekrar deneyin.', callPending: 'Çağrıldı …', callComing: 'Geliyor' }
+    de: { tag: 'Areal · Genuss & Einkauf', tapHint: 'Antippen, was dich interessiert', gold1: 'Goldpreise', kick: 'Willkommen', install: '⤓ App aufs Handy holen', instT: 'Goldbach als App', instIos: '<li>Diese Seite in <b>Safari</b> öffnen.</li><li>Unten auf das <b>Teilen-Symbol</b> tippen (Quadrat mit Pfeil).</li><li><b>„Zum Home-Bildschirm“</b> wählen und „Hinzufügen“ tippen.</li>', instAnd: '<li><b>Android:</b> im Chrome-Menü <b>⋮</b> auf <b>„App installieren“</b> tippen.</li><li><b>Computer:</b> in der Adressleiste auf das <b>Installieren-Symbol</b> klicken.</li>', instS: 'Danach öffnest du Goldbach mit einem Tipp vom Startbildschirm.', ok: 'Verstanden', welcome: 'Angebote, Speisekarten und Preise aller Geschäfte am Goldbach.', gm: 'Guten Morgen', gd: 'Guten Tag', ge: 'Guten Abend', offersT: 'Aktuelle Angebote', brandsT: 'Unsere Geschäfte', newsT: 'Neuigkeiten', navStart: 'Start', navBrands: 'Geschäfte', navOrder: 'Bestellung', navNotif: 'Mitteilungen', menu: 'Speisekarte', allCats: 'Alle Kategorien', allergens: 'Allergene', additives: 'Zusatzstoffe', dishes: 'Gerichte', dish1: 'Gericht', offers: 'Angebote', offer1: 'Angebot', info: 'Info', reserve: 'Reservieren', back: 'Zurück', follow: 'Folgen', following: 'Folge ich', noOffers: 'Gerade keine Angebote.', until: 'gültig bis', hours: 'Öffnungszeiten', phone: 'Telefon', address: 'Adresse', route: 'Route planen', openNow: 'Geöffnet', closedNow: 'Geschlossen', openUntil: 'bis {t} Uhr', opensAt: 'öffnet um {t} Uhr', opensTom: 'öffnet morgen {t} Uhr', opensDay: 'öffnet {d} {t} Uhr', closed: 'geschlossen', today: 'Heute', holidayToday: 'Heute (Feiertag)', holidays: 'Feiertage', call: 'Anrufen', viewOnly: 'Nur ansehen. Bestellen geht am Tisch: QR-Code auf dem Tisch mit der Handykamera scannen.', canOrder: 'Tisch {t}: Du kannst direkt hier bestellen.', atTable: 'Du bist am Tisch {t} bei {b}', leave: 'Tisch verlassen', leaveQ: 'Tisch wirklich verlassen? Danach ist nur noch Ansehen möglich.', left: 'Tisch verlassen', cartT: 'Deine Bestellung', cartEmpty: 'Noch nichts ausgewählt.', notes: 'Hinweis an die Küche (optional)', notesPh: 'z. B. ohne Zwiebeln, Steak medium', total: 'Gesamt', send: 'Bestellung abschicken', sending: 'Wird gesendet …', sent: 'Bestellung ist angekommen', sendErr: 'Senden fehlgeschlagen. Bitte nochmal versuchen oder das Personal rufen.', toCart: 'Zur Bestellung', items: 'Artikel', myOrders: 'Meine Bestellungen', s_gesendet: 'Gesendet', s_angenommen: 'In Zubereitung', s_fertig: 'Fertig, kommt gleich', s_abgelehnt: 'Abgelehnt – bitte Personal fragen', noTable: 'Bestellen geht nur am Tisch', noTableS: 'Scanne den QR-Code auf deinem Tisch mit der Handykamera. Danach kannst du direkt hier bestellen. Speisekarten und Preise kannst du jederzeit ansehen.', expired: 'Die Tischfreigabe ist abgelaufen. Bitte den QR-Code erneut scannen.', soonT: 'Reservierung kommt bald', soonS: 'Bald kannst du hier einen Tisch reservieren und bekommst die Bestätigung per E-Mail. Bis dahin gerne anrufen.', notifT: 'Angebote-Benachrichtigungen', notifS: 'Wähle, von welchen Geschäften du über neue Angebote informiert werden möchtest.', permAsk: 'Benachrichtigungen sind noch nicht erlaubt.', permAllow: 'Erlauben', permOn: 'Benachrichtigungen sind erlaubt.', permDenied: 'Benachrichtigungen sind im Browser blockiert. Bitte in den Einstellungen des Handys erlauben.', permNo: 'Dein Browser unterstützt keine Benachrichtigungen. Tipp: App zum Startbildschirm hinzufügen.', newOffer: 'Neues Angebot', aboutT: 'Über die App', aboutS: 'Eine App für alle Geschäfte am Goldbach Areal. Tipp: Über „Zum Startbildschirm hinzufügen“ wird sie zur App auf dem Handy.', gold: 'Goldpreise', goldS: 'Aktuelle Ankaufs- und Verkaufspreise für Gold nach Karat und Goldmünzen, live aktualisiert.', goldBtn: 'Goldpreise öffnen', demo: 'Beispiel-Speisekarten und -Preise: werden von den Geschäften noch ersetzt.', stand: 'Stand', unavailable: 'aus', orderAt: 'Bestellen bei', table: 'Tisch', added: 'Hinzugefügt', loadErr: 'Daten konnten nicht geladen werden.', tableOk: 'Tisch {t} freigegeben. Du kannst jetzt bestellen.', other: 'Du bist an einem Tisch bei {b}. Hier kannst du nur ansehen.', ordered: 'Bestellt', callBtn: 'Kellner rufen', callT: 'Service an Tisch {t}', callS: 'Wir kommen zu dir. Was dürfen wir tun?', callWaiter: 'Kellner rufen', callCash: 'Rechnung bitte – bar', callCard: 'Rechnung bitte – mit Karte', cancel: 'Abbrechen', callSent: 'Gerufen. Das Personal ist informiert.', callAck: 'Kommt gleich zu dir', callWait: 'Schon gerufen – bitte einen Moment', callErr: 'Rufen hat nicht geklappt. Bitte nochmal versuchen.', callPending: 'Gerufen …', callComing: 'Kommt gleich', resT: 'Tisch reservieren', resS: 'Wähle Tag, Uhrzeit und Personen. Das Restaurant bestätigt deine Anfrage hier in der App.', resDate: 'Datum', resTime: 'Uhrzeit', resPers: 'Personen', resName: 'Name', resPhone: 'Telefon (für Rückfragen)', resNote: 'Anmerkung (optional)', resNotePh: 'z. B. Kinderstuhl, Geburtstag, Terrasse', resSend: 'Reservierung anfragen', resSent: 'Anfrage gesendet. Die Bestätigung kommt hier in der App.', resErr: 'Senden fehlgeschlagen. Bitte nochmal versuchen oder anrufen.', resFill: 'Bitte Datum, Uhrzeit, Name und Telefon ausfüllen.', resClosed: 'An diesem Tag geschlossen – bitte anderen Tag wählen.', resBig: 'Mehr als 12 Personen? Bitte direkt im Restaurant anfragen.', resWait: 'Bitte kurz warten, bevor du eine weitere Anfrage sendest.', myRes: 'Meine Reservierungen', r_offen: 'Angefragt – wartet auf Bestätigung', r_bestaetigt: 'Bestätigt', r_abgelehnt: 'Leider nicht möglich', r_storniert: 'Storniert', resCancel: 'Stornieren', resCancelQ: 'Reservierung wirklich stornieren?', resStartS: 'Sichere dir deinen Tisch – in wenigen Sekunden angefragt.', resBtn: 'Reservieren', persN: '{n} Personen', pers1: '1 Person', resUntil: 'Reservieren bis {d} im Voraus möglich.', resOk: 'Deine Reservierung ist bestätigt', resNo: 'Reservierung nicht möglich' },
+    tr: { tag: 'Areal · Lezzet & Alışveriş', tapHint: 'İlginizi çekene dokunun', gold1: 'Altın fiyatları', kick: 'Hoş geldiniz', install: '⤓ Uygulamayı telefona ekle', instT: 'Goldbach uygulaması', instIos: '<li>Bu sayfayı <b>Safari</b>’de açın.</li><li>Alttaki <b>Paylaş</b> simgesine dokunun (oklu kare).</li><li><b>„Ana Ekrana Ekle“</b>yi seçip „Ekle“ye dokunun.</li>', instAnd: '<li><b>Android:</b> Chrome menüsünde <b>⋮</b> → <b>„Uygulamayı yükle“</b>.</li><li><b>Bilgisayar:</b> adres çubuğundaki <b>yükle simgesine</b> tıklayın.</li>', instS: 'Sonra Goldbach’ı ana ekrandan tek dokunuşla açarsınız.', ok: 'Tamam', welcome: 'Goldbach’taki tüm işletmelerin kampanyaları, menüleri ve fiyatları.', gm: 'Günaydın', gd: 'İyi günler', ge: 'İyi akşamlar', offersT: 'Güncel kampanyalar', brandsT: 'İşletmelerimiz', newsT: 'Haberler', navStart: 'Ana sayfa', navBrands: 'İşletmeler', navOrder: 'Sipariş', navNotif: 'Bildirimler', menu: 'Menü', allCats: 'Tüm kategoriler', allergens: 'Alerjenler', additives: 'Katkı maddeleri', dishes: 'ürün', dish1: 'ürün', offers: 'Kampanyalar', offer1: 'Kampanya', info: 'Bilgi', reserve: 'Rezervasyon', back: 'Geri', follow: 'Takip et', following: 'Takipte', noOffers: 'Şu an kampanya yok.', until: 'son gün', hours: 'Çalışma saatleri', phone: 'Telefon', address: 'Adres', route: 'Yol tarifi', openNow: 'Açık', closedNow: 'Kapalı', openUntil: '{t}’e kadar', opensAt: '{t}’de açılır', opensTom: 'yarın {t}’de açılır', opensDay: '{d} {t}’de açılır', closed: 'kapalı', today: 'Bugün', holidayToday: 'Bugün (tatil)', holidays: 'Resmî tatiller', call: 'Ara', viewOnly: 'Sadece görüntüleme. Sipariş masada verilir: masadaki QR kodu telefon kamerasıyla okutun.', canOrder: 'Masa {t}: Buradan doğrudan sipariş verebilirsiniz.', atTable: '{b} – Masa {t}', leave: 'Masadan ayrıl', leaveQ: 'Masadan ayrılmak istiyor musunuz? Sonra sadece görüntüleme mümkün.', left: 'Masadan ayrıldınız', cartT: 'Siparişiniz', cartEmpty: 'Henüz bir şey seçilmedi.', notes: 'Mutfağa not (isteğe bağlı)', notesPh: 'örn. soğansız, et orta pişmiş', total: 'Toplam', send: 'Siparişi gönder', sending: 'Gönderiliyor …', sent: 'Sipariş iletildi', sendErr: 'Gönderilemedi. Lütfen tekrar deneyin veya personeli çağırın.', toCart: 'Siparişe git', items: 'ürün', myOrders: 'Siparişlerim', s_gesendet: 'Gönderildi', s_angenommen: 'Hazırlanıyor', s_fertig: 'Hazır, geliyor', s_abgelehnt: 'Reddedildi – personele sorun', noTable: 'Sipariş sadece masada', noTableS: 'Masanızdaki QR kodu telefon kamerasıyla okutun. Sonra buradan doğrudan sipariş verebilirsiniz. Menü ve fiyatları her zaman görebilirsiniz.', expired: 'Masa onayının süresi doldu. Lütfen QR kodu tekrar okutun.', soonT: 'Rezervasyon yakında', soonS: 'Yakında buradan masa ayırtabilecek ve onayı e-posta ile alacaksınız. O zamana kadar lütfen arayın.', notifT: 'Kampanya bildirimleri', notifS: 'Hangi işletmelerin yeni kampanyalarından haberdar olmak istediğinizi seçin.', permAsk: 'Bildirimlere henüz izin verilmedi.', permAllow: 'İzin ver', permOn: 'Bildirimlere izin verildi.', permDenied: 'Bildirimler tarayıcıda engellenmiş. Lütfen telefon ayarlarından izin verin.', permNo: 'Tarayıcınız bildirimleri desteklemiyor. İpucu: uygulamayı ana ekrana ekleyin.', newOffer: 'Yeni kampanya', aboutT: 'Uygulama hakkında', aboutS: 'Goldbach Areal’deki tüm işletmeler için tek uygulama. İpucu: „Ana ekrana ekle“ ile telefonda uygulama olur.', gold: 'Altın fiyatları', goldS: 'Ayar ve altın paralar için güncel alış ve satış fiyatları, canlı.', goldBtn: 'Altın fiyatlarını aç', demo: 'Örnek menü ve fiyatlar: işletmeler tarafından güncellenecek.', stand: 'Güncelleme', unavailable: 'yok', orderAt: 'Sipariş:', table: 'Masa', added: 'Eklendi', loadErr: 'Veriler yüklenemedi.', tableOk: 'Masa {t} onaylandı. Artık sipariş verebilirsiniz.', other: '{b} masasındasınız. Burada sadece görüntüleme mümkün.', ordered: 'Sipariş', callBtn: 'Garson çağır', callT: 'Masa {t} için servis', callS: 'Hemen geliyoruz. Ne yapabiliriz?', callWaiter: 'Garson çağır', callCash: 'Hesap lütfen – nakit', callCard: 'Hesap lütfen – kartla', cancel: 'Vazgeç', callSent: 'Çağrıldı. Personel bilgilendirildi.', callAck: 'Hemen geliyor', callWait: 'Zaten çağrıldı – lütfen biraz bekleyin', callErr: 'Çağrı gönderilemedi. Lütfen tekrar deneyin.', callPending: 'Çağrıldı …', callComing: 'Geliyor', resT: 'Masa rezervasyonu', resS: 'Gün, saat ve kişi sayısını seçin. Restoran talebinizi burada uygulamada onaylar.', resDate: 'Tarih', resTime: 'Saat', resPers: 'Kişi', resName: 'Ad', resPhone: 'Telefon (sorular için)', resNote: 'Not (isteğe bağlı)', resNotePh: 'örn. mama sandalyesi, doğum günü, teras', resSend: 'Rezervasyon talep et', resSent: 'Talep gönderildi. Onay burada uygulamada gelecek.', resErr: 'Gönderilemedi. Lütfen tekrar deneyin veya arayın.', resFill: 'Lütfen tarih, saat, ad ve telefonu doldurun.', resClosed: 'Bu gün kapalı – lütfen başka bir gün seçin.', resBig: '12 kişiden fazla mı? Lütfen doğrudan restorana sorun.', resWait: 'Yeni bir talep göndermeden önce lütfen biraz bekleyin.', myRes: 'Rezervasyonlarım', r_offen: 'Talep edildi – onay bekleniyor', r_bestaetigt: 'Onaylandı', r_abgelehnt: 'Maalesef mümkün değil', r_storniert: 'İptal edildi', resCancel: 'İptal et', resCancelQ: 'Rezervasyon gerçekten iptal edilsin mi?', resStartS: 'Masanızı birkaç saniyede ayırtın.', resBtn: 'Rezervasyon', persN: '{n} kişi', pers1: '1 kişi', resUntil: 'En fazla {d} önceden rezervasyon yapılabilir.', resOk: 'Rezervasyonunuz onaylandı', resNo: 'Rezervasyon mümkün değil' }
   };
   $('thm').addEventListener('click', () => GBTHEME.toggle());
   setInterval(GBTHEME.apply, 60000);
-  setInterval(() => { if (D && !['bestellung'].includes(route()[0]) && !document.hidden) render(); }, 60000);
+  setInterval(() => { if (D && !['bestellung'].includes(route()[0]) && route()[2] !== 'reservieren' && !document.hidden) render(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) GBTHEME.apply(); });
   let lang = read('lang', (navigator.language || 'de').startsWith('tr') ? 'tr' : 'de');
   const t = (k, o = {}) => (T[lang][k] ?? T.de[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => esc(o[x] ?? ''));
@@ -601,8 +631,10 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
       const m = brand(n.marke) || { name: 'Goldbach Areal', id: '' };
       return `<article style="--c:${esc(m.farbe)}" data-href="${m.id ? '#/marke/' + esc(m.id) : '#/'}"><div class="ic">${icon(m)}</div><div><div class="meta">${esc(m.name)} · ${esc(fdate(n.datum))}</div><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p></div></article>`;
     }).join('');
-    $('newsBox').hidden = !activeNews().length;
-    $('brandsHead').classList.toggle('first', !activeNews().length);
+    const noNews = !activeNews().length, resBrands = D.marken.filter(m => m.reservierung);
+    $('newsBox').hidden = !noNews ? false : true;
+    $('resHome').innerHTML = (noNews && resBrands.length ? `<div class="sec first"><h2>${esc(t('resT'))}</h2><small>${esc(t('resStartS'))}</small></div><div class="rescards">${resBrands.map(m => `<a class="rescard" href="#/marke/${esc(m.id)}/reservieren"><span class="rl${m.logo ? '' : ' noimg'}"${m.logo ? ` style="background:${esc(m.logoBg || '#000')}"` : ''}>${m.logo ? `<img src="${esc(m.logo)}" alt="" loading="lazy">` : icon(m)}</span><span class="rn"><b>${esc(m.name)}</b>${m.oeffnung ? openBadge(m, false, true) : ''}</span><span class="btn pri sm">${esc(t('resBtn'))} ›</span></a>`).join('')}</div>` : '') + myResHTML();
+    $('brandsHead').classList.toggle('first', noNews && !resBrands.length && !$('resHome').innerHTML);
     $('gridHome').innerHTML = D.marken.map(m => tileHTML(m, true)).join('');
     const at = read('dataAt', 0);
     $('stand').textContent = at ? `${t('stand')}: ${new Date(at).toLocaleString(lang === 'tr' ? 'tr-TR' : 'de-DE', { dateStyle: 'short', timeStyle: 'short' })}` : '';
@@ -631,7 +663,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     if (m.goldpreise) tabs.push(['karte', t('gold')]);
     else if ((m.karte || []).length) tabs.push(['karte', m.kartenTitel || t('menu')]);
     tabs.push(['angebote', t('offers') + (activeOffers(m).length ? ` (${activeOffers(m).length})` : '')], ['info', t('info')]);
-    if (m.bestellen) tabs.push(['reservieren', t('reserve')]);
+    if (m.reservierung) tabs.push(['reservieren', t('reserve')]);
     const cur = tab && tabs.some(x => x[0] === tab) ? tab : brandTab[id] && tabs.some(x => x[0] === brandTab[id]) ? brandTab[id] : tabs[0][0];
     brandTab[id] = cur;
     const fol = read('follow', []).includes(id);
@@ -671,7 +703,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     } else if (cur === 'info') {
       body = `<div class="card" style="margin-bottom:10px"><p style="margin:0">${esc(m.info || '')}</p></div>${m.oeffnung ? `<div class="card hcard"><div class="hh"><h3>${esc(t('hours'))}</h3>${openBadge(m)}</div>${hoursTable(m)}</div>` : ''}<div class="card infol">${m.oeffnung ? '' : m.zeiten ? `<div><span>${esc(t('hours'))}</span><b>${esc(m.zeiten).split(' · ').join('<br>')}</b></div>` : ''}${m.adresse ? `<div><span>${esc(t('address'))}</span><a href="${routeUrl(m.adresse)}" target="_blank" rel="noopener"><b>${esc(m.adresse).replace(/,\s*/g, '<br>')}</b></a></div>` : ''}${m.telefon ? `<div><span>${esc(t('phone'))}</span><a href="tel:${esc(m.telefon.replace(/[^+\d]/g, ''))}"><b>${esc(m.telefon)}</b></a></div>` : ''}</div>${m.adresse ? `<a class="btn pri route" href="${routeUrl(m.adresse)}" target="_blank" rel="noopener">${ICON_ROUTE}${esc(t('route'))}</a>` : ''}`;
     } else if (cur === 'reservieren') {
-      body = `<div class="empty">${ei('kal')}<h3>${esc(t('soonT'))}</h3><p style="margin:0 0 14px">${esc(t('soonS'))}</p>${m.telefon ? `<a class="btn pri" href="tel:${esc(m.telefon.replace(/[^+\d]/g, ''))}">${esc(t('call'))}</a>` : ''}</div>`;
+      body = m.reservierung ? resForm(m) + myResHTML(m.id) : `<div class="empty">${ei('kal')}<h3>${esc(t('soonT'))}</h3><p style="margin:0 0 14px">${esc(t('soonS'))}</p>${m.telefon ? `<a class="btn pri" href="tel:${esc(m.telefon.replace(/[^+\d]/g, ''))}">${esc(t('call'))}</a>` : ''}</div>`;
     }
     v.innerHTML = `<div class="bhead"><button class="back" data-href="#/">‹ ${esc(t('back'))}</button><button class="follow" data-follow="${esc(id)}" aria-pressed="${fol}">${ICON_BELL}${esc(t(fol ? 'following' : 'follow'))}</button>${m.logo ? `<div class="blogo" style="background:${esc(m.logoBg || '#000')}"><img src="${esc(m.logo)}" alt="${esc(m.name)}"></div>` : ''}<div class="row${m.logo ? ' has-logo' : ''}">${m.logo ? '' : `<span class="ic">${icon(m)}</span>`}<div><h2>${esc(m.name)}</h2><p>${esc(m.art)}</p>${openBadge(m, true, true)}</div></div></div>
       <div class="btabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${k === cur}" data-href="#/marke/${esc(id)}/${k}">${esc(l)}</button>`).join('')}</div>
@@ -771,6 +803,92 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
       toast(t('sent')); listenOrder(orders[orders.length - 1]); render();
     } catch (e) { toast(t('sendErr')); btn.disabled = false; btn.textContent = `${t('send')} · ${eur(cartTotal(m))}`; }
   }
+  /* ---------- Reservierung ----------
+     Anfrage geht über ntfy an den Reservierungs-Kanal des Geschäfts (<kanal>-<marke>-res) und erscheint
+     in Admin und Personal unter „Reservierungen“. Bestätigung/Absage kommt über einen eigenen Kanal zurück. */
+  let resList = read('res', []);
+  const RES_DAYS = 60;
+  const resChan = id => chan(id + '-res');
+  const fromMin = n => `${String(Math.floor(n / 60) % 24).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+  function resSlots(m, dstr) {
+    if (!dstr) return [];
+    const d = new Date(dstr + 'T12:00:00'), sl = daySlot(m, d);
+    if (sl === undefined) return Array.from({ length: 25 }, (_, i) => fromMin(11 * 60 + i * 30));
+    if (!sl) return null;
+    let a = toMin(sl[0]), b = toMin(sl[1]); if (b <= a) b += 24 * 60;
+    const last = Math.min(b - 90, 23 * 60), out = [];
+    const isToday = dstr === ymd(new Date()), nowM = new Date().getHours() * 60 + new Date().getMinutes() + 30;
+    for (let x = Math.ceil(a / 30) * 30; x <= last; x += 30) if (!isToday || x >= nowM) out.push(fromMin(x));
+    return out;
+  }
+  function resForm(m) {
+    const st = read('resDraft', {}), today = ymd(new Date()), max = ymd(new Date(Date.now() + RES_DAYS * 864e5));
+    const date = st.datum && st.datum >= today && st.datum <= max ? st.datum : today, slots = resSlots(m, date);
+    const pers = st.personen || 2;
+    return `<form class="card resform" id="resForm" data-m="${esc(m.id)}" novalidate>
+      <h3>${esc(t('resT'))}</h3><p class="muted">${esc(t('resS'))}</p>
+      <div class="rg"><label>${esc(t('resDate'))}<input type="date" name="datum" value="${esc(date)}" min="${today}" max="${max}" required></label>
+      <label>${esc(t('resPers'))}<select name="personen">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${i + 1 === pers ? 'selected' : ''}>${esc(i ? t('persN', { n: i + 1 }) : t('pers1'))}</option>`).join('')}</select></label></div>
+      <label>${esc(t('resTime'))}</label>
+      <div class="slots" id="resSlots">${slots === null ? `<p class="rclosed">${esc(t('resClosed'))}</p>` : slots.length ? slots.map(z => `<button type="button" class="slot${z === st.zeit ? ' on' : ''}" data-slot="${z}">${z}</button>`).join('') : `<p class="rclosed">${esc(t('resClosed'))}</p>`}</div>
+      <div class="rg"><label>${esc(t('resName'))}<input name="name" autocomplete="name" maxlength="60" value="${esc(read('resName', ''))}" required></label>
+      <label>${esc(t('resPhone'))}<input name="tel" type="tel" autocomplete="tel" maxlength="30" value="${esc(read('resTel', ''))}" required></label></div>
+      <label>${esc(t('resNote'))}<textarea name="notiz" rows="2" maxlength="300" placeholder="${esc(t('resNotePh'))}">${esc(st.notiz || '')}</textarea></label>
+      <p class="muted small">${esc(t('resBig'))}</p>
+      <button class="btn pri" id="resSend" type="submit">${esc(t('resSend'))}</button></form>`;
+  }
+  function myResHTML(only) {
+    const today = ymd(new Date());
+    const list = resList.filter(r => (!only || r.marke === only) && r.datum >= today && r.status !== 'storniert').sort((a, b) => (a.datum + a.zeit).localeCompare(b.datum + b.zeit));
+    if (!list.length) return '';
+    return `<div class="sec"><h2>${esc(t('myRes'))}</h2></div><div class="myres">${list.map(r => { const m = brand(r.marke) || { name: '' };
+      return `<div class="resitem ${esc(r.status)}"><div><b>${esc(new Date(r.datum + 'T12:00:00').toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'de-DE', { weekday: 'short', day: 'numeric', month: 'long' }))} · ${esc(r.zeit)}</b><small>${esc(m.name)} · ${esc(r.personen === 1 ? t('pers1') : t('persN', { n: r.personen }))}</small><span class="rs">${esc(t('r_' + r.status))}${r.text ? ' – ' + esc(r.text) : ''}</span></div>${r.status === 'offen' || r.status === 'bestaetigt' ? `<button class="btn sm" data-rescancel="${esc(r.id)}">${esc(t('resCancel'))}</button>` : ''}</div>`; }).join('')}</div>`;
+  }
+  async function sendRes(f) {
+    const m = brand(f.dataset.m), fd = new FormData(f), zeit = f.querySelector('.slot.on')?.dataset.slot;
+    const r = { datum: fd.get('datum'), zeit, personen: +fd.get('personen'), name: String(fd.get('name') || '').trim().slice(0, 60), tel: String(fd.get('tel') || '').trim().slice(0, 30), notiz: String(fd.get('notiz') || '').trim().slice(0, 300) };
+    if (!r.datum || !zeit || !r.name || r.tel.replace(/\D/g, '').length < 6) { toast(t('resFill')); return; }
+    const last = resList[resList.length - 1];
+    if (last && Date.now() - last.ts < 60000) { toast(t('resWait')); return; }
+    const id = rid(), ts = Date.now(), btn = $('resSend');
+    const o = { typ: 'reservierung', v: 1, id, marke: m.id, ...r, lang, ts, antwort: chan('r-' + id) };
+    btn.disabled = true; btn.textContent = t('sending');
+    try {
+      const res = await fetch(`${ntfy()}/${resChan(m.id)}`, { method: 'POST', body: JSON.stringify(o), headers: { Title: `Reservierung ${r.datum} ${zeit}, ${r.personen} P.`, Tags: 'calendar' } });
+      if (!res.ok) throw new Error();
+      store('resName', r.name); store('resTel', r.tel); store('resDraft', {});
+      resList.push({ id, marke: m.id, datum: r.datum, zeit, personen: r.personen, ts, status: 'offen', antwort: o.antwort }); store('res', resList.slice(-30));
+      toast(t('resSent')); listenRes(resList[resList.length - 1]); render();
+    } catch (e) { toast(t('resErr')); btn.disabled = false; btn.textContent = t('resSend'); }
+  }
+  async function cancelRes(id) {
+    const r = resList.find(x => x.id === id); if (!r || !confirm(t('resCancelQ'))) return;
+    try {
+      const body = JSON.stringify({ typ: 'resstatus', id, status: 'storniert', ts: Date.now() });
+      const a = await fetch(`${ntfy()}/${resChan(r.marke)}`, { method: 'POST', body, headers: { Title: `Storniert: ${r.datum} ${r.zeit}`, Tags: 'x' } });
+      if (!a.ok) throw new Error();
+      r.status = 'storniert'; store('res', resList); render();
+    } catch (e) { toast(t('resErr')); }
+  }
+  const resListening = new Set();
+  function listenRes(r) {
+    if (resListening.has(r.id) || !('EventSource' in window) || r.status !== 'offen' || Date.now() - r.ts > 12 * 3600e3) return;
+    resListening.add(r.id);
+    const es = new EventSource(`${ntfy()}/${r.antwort}/sse?since=all`);
+    es.onmessage = ev => {
+      try {
+        const j = JSON.parse(JSON.parse(ev.data).message || '{}');
+        if (j.id !== r.id || !['bestaetigt', 'abgelehnt'].includes(j.status)) return;
+        const x = resList.find(y => y.id === r.id); if (!x || x.status !== 'offen') return;
+        x.status = j.status; x.text = String(j.text || '').slice(0, 200); store('res', resList);
+        es.close(); resListening.delete(r.id);
+        const msg = t(j.status === 'bestaetigt' ? 'resOk' : 'resNo');
+        toast(msg); render();
+        if (document.hidden) notify(msg, `${brand(x.marke)?.name || ''} · ${x.datum} ${x.zeit}`, 'res-' + x.id);
+      } catch (e) {}
+    };
+  }
+
   /* ---------- Kellner rufen ----------
      Ruf (Kellner / Rechnung) geht über denselben Kanal wie Bestellungen an personal.html.
      Antwort „unterwegs“ kommt über einen eigenen Kanal zurück. Ein Ruf gilt 10 Minuten. */
@@ -879,7 +997,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
 
   /* ---------- Ereignisse ---------- */
   document.addEventListener('click', e => {
-    const el = e.target.closest('[data-href],[data-go],[data-inc],[data-dec],[data-act],[data-follow],[data-l],[data-kat],#cartbar,#callfab,#sendBtn');
+    const el = e.target.closest('[data-href],[data-go],[data-inc],[data-dec],[data-act],[data-follow],[data-l],[data-kat],[data-slot],[data-rescancel],#cartbar,#callfab,#sendBtn');
     if (!el) return;
     if (el.dataset.href) { location.hash = el.dataset.href; return; }
     if (el.dataset.go) { location.hash = el.dataset.go; return; }
@@ -887,6 +1005,8 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     if (el.dataset.kat) { const h = document.getElementById(el.dataset.kat); if (h) window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 130, behavior: 'smooth' }); return; }
     if (el.id === 'cartbar') { location.hash = '#/bestellung'; return; }
     if (el.id === 'callfab') { openCall(); return; }
+    if (el.dataset.slot) { el.parentElement.querySelectorAll('.slot').forEach(b => b.classList.toggle('on', b === el)); const d = read('resDraft', {}); d.zeit = el.dataset.slot; store('resDraft', d); return; }
+    if (el.dataset.rescancel) { cancelRes(el.dataset.rescancel); return; }
     if (el.id === 'sendBtn') { sendOrder(); return; }
     if (el.dataset.inc || el.dataset.dec) {
       if (!sessionValid()) { render(); return; }
@@ -901,8 +1021,14 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     if (el.dataset.act === 'leave') { if (confirm(t('leaveQ'))) { session = null; store('session', null); cart = {}; store('cart', cart); toast(t('left')); render(); } return; }
     if (el.dataset.act === 'perm') { askPerm(); return; }
   });
+  document.addEventListener('submit', e => { if (e.target.id === 'resForm') { e.preventDefault(); sendRes(e.target); } });
+  document.addEventListener('change', e => {
+    const f = e.target.closest('#resForm');
+    if (f && (e.target.name === 'datum' || e.target.name === 'personen')) { const d = read('resDraft', {}); d[e.target.name] = e.target.name === 'personen' ? +e.target.value : e.target.value; if (e.target.name === 'datum') delete d.zeit; store('resDraft', d); if (e.target.name === 'datum') { const box = $('resSlots'), sl = resSlots(brand(f.dataset.m), e.target.value); box.innerHTML = sl && sl.length ? sl.map(z => `<button type="button" class="slot" data-slot="${z}">${z}</button>`).join('') : `<p class="rclosed">${esc(t('resClosed'))}</p>`; } }
+  });
   document.addEventListener('change', e => { if (e.target.dataset.fol) toggleFollow(e.target.dataset.fol, e.target.checked); });
-  document.addEventListener('input', e => { if (e.target.id === 'notiz') store('notiz', e.target.value); });
+  document.addEventListener('input', e => {
+    if (e.target.closest('#resForm')) { const n = e.target.name; if (n === 'name') store('resName', e.target.value); if (n === 'tel') store('resTel', e.target.value); if (n === 'notiz') { const d = read('resDraft', {}); d.notiz = e.target.value; store('resDraft', d); } } if (e.target.id === 'notiz') store('notiz', e.target.value); });
 
 
   /* ---------- App installieren ---------- */
@@ -930,6 +1056,7 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
     listenOffers();
     orders.filter(o => Date.now() - o.ts < 12 * 3600e3).forEach(listenOrder);
     listenCall();
+    resList.forEach(listenRes);
     setInterval(() => { if (session && session.exp <= Date.now() && route()[0] !== 'mitteilungen') { session = null; store('session', null); render(); } }, 60000);
     document.addEventListener('visibilitychange', async () => { if (!document.hidden && Date.now() - read('dataAt', 0) > 5 * 60000 && await load()) { checkNewOffers(); render(); } });
   })();

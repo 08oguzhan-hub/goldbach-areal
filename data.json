@@ -1536,7 +1536,8 @@
       "logoIcon": "logos/koz-steak-icon.png",
       "echt": true,
       "allergenInfo": true,
-      "kartenHinweis": "– = keine kennzeichnungspflichtigen Allergene. Garstufen: rare, medium rare, medium, well done. Gewichte = Rohgewicht. Fragen zu Allergenen oder Zusatzstoffen? Unser Servicepersonal berät Sie gern; die schriftliche Dokumentation liegt auf Nachfrage bereit. Alle Preise in Euro inkl. MwSt. und Bedienung."
+      "kartenHinweis": "– = keine kennzeichnungspflichtigen Allergene. Garstufen: rare, medium rare, medium, well done. Gewichte = Rohgewicht. Fragen zu Allergenen oder Zusatzstoffen? Unser Servicepersonal berät Sie gern; die schriftliche Dokumentation liegt auf Nachfrage bereit. Alle Preise in Euro inkl. MwSt. und Bedienung.",
+      "reservierung": true
     },
     {
       "id": "koz-cafe",
@@ -2685,7 +2686,8 @@
       ],
       "echt": true,
       "kartenHinweis": "Abbildungen ähnlich. Informationen zu Allergenen und Zusatzstoffen erhalten Sie auf Nachfrage bei unserem Servicepersonal.",
-      "allergenInfo": true
+      "allergenInfo": true,
+      "reservierung": true
     },
     {
       "id": "eiscafe",

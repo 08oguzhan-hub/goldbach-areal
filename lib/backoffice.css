@@ -191,3 +191,21 @@ body.wide main,body.wide .top .in{max-width:1600px}
 .tsheet .rc{margin:8px 0}
 .tsheet .btn.ghost{width:100%;background:none;border:0;color:var(--mute);margin-top:6px}
 .rc .btn.free{width:100%;color:#1f7a3d;border-color:#1f7a3d66;background:#fff}
+
+/* Reservierungen */
+.rsum{margin:-4px 0 10px}
+.rday{font-size:22px;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rlist{max-width:820px}
+.resv{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-left:7px solid #c99a3c;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.resv.bestaetigt{border-left-color:#1f7a3d}
+.resv.abgelehnt,.resv.storniert{border-left-color:#bbb;opacity:.65}
+.resv.storniert b{text-decoration:line-through}
+.resv .rtime{font:600 34px/1 'Cormorant Garamond',Georgia,serif;color:#9a1229;min-width:78px}
+.resv .rbody{display:flex;flex-direction:column;gap:4px;flex:1}
+.resv .rbody b{font-size:17px}
+.resv .rbody a{text-decoration:none;font-weight:600}
+.resv .nt{background:#fff4dc;color:var(--gold2);border-radius:8px;padding:6px 10px;font-size:14.5px}
+.resv small{color:var(--mute)}
+.resv .rst{font-size:13px}.resv.bestaetigt .rst{color:#1f7a3d}
+.resv .row{margin-top:4px}
+.tabs button{font-size:12px}

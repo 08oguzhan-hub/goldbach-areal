@@ -8,36 +8,7 @@
     "tischMinuten": 180
   },
   "startKarte": "koz-steak",
-  "news": [
-    {
-      "id": "n1",
-      "marke": "koz-steak",
-      "datum": "2026-12-06",
-      "titel": "Neu: Dry-Aged-Wochen",
-      "text": "Bis Ende Dezember Rib-Eye vom Holzkohlegrill, 30 Tage gereift."
-    },
-    {
-      "id": "n2",
-      "marke": "eiscafe",
-      "datum": "2026-12-05",
-      "titel": "Winterkarte ist da",
-      "text": "Heiße Waffeln, Kaiserschmarrn und Bratapfel-Eis."
-    },
-    {
-      "id": "n3",
-      "marke": "rubin",
-      "datum": "2026-12-04",
-      "titel": "Goldankauf zum Tageskurs",
-      "text": "Altgold, Münzen und Schmuck: Bewertung vor Ort, sofortige Auszahlung."
-    },
-    {
-      "id": "n4",
-      "marke": "supermarkt",
-      "datum": "2026-12-03",
-      "titel": "Frisches Brot ab 7 Uhr",
-      "text": "Jeden Morgen frisches Fladenbrot und Simit aus dem Steinofen."
-    }
-  ],
+  "news": [],
   "marken": [
     {
       "id": "koz-steak",

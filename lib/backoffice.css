@@ -115,3 +115,16 @@ input[type=checkbox]{accent-color:var(--red);width:20px;height:20px}
 .oz input[type=time]:disabled{opacity:.4}
 .ozc{display:inline-flex;align-items:center;gap:5px;margin:0 8px 0 0;font-size:13px;font-weight:600;white-space:nowrap}
 @media (max-width:560px){.oz,.oz tbody,.oz tr{display:block}.oz tr{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 6px;padding:8px 0;border-bottom:1px solid var(--line)}.oz th{grid-column:1/-1;border:0;padding:0}.oz td{border:0;padding:0}.oz td:last-child{grid-column:1/-1}}
+
+/* Kellner-Ruf */
+.calls{display:grid;gap:10px;margin-bottom:12px}
+.calls:empty{display:none}
+.call{display:flex;align-items:center;gap:14px;background:#fdecee;border:1px solid #9a122955;border-left:7px solid #9a1229;border-radius:14px;padding:14px;animation:callp 1.6s ease-in-out infinite}
+.call.bar,.call.karte{background:#fff4dc;border-color:#c99a3c66;border-left-color:#c99a3c}
+.call .ci{font-size:30px}
+.call div{display:flex;flex-direction:column;gap:2px;flex:1}
+.call b{font:600 30px/1 'Cormorant Garamond',Georgia,serif;color:#9a1229}
+.call span{font-weight:700;font-size:17px}
+.call small{color:var(--mute)}
+.call .btn{padding:14px 18px;font-size:16px}
+@keyframes callp{50%{box-shadow:0 0 0 6px #9a122930}}

@@ -390,8 +390,10 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
   <section class="view" id="v-start">
     <div id="tblHome"></div>
     <div class="hero"><div class="kick" data-i="kick"></div><p class="greet" id="greet"></p><button class="btn sm inst" id="instBtn" hidden data-i="install"></button></div>
-    <div class="sec first"><h2 data-i="newsT"></h2></div>
-    <div class="news" id="newsAll"></div>
+    <div id="newsBox"><div class="sec first"><h2 data-i="newsT"></h2></div>
+    <div class="news" id="newsAll"></div></div>
+    <div class="sec" id="brandsHead"><h2 data-i="brandsT"></h2></div>
+    <div class="biz" id="gridHome"></div>
     <div id="demoBox" style="margin-top:22px"></div>
     <p class="foot" id="stand"></p>
   </section>
@@ -512,12 +514,13 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
   let toastT;
   function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400); }
   const priceHTML = a => a.preis != null ? `<div class="price"><b>${eur(a.preis)}</b>${a.vorher ? `<s>${eur(a.vorher)}</s>` : ''}</div>` : '';
-  const tileHTML = m => {
+  const tileHTML = (m, home) => {
     const n = activeOffers(m).length, u = `#/marke/${esc(m.id)}`;
     const links = [];
     if (m.goldpreise) links.push(['karte', t('gold1')]);
     else if ((m.karte || []).length) links.push(['karte', m.kartenTitel || t('menu')]);
-    links.push(['angebote', t('offers') + (n ? ` · ${n}` : '')], ['info', t('info')]);
+    if (!home) links.push(['angebote', t('offers') + (n ? ` · ${n}` : '')]);
+    links.push(['info', t('info')]);
     return `<article class="bz">${m.logo ? `<a class="bz-logo" href="${u}" style="background:${esc(m.logoBg || '#000')}"><img src="${esc(m.logo)}" alt="${esc(m.name)}" loading="lazy"></a>` : ''}<a class="bz-h" href="${u}">${m.logo ? '' : `<span class="ic">${icon(m)}</span>`}<span class="bz-t"><b>${esc(m.name)}</b><small>${esc(m.art)}</small>${m.oeffnung ? openBadge(m, false, true) : ''}</span><span class="go" aria-hidden="true">›</span></a><nav class="bz-l">${links.map(([k, l]) => `<a href="${u}/${k}"${k === 'angebote' && n ? ' class="hot"' : ''}>${esc(l)}</a>`).join('')}</nav></article>`;
   };
   const offerHTML = (m, a) => `<button class="offer" style="--c:${esc(m.farbe)}" data-href="#/marke/${esc(m.id)}/angebote"><div class="who">${esc(m.name)}</div><h3>${esc(a.titel)}</h3><p>${esc(a.text || '')}</p>${priceHTML(a)}${a.bis ? `<div class="until">${esc(t('until'))} ${esc(fdate(a.bis))}</div>` : ''}</button>`;
@@ -533,9 +536,9 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
   }
   // Neuigkeiten ohne „bis“ oder mit „bis“ ab heute
   const activeNews = () => (D.news || []).filter(n => !n.bis || n.bis >= new Date().toISOString().slice(0, 10));
-  // Keine Neuigkeiten: Startseite öffnet direkt die Speisekarte (Geschäft in data.json „startKarte“)
+  // Keine Neuigkeiten und „startKarte“ gesetzt: Startseite öffnet direkt die Speisekarte; leer = Startseite zeigen (Geschäft in data.json „startKarte“)
   const startTarget = () => {
-    if (activeNews().length) return null;
+    if (!D.startKarte || activeNews().length) return null;
     const m = (sessionValid() && brand(session.m)) || brand(D.startKarte) || D.marken.find(x => (x.karte || []).length) || D.marken[0];
     return m ? `#/marke/${m.id}/karte` : null;
   };
@@ -598,6 +601,9 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
       const m = brand(n.marke) || { name: 'Goldbach Areal', id: '' };
       return `<article style="--c:${esc(m.farbe)}" data-href="${m.id ? '#/marke/' + esc(m.id) : '#/'}"><div class="ic">${icon(m)}</div><div><div class="meta">${esc(m.name)} · ${esc(fdate(n.datum))}</div><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p></div></article>`;
     }).join('');
+    $('newsBox').hidden = !activeNews().length;
+    $('brandsHead').classList.toggle('first', !activeNews().length);
+    $('gridHome').innerHTML = D.marken.map(m => tileHTML(m, true)).join('');
     const at = read('dataAt', 0);
     $('stand').textContent = at ? `${t('stand')}: ${new Date(at).toLocaleString(lang === 'tr' ? 'tr-TR' : 'de-DE', { dateStyle: 'short', timeStyle: 'short' })}` : '';
   }

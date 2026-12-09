@@ -800,13 +800,15 @@ html:not([data-th=light]) .oc.off{color:#ff5a6e;background:#ff5a6e16;border-colo
   let callES = null;
   function listenCall() {
     callES?.close(); callES = null;
-    const c = activeCall(); if (!c || c.status === 'unterwegs' || !('EventSource' in window)) return;
+    const c = activeCall(); if (!c || !('EventSource' in window)) return;
     callES = new EventSource(`${ntfy()}/${c.antwort}/sse?since=all`);
     callES.onmessage = ev => {
       try {
         const j = JSON.parse(JSON.parse(ev.data).message || '{}');
-        if (j.id !== c.id || j.status !== 'unterwegs' || call?.id !== c.id) return;
-        call.status = 'unterwegs'; call.ackTs = Date.now(); store('call', call); callES.close(); callES = null;
+        if (j.id !== c.id || call?.id !== c.id) return;
+        if (j.status === 'erledigt') { call = null; store('call', null); callES.close(); callES = null; updateCallUI(); return; }
+        if (j.status !== 'unterwegs' || call.status === 'unterwegs') return;
+        call.status = 'unterwegs'; call.ackTs = Date.now(); store('call', call);
         toast(t('callAck')); updateCallUI();
         if (document.hidden) notify(t('callAck'), `${t('table')} ${c.tisch}`, 'call-' + c.id);
       } catch (e) {}

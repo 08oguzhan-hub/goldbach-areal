@@ -96,37 +96,39 @@
     try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([120, 60, 120, 60, 120]); } catch (e) {}
   }
   async function handleCall(j) {
-    if (j.typ === 'rufstatus') { const c = calls.get(j.id); if (c) { c.status = 'unterwegs'; renderCalls(); } return; }
+    if (j.typ === 'rufstatus') { const c = calls.get(j.id), rank = { offen: 0, unterwegs: 1, erledigt: 2 }; if (c && rank[j.status] != null && rank[j.status] >= rank[c.status]) { c.status = j.status; c.von = j.von || c.von || ''; renderCalls(); } return; }
     if (j.marke !== S.shop || calls.has(j.id) || !CALL_TXT[j.art] || !/^[A-Za-z0-9-]{1,10}$/.test(j.tisch || '')) return;
     const exp = await sign(S.shop, j.tisch);
     const c = { ...j, status: 'offen', check: exp == null ? 'u' : exp === j.k ? 'y' : 'n' };
     if (c.check === 'n') return;
+    for (const x of calls.values()) if (x.tisch === c.tisch && x.status === 'offen' && x.ts < c.ts) x.status = 'ersetzt';
     calls.set(j.id, c); renderCalls();
     if (!firstLoad && Date.now() - c.ts < 15 * 60000) {
       beepCall();
       if (document.hidden && 'Notification' in window && Notification.permission === 'granted') try { new Notification(`Tisch ${c.tisch}: ${CALL_TXT[c.art]}`, { icon: 'icons/icon-192.png', tag: 'call-' + c.id }); } catch (e) {}
     }
   }
-  async function ackCall(id) {
+  async function ackCall(id, status) {
     const c = calls.get(id); if (!c) return;
-    c.status = 'unterwegs'; renderCalls();
+    const prev = c.status; c.status = status; c.von = c.von || read('staffName', ''); renderCalls();
     try {
-      const body = JSON.stringify({ typ: 'rufstatus', id, status: 'unterwegs', ts: Date.now() });
+      const body = JSON.stringify({ typ: 'rufstatus', id, status, von: c.von, ts: Date.now() });
       const r1 = await fetch(`${ntfy()}/${c.antwort}`, { method: 'POST', body });
       await fetch(`${ntfy()}/${chan(S.shop)}`, { method: 'POST', body, headers: { Priority: 'min' } });
       if (!r1.ok) throw new Error();
-    } catch (e) { c.status = 'offen'; renderCalls(); alert('Antwort konnte nicht gesendet werden. Bitte Internetverbindung prüfen.'); }
+    } catch (e) { c.status = prev; renderCalls(); alert('Antwort konnte nicht gesendet werden. Bitte Internetverbindung prüfen.'); }
   }
   function renderCalls() {
-    const open = [...calls.values()].filter(c => c.status === 'offen' && Date.now() - c.ts < 15 * 60000).sort((a, b) => a.ts - b.ts);
+    const open = [...calls.values()].filter(c => (c.status === 'offen' || c.status === 'unterwegs') && Date.now() - c.ts < 2 * 3600e3).sort((a, b) => a.ts - b.ts);
     $('calls').innerHTML = open.map(c => {
       const min = Math.floor((Date.now() - c.ts) / 60000);
-      return `<article class="call ${esc(c.art)}"><span class="ci">🛎</span><div><b>Tisch ${esc(c.tisch)}</b><span>${esc(CALL_TXT[c.art])}</span><small>${min < 1 ? 'gerade eben' : `vor ${min} Min.`}${c.check === 'u' ? ' · QR nicht geprüft' : ''}</small></div><button class="btn ok" data-ack="${esc(c.id)}">Ich komme</button></article>`;
+      const work = c.status === 'unterwegs';
+      return `<article class="call ${esc(c.art)}${work ? ' work' : ''}"><span class="ci">${c.art === 'kellner' ? '🛎' : '🧾'}</span><div><b>Tisch ${esc(c.tisch)}</b><span>${esc(CALL_TXT[c.art])}</span><small>${work ? `In Bearbeitung${c.von ? ' von ' + esc(c.von) : ''} · ` : ''}${min < 1 ? 'gerade eben' : `vor ${min} Min.`}${c.check === 'u' ? ' · QR nicht geprüft' : ''}</small></div>${work ? `<button class="btn ok" data-ack="${esc(c.id)}" data-s="erledigt">Erledigt</button>` : `<button class="btn blue" data-ack="${esc(c.id)}" data-s="unterwegs">Ich komme</button>`}</article>`;
     }).join('');
     updBadge();
   }
   function updBadge() {
-    const n = [...orders.values()].filter(o => o.status === 'gesendet' && o.check !== 'n').length + [...calls.values()].filter(c => c.status === 'offen' && Date.now() - c.ts < 15 * 60000).length;
+    const n = [...orders.values()].filter(o => o.status === 'gesendet' && o.check !== 'n').length + [...calls.values()].filter(c => c.status === 'offen' && Date.now() - c.ts < 2 * 3600e3).length;
     $('badge').textContent = n || '';
     document.title = (n ? `(${n}) ` : '') + 'Goldbach Personal';
   }
@@ -181,7 +183,7 @@
   }
 
   $('fil').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $('fil').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderOrders(); });
-  $('calls').addEventListener('click', e => { const b = e.target.closest('[data-ack]'); if (b) ackCall(b.dataset.ack); });
+  $('calls').addEventListener('click', e => { const b = e.target.closest('[data-ack]'); if (b) ackCall(b.dataset.ack, b.dataset.s); });
   $('olist').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) setStatus(b.dataset.id, b.dataset.st); });
   const updSound = () => { $('soundBtn').textContent = sound ? '🔔 Ton an' : '🔕 Ton aus'; };
   $('soundBtn').addEventListener('click', () => { sound = !sound; store('sound', sound); updSound(); if (sound) beep(); });

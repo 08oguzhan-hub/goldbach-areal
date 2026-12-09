@@ -127,4 +127,51 @@ input[type=checkbox]{accent-color:var(--red);width:20px;height:20px}
 .call span{font-weight:700;font-size:17px}
 .call small{color:var(--mute)}
 .call .btn{padding:14px 18px;font-size:16px}
+/* in Bearbeitung */
+.call.work{background:#eaf1fc;border-color:#1d5fbf55;border-left-color:#1d5fbf;animation:none}
 @keyframes callp{50%{box-shadow:0 0 0 6px #9a122930}}
+
+/* Admin: Tische live */
+body.wide main,body.wide .top .in{max-width:1600px}
+.badge:empty{display:none}
+.saalhead{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:10px}
+.saalhead h2{margin:0}
+.saalset{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-left:auto}
+.saalset label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--mute);gap:2px}
+.saalset input{width:130px;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.saalset input.need{border-color:var(--bad);box-shadow:0 0 0 3px #c8102e33}
+.saal{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.tlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.tlegend span{display:flex;align-items:center;gap:6px}
+.tlegend i{width:14px;height:14px;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
+.tlegend .lg-ruf{background:#c8102e;border-color:#c8102e}.tlegend .lg-bill{background:#d89a1f;border-color:#d89a1f}.tlegend .lg-work{background:#1d5fbf;border-color:#1d5fbf}.tlegend .lg-ord{background:#efe3fb;border-color:#8a5cc4}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.tt{aspect-ratio:1/.82;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px;color:var(--ink);transition:transform .15s}
+.tt b{font:600 30px/1 'Cormorant Garamond',Georgia,serif;color:#9a1229}
+.tt small{font-size:11px;font-weight:700;color:var(--mute);text-align:center;line-height:1.15;overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
+.tt.ruf{background:#c8102e;border-color:#c8102e;animation:tblink 1.2s ease-in-out infinite}
+.tt.bill{background:#d89a1f;border-color:#c48612;animation:tblink 1.6s ease-in-out infinite}
+.tt.work{background:#1d5fbf;border-color:#1d5fbf}
+.tt.ruf b,.tt.ruf small,.tt.bill b,.tt.bill small,.tt.work b,.tt.work small{color:#fff}
+.tt.ord{background:#f6effd;border-color:#8a5cc4}.tt.ord small{color:#6b3fa6}
+.tt.focus{outline:3px solid #2b1b14;outline-offset:2px}
+@keyframes tblink{50%{box-shadow:0 0 0 5px #c8102e40;transform:scale(1.03)}}
+.tside{position:sticky;top:calc(var(--st) + 80px);max-height:calc(100svh - var(--st) - 170px);overflow:auto;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #b8862b40;border-radius:18px;padding:14px;box-shadow:0 10px 24px -20px #6b470f80}
+.tside h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tside h3 .cnt{font:700 12px Manrope,system-ui,sans-serif;background:#c8102e;color:#fff;border-radius:999px;padding:3px 9px}
+.tside h4{margin:16px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.rc{border:1px solid var(--line);border-left:7px solid #c8102e;border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fdecee;display:grid;gap:4px}
+.rc.bill{border-left-color:#d89a1f;background:#fff4dc}
+.rc.work{border-left-color:#1d5fbf;background:#eaf1fc}
+.rc.focus{outline:3px solid #2b1b14}
+.rc .rh{display:flex;justify-content:space-between;align-items:baseline}
+.rc .rh b{font:600 28px/1 'Cormorant Garamond',Georgia,serif;color:#9a1229}
+.rc .rh span{color:var(--mute);font-size:13px}
+.rc .rt{font-weight:700;font-size:16px}
+.rc small{color:var(--mute)}
+.rc .row{margin-top:4px}.rc .btn{flex:1}
+.rnone{padding:18px;text-align:center;color:var(--ok);font-weight:700;background:#eaf6ee;border-radius:12px}
+.rdone{list-style:none;margin:0;padding:0;font-size:13.5px}
+.rdone li{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rdone li span{margin-left:auto;color:var(--mute)}
+@media (max-width:900px){.saal{grid-template-columns:1fr}.tside{position:static;max-height:none;order:-1}}
